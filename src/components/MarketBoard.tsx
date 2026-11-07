@@ -24,7 +24,7 @@ export function MarketBoard() {
         {data?.live_fetched_at && <span className="text-xs text-muted-foreground">{formatDate(data.live_fetched_at, lang)}</span>}
       </div>
       <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-        {GROUPS.map((g) => (
+        {GROUPS.filter((g) => items.some((i) => i.group === g && hasKey(`bi_${i.key}`))).map((g) => (
           <div key={g} className="rounded-xl border border-border bg-card/85 p-4 backdrop-blur">
             <h3 className="mb-2 text-sm font-semibold text-primary">{t(`board_${g}` as DictKey)}</h3>
             <ul className="space-y-1.5 text-sm">
