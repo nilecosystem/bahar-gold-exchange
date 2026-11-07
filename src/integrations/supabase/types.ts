@@ -222,28 +222,34 @@ export type Database = {
       }
       payment_methods: {
         Row: {
+          currency: string
           enabled: boolean
           id: string
           instructions_en: string | null
           instructions_fa: string | null
+          min_kyc_level: number
           name_en: string
           name_fa: string
           sort: number
         }
         Insert: {
+          currency?: string
           enabled?: boolean
           id: string
           instructions_en?: string | null
           instructions_fa?: string | null
+          min_kyc_level?: number
           name_en: string
           name_fa: string
           sort?: number
         }
         Update: {
+          currency?: string
           enabled?: boolean
           id?: string
           instructions_en?: string | null
           instructions_fa?: string | null
+          min_kyc_level?: number
           name_en?: string
           name_fa?: string
           sort?: number
@@ -316,6 +322,7 @@ export type Database = {
           email: string | null
           full_name: string | null
           id: string
+          kyc_level: number
           kyc_note: string | null
           kyc_status: Database["public"]["Enums"]["kyc_status"]
           mobile: string | null
@@ -328,6 +335,7 @@ export type Database = {
           email?: string | null
           full_name?: string | null
           id: string
+          kyc_level?: number
           kyc_note?: string | null
           kyc_status?: Database["public"]["Enums"]["kyc_status"]
           mobile?: string | null
@@ -340,6 +348,7 @@ export type Database = {
           email?: string | null
           full_name?: string | null
           id?: string
+          kyc_level?: number
           kyc_note?: string | null
           kyc_status?: Database["public"]["Enums"]["kyc_status"]
           mobile?: string | null
