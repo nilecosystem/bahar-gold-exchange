@@ -54,22 +54,40 @@ function StoreHome() {
         </section>
       )}
 
-      <section className="mx-auto max-w-6xl px-4 py-10">
-        <h2 className="mb-5 text-xl font-bold">{t("storeCats")}</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {(cats ?? []).map((c) => (
-            <Link key={c.id} to="/shop" className="group overflow-hidden rounded-xl border border-border bg-card transition hover:border-primary/60">
-              {c.image_url && <img src={c.image_url} alt={lang === "fa" ? c.name_fa : c.name_en} className="aspect-[16/10] w-full object-cover" loading="lazy" />}
-              <div className="p-4">
-                <h3 className="font-bold text-primary">{lang === "fa" ? c.name_fa : c.name_en}</h3>
+      {(cats ?? []).map((c) => {
+        const items = (products ?? []).filter((p) => p.category_id === c.id);
+        return (
+          <section key={c.id} className="mx-auto max-w-6xl px-4 py-10">
+            <div className="flex flex-wrap items-center gap-4">
+              {c.image_url && <img src={c.image_url} alt="" className="size-16 rounded-full border border-primary/40 object-cover shadow-gold" loading="lazy" />}
+              <div className="min-w-0 flex-1">
+                <h2 className="text-xl font-bold text-primary">{lang === "fa" ? c.name_fa : c.name_en}</h2>
                 {(lang === "fa" ? c.description_fa : c.description_en) && (
-                  <p className="mt-2 line-clamp-3 text-sm leading-7 text-muted-foreground">{lang === "fa" ? c.description_fa : c.description_en}</p>
+                  <p className="mt-1 line-clamp-2 text-sm leading-7 text-muted-foreground">{lang === "fa" ? c.description_fa : c.description_en}</p>
                 )}
               </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+              <Button variant="outline" asChild>
+                <Link to="/shop" search={{ cat: c.id }}>
+                  {t("viewAll")} <ArrowLeft className="size-4 rtl:rotate-0 ltr:rotate-180" />
+                </Link>
+              </Button>
+            </div>
+            {items.length > 0 && (
+              <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {items.map((p) => (
+                  <Link key={p.sku} to="/buy/$sku" params={{ sku: p.sku }} search={{}} className="group overflow-hidden rounded-xl border border-border bg-card transition hover:border-primary/60">
+                    {p.image_url && <img src={p.image_url} alt={lang === "fa" ? p.name_fa : p.name_en} className="aspect-square w-full object-cover" loading="lazy" />}
+                    <div className="p-3">
+                      <h3 className="text-sm font-semibold">{lang === "fa" ? p.name_fa : p.name_en}</h3>
+                      <p className="tabular mt-1 text-sm font-bold text-primary">{formatMoney(p.buy_price, lang)} {t("toman")}</p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </section>
+        );
+      })}
     </main>
   );
 }
