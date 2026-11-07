@@ -3,6 +3,15 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 export type Lang = "fa" | "en";
 
 const dict = {
+  digitalProducts: { fa: "محصولات مجازی", en: "Digital products" },
+  physicalProducts: { fa: "محصولات فیزیکی", en: "Physical products" },
+  giftCardsGroup: { fa: "انواع گیفت کارت و مستر کارت", en: "Gift cards & Mastercard" },
+  softwareGroup: { fa: "انواع لایسنس AI و نرم افزار", en: "AI & software licenses" },
+  goldGroup: { fa: "طلا و سکه", en: "Gold & coins" },
+  currencyGroup: { fa: "ارز فیزیکی", en: "Physical currencies" },
+  otherGroup: { fa: "سایر محصولات فیزیکی", en: "Other physical products" },
+  storefrontGroup: { fa: "بخش نمایش دسته", en: "Storefront category group" },
+  pendingSupply: { fa: "در انتظار تأمین و تأیید شرایط عرضه", en: "Pending supply and availability approval" },
   assistant: { fa: "دستیار سکه", en: "Coin assistant" },
   askAssistant: { fa: "پرسش درباره سکه و تحویل", en: "Ask about coins & pickup" },
   newChat: { fa: "گفت‌وگوی جدید", en: "New conversation" },
