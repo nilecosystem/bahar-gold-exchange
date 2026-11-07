@@ -1,10 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { storePageHead } from "@/lib/page-head";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Minus, Plus, Sparkles, Trash2 } from "lucide-react";
+import { FileText, Minus, Plus, Sparkles, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -73,6 +73,12 @@ function OrdersAdmin() {
     if (!ok) { toast.error(t("wrongCode")); return; }
     toast.success(t("done")); refresh();
   };
+  const navigate = useNavigate();
+  const issue = async (id: string) => {
+    const { data: iid, error } = await supabase.rpc("issue_invoice", { _order: id });
+    if (error || !iid) { toast.error(error?.message.includes("not_paid") ? t("not_paid") : t("genericError")); return; }
+    navigate({ to: "/invoice/$id", params: { id: iid } });
+  };
   const monthStart = new Date(); monthStart.setDate(1); monthStart.setHours(0, 0, 0, 0);
   const handed = data?.filter((o) => o.status === "handed_over" && o.handed_over_at && new Date(o.handed_over_at) >= monthStart).length ?? 0;
 
@@ -107,6 +113,9 @@ function OrdersAdmin() {
               </div>
             )}
             {(o.status === "pending_payment" || o.status === "paid") && <Button size="sm" variant="outline" onClick={() => setStatus(o.id, "cancelled")}>{t("cancel")}</Button>}
+            {(o.status === "paid" || o.status === "ready" || o.status === "handed_over") && (
+              <Button size="sm" variant="outline" onClick={() => issue(o.id)}><FileText className="size-4" />{t("issueInvoice")}</Button>
+            )}
           </div>
         </div>
       ))}

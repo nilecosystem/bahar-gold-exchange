@@ -122,6 +122,12 @@
   }
 }
 
+@media print {
+  body { background: none; }
+  header, nav { display: none; }
+  .invoice-sheet { border: 1px solid #000; }
+}
+
 @utility bg-gradient-gold { background-image: var(--gradient-gold); }
 @utility bg-gradient-hero { background-image: var(--gradient-hero); }
 @utility shadow-gold { box-shadow: var(--shadow-gold); }
