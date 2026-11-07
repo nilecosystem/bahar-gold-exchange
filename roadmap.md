@@ -31,3 +31,4 @@
 - [ ] Enable crypto (KYC 3) + panel help text for each payment/delivery method
 - [ ] Issue NILI invoice for a real order, test PDF/print
 - [ ] Admin orders list: customer name, product, date, status
+- [ ] Replace demo photos with real ones — waiting for the user's photos
