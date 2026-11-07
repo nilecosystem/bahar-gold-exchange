@@ -123,6 +123,8 @@ export type Database = {
       }
       market: {
         Row: {
+          announcement_en: string | null
+          announcement_fa: string | null
           board: Json
           gold_usd_oz: number
           id: number
@@ -136,6 +138,8 @@ export type Database = {
           usd_rate: number
         }
         Insert: {
+          announcement_en?: string | null
+          announcement_fa?: string | null
           board?: Json
           gold_usd_oz: number
           id?: number
@@ -149,6 +153,8 @@ export type Database = {
           usd_rate: number
         }
         Update: {
+          announcement_en?: string | null
+          announcement_fa?: string | null
           board?: Json
           gold_usd_oz?: number
           id?: number

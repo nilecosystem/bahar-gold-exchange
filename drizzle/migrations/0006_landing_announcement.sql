@@ -1,0 +1,1 @@
+alter table public.market add column announcement_fa text; alter table public.market add column announcement_en text;
