@@ -34,7 +34,9 @@ function Orders() {
                 <Badge variant={o.status === "handed_over" ? "default" : "secondary"}>{t(`st_${o.status}` as DictKey)}</Badge>
               </div>
               <p className="tabular mt-2 text-lg font-bold text-primary">{formatMoney(o.total, lang)} {t("toman")}</p>
-              <p className="mt-1 text-xs text-muted-foreground">{b ? (lang === "fa" ? b.fa : b.en) : o.branch} · {formatDate(o.created_at, lang)}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{o.delivery_method === "post"
+                ? `${t("deliveryPost")} · ${o.province} – ${o.city} · ${t("eta")}: ${formatMoney(o.eta_min, lang)}–${formatMoney(o.eta_max, lang)} ${t("days")}`
+                : b ? (lang === "fa" ? b.fa : b.en) : o.branch} · {formatDate(o.created_at, lang)}</p>
               {o.status === "pending_payment" && <p className="mt-3 text-xs text-muted-foreground">{t("paymentNote")}</p>}
               {showCode && (
                 <div className="mt-4 rounded-lg border border-primary/50 p-4 text-center">

@@ -21,6 +21,7 @@ function Account() {
   const [f, setF] = useState({ full_name: "", mobile: "", national_id: "", card_number: "" });
   const [status, setStatus] = useState<string>("none");
   const [note, setNote] = useState<string | null>(null);
+  const [level, setLevel] = useState(0);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -28,6 +29,7 @@ function Account() {
       if (!data) return;
       setF({ full_name: data.full_name ?? "", mobile: data.mobile ?? "", national_id: data.national_id ?? "", card_number: data.card_number ?? "" });
       setStatus(data.kyc_status);
+      setLevel(data.kyc_level);
       setNote(data.kyc_note);
     });
   }, [user.id]);
@@ -55,7 +57,9 @@ function Account() {
         <h1 className="text-2xl font-bold">{t("kycTitle")}</h1>
         <Badge variant={status === "approved" ? "default" : "secondary"}>{t(`kyc_${status}` as DictKey)}</Badge>
       </div>
-      <p className="mb-6 text-sm text-muted-foreground">{t("kycHelp")}</p>
+      <p className="mb-2 text-sm text-muted-foreground">{t("kycHelp")}</p>
+      {status === "approved" && <p className="mb-2 text-sm font-semibold text-primary">{t("kycLevel")}: {t(`kycL${Math.max(1, level)}` as DictKey)}</p>}
+      <p className="mb-6 text-xs text-muted-foreground">{t("kycLevelsHelp")}</p>
       {note && status === "rejected" && <p className="mb-4 rounded-md border border-destructive p-3 text-sm">{note}</p>}
       <form onSubmit={submit} className="space-y-4 rounded-xl border border-border bg-card p-5">
         <div className="space-y-1"><Label htmlFor="fn">{t("fullName")}</Label><Input id="fn" value={f.full_name} onChange={set("full_name")} /></div>
