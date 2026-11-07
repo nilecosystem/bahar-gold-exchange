@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { storePageHead } from "@/lib/page-head";
 import { useQuery } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
@@ -6,7 +7,7 @@ import { formatDate, formatMoney, useI18n, type DictKey } from "@/lib/i18n";
 import { BRANCHES } from "@/lib/prices";
 
 export const Route = createFileRoute("/_authenticated/orders")({
-  head: () => ({ meta: [{ title: "سفارش‌های من | Bahar Coin" }] }),
+  head: () => storePageHead("سفارش‌های من", "پیگیری سفارش سکه، وضعیت پرداخت و تحویل حضوری در سکه بهار."),
   component: Orders,
 });
 
