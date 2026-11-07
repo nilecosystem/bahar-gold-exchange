@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Megaphone, Globe2 } from "lucide-react";
+import { Megaphone, Globe2, ArrowLeft } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { useI18n } from "@/lib/i18n";
+import { formatMoney, useI18n } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
-import { categoriesQuery } from "@/lib/prices";
+import { categoriesQuery, useLivePrices } from "@/lib/prices";
 import heroImg from "@/assets/hero-vault.jpg";
 
 export const Route = createFileRoute("/")({
