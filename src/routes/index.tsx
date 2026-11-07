@@ -2,12 +2,14 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { BadgeCheck, Info, KeyRound, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatDate, formatMoney, useI18n } from "@/lib/i18n";
-import { useLivePrices } from "@/lib/prices";
+import { useQuery } from "@tanstack/react-query";
+import { MarketBoard } from "@/components/MarketBoard";
+import { categoriesQuery, useLivePrices } from "@/lib/prices";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "قیمت لحظه‌ای سکه بهار آزادی | Bahar Coin" },
+      { title: "قیمت لحظه‌ای سکه بهار آزادی | Nili" },
       { name: "description", content: "قیمت زنده خرید و بازخرید سکه تمام، نیم، ربع و گرمی بهار آزادی و خرید امن آنلاین." },
       { property: "og:title", content: "قیمت لحظه‌ای سکه بهار آزادی" },
       { property: "og:description", content: "قیمت زنده سکه بهار آزادی و خرید امن با تحویل حضوری در شعبه." },
@@ -21,7 +23,13 @@ export const Route = createFileRoute("/")({
 function Index() {
   const { t, lang } = useI18n();
   const { data, isLoading } = useLivePrices();
+  const { data: cats } = useQuery(categoriesQuery);
   const open = data?.[0]?.sales_open ?? true;
+  const nf = new Intl.NumberFormat(lang === "fa" ? "fa-IR" : "en-US", { maximumFractionDigits: 3 });
+  const groups = [
+    ...(cats ?? []).map((c) => ({ id: c.id, name: lang === "fa" ? c.name_fa : c.name_en, desc: lang === "fa" ? c.description_fa : c.description_en, img: c.image_url, items: (data ?? []).filter((p) => p.category_id === c.id) })),
+    { id: "other", name: "", desc: null as string | null, img: null as string | null, items: (data ?? []).filter((p) => !cats?.some((c) => c.id === p.category_id)) },
+  ].filter((g) => g.items.length > 0);
 
   return (
     <main>
@@ -38,6 +46,7 @@ function Index() {
         </div>
       </section>
 
+      <MarketBoard />
       <section className="mx-auto max-w-6xl px-4 pb-16">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2 text-sm">
@@ -49,13 +58,21 @@ function Index() {
           )}
         </div>
 
+        {isLoading && (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-56 animate-pulse rounded-xl bg-card" />)}
+          </div>
+        )}
+        {groups.map((g) => (
+        <div key={g.id} className="mb-8">
+        <div className="mb-3 flex items-center gap-3">{g.img && <img src={g.img} alt="" className="size-10 rounded-full object-cover" />}<div><h2 className="text-lg font-bold text-primary">{g.name}</h2>{g.desc && <p className="text-xs text-muted-foreground">{g.desc}</p>}</div></div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {isLoading &&
-            Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-56 animate-pulse rounded-xl bg-card" />)}
-          {data?.map((p) => (
-            <article key={p.sku} className="flex flex-col rounded-xl border border-border bg-card p-5">
-              <h2 className="font-bold">{lang === "fa" ? p.name_fa : p.name_en}</h2>
-              <p className="text-xs text-muted-foreground">{new Intl.NumberFormat(lang === "fa" ? "fa-IR" : "en-US", { maximumFractionDigits: 3 }).format(Number(p.weight_g))} {lang === "fa" ? "گرم" : "g"} · {lang === "fa" ? "عیار ۹۰۰" : "900 fine"}</p>
+          {g.items.map((p) => (
+            <article key={p.sku} className="flex flex-col rounded-xl border border-border bg-card/85 p-5 shadow-gold backdrop-blur">
+              {p.image_url && <img src={p.image_url} alt="" loading="lazy" className="mb-3 aspect-square w-full rounded-lg object-cover" />}
+              <h3 className="font-bold">{lang === "fa" ? p.name_fa : p.name_en}</h3>
+              <p className="text-xs text-muted-foreground">{nf.format(Number(p.weight_g))} {lang === "fa" ? "گرم" : "g"} · {lang === "fa" ? "عیار" : "fineness"} {nf.format(Number(p.fineness) * 1000)}</p>
+              {(lang === "fa" ? p.description_fa : p.description_en) && <p className="mt-2 text-xs text-muted-foreground">{lang === "fa" ? p.description_fa : p.description_en}</p>}
               <div className="mt-4">
                 <p className="text-xs text-muted-foreground">{t("buyPrice")}</p>
                 <p className="tabular text-2xl font-extrabold text-primary">
@@ -74,6 +91,8 @@ function Index() {
             </article>
           ))}
         </div>
+        </div>
+        ))}
 
         <details className="mt-6 rounded-xl border border-border bg-card p-4 text-sm">
           <summary className="flex cursor-pointer items-center gap-2 font-semibold"><Info className="size-4 text-primary" />{t("howPrice")}</summary>

@@ -88,6 +88,10 @@
   --gold-glow: oklch(0.86 0.12 88);
   --gradient-gold: linear-gradient(135deg, var(--primary), var(--gold-glow));
   --gradient-hero: radial-gradient(ellipse at top, oklch(0.28 0.06 255), var(--background) 70%);
+  --backdrop-pro:
+    radial-gradient(circle at 85% -10%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 45%),
+    radial-gradient(circle at 0% 100%, oklch(0.32 0.07 255 / 0.55), transparent 50%),
+    repeating-linear-gradient(135deg, color-mix(in oklab, var(--primary) 5%, transparent) 0 1px, transparent 1px 28px);
   --shadow-gold: 0 10px 30px -12px color-mix(in oklab, var(--primary) 45%, transparent);
   --chart-1: oklch(0.78 0.13 80);
   --chart-2: oklch(0.72 0.15 155);
@@ -112,7 +116,15 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    background-image: var(--backdrop-pro);
+    background-attachment: fixed;
+    min-height: 100vh;
   }
+}
+
+@media print {
+  body { background: none; }
+  .site-header { display: none; }
 }
 
 @utility bg-gradient-gold { background-image: var(--gradient-gold); }

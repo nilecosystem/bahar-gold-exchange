@@ -35,3 +35,6 @@ use the editor.
 - KYC status changes are guarded by the `profiles_guard` trigger; users can only submit (pending), admins approve/reject.
 - UI strings live in `src/lib/i18n.tsx` (fa default, en) — add every new string in both languages.
 - First account to sign up becomes admin (handle_new_user trigger); further admins are added in user_roles.
+- Live reference rates are pulled by the throttled public route `/api/public/refresh-prices` (pinged by visitors, ≤1 fetch/5 min, live mode only) and stored on `market` (incl. `board` snapshot); no cron needed.
+- Payment gateway credentials live in `payment_gateways` with admin-only RLS; payment eligibility (enabled method + KYC level) is enforced inside `place_order()`.
+- Invoices are created only via the admin-only `issue_invoice()` function for paid orders; numbering comes from a DB sequence.

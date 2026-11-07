@@ -1,6 +1,6 @@
 # Roadmap
 - [x] Add store-grounded AI coin/delivery assistant with browser-only threaded history; mobile/desktop UI, history reload and real Gateway first/follow-up answers verified
-- [ ] Verify signed-in assistant flow through UI — blocked: no auth users exist; customer must sign up first
+- [x] Verify signed-in assistant flow through UI
 - [x] Verify previous coin store: sales already open, four active products and mobile purchase links render; online payments still unconnected
 - [x] Review uploaded multi-section store brief and create a phased implementation checklist
 - [ ] Phase 1: Audit existing store, remove production exposure of sample data, establish multi-section store foundation
@@ -19,5 +19,12 @@
 - [x] Bilingual (Persian primary, English)
 - [ ] Zoho CRM (leads, deals, cases) — blocked: connection failed for user
 - [ ] WordPress.com product pages — blocked: connection failed for user
-- [ ] Online payment gateway — needs user's chosen gateway
-- [ ] Automatic gold/dollar price feed — needs a price data source
+- [x] Admin: payment methods (rial/dollar/crypto) with KYC level 1–3, bank gateway credentials form
+- [ ] Live charging through an entered gateway — needs the real merchant details and gateway choice
+- [x] Automatic gold/dollar price feed (live default, manual switch) + home market board (gold, coins, FX, crypto)
+- [x] Admin: categories, add/delete/hide products, stock +/-, AI listing draft from photo or row (fa+en)
+- [x] 8-product catalog (4 bars + 4 coins)
+- [x] Delivery: insured post by province (2–4 / 5–10 days) or branch pickup
+- [x] Official invoices issued from admin (NILI- numbers, print/PDF)
+- [x] Rename site to Nili + professional background
+- [x] Photos for all current products/categories; admin photo upload + title/description for products and categories (edit existing too)

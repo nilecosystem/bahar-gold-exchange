@@ -1,0 +1,1 @@
+alter table public.market add column board jsonb not null default '[]'::jsonb;
