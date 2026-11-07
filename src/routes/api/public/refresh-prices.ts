@@ -25,7 +25,8 @@ async function buildBoard(goldUsd: number, usdToman: number): Promise<BoardItem[
   try {
     const r = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether,tron,binancecoin&vs_currencies=usd&include_24hr_change=true", { signal: AbortSignal.timeout(8000) });
     const j = (await r.json()) as Record<string, { usd: number; usd_24h_change: number }>;
-    crypto = Object.entries(j).map(([key, v]) => ({ key, group: "crypto", price: v.usd, unit: "usd", change: v.usd_24h_change ?? null }));
+    const ids = ["bitcoin", "ethereum", "tether", "tron", "binancecoin"];
+    crypto = Object.entries(j).filter(([key, v]) => ids.includes(key) && typeof v?.usd === "number").map(([key, v]) => ({ key, group: "crypto", price: v.usd, unit: "usd", change: v.usd_24h_change ?? null }));
   } catch { /* skip */ }
   return [
     { key: "xau", group: "gold", price: goldUsd, unit: "usd", change: null },

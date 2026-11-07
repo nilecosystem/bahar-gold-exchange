@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { formatDate, useI18n, type DictKey } from "@/lib/i18n";
+import { formatDate, hasKey, useI18n, type DictKey } from "@/lib/i18n";
 
 type Item = { key: string; group: "gold" | "coin" | "fx" | "crypto"; price: number; unit: "toman" | "usd"; change: number | null };
 const GROUPS = ["gold", "coin", "fx", "crypto"] as const;
@@ -24,11 +24,11 @@ export function MarketBoard() {
         {data?.live_fetched_at && <span className="text-xs text-muted-foreground">{formatDate(data.live_fetched_at, lang)}</span>}
       </div>
       <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-        {GROUPS.map((g) => (
+        {GROUPS.filter((g) => items.some((i) => i.group === g && hasKey(`bi_${i.key}`))).map((g) => (
           <div key={g} className="rounded-xl border border-border bg-card/85 p-4 backdrop-blur">
             <h3 className="mb-2 text-sm font-semibold text-primary">{t(`board_${g}` as DictKey)}</h3>
             <ul className="space-y-1.5 text-sm">
-              {items.filter((i) => i.group === g).map((i) => (
+              {items.filter((i) => i.group === g && hasKey(`bi_${i.key}`)).map((i) => (
                 <li key={i.key} className="flex items-center justify-between gap-2">
                   <span className="text-muted-foreground">{t(`bi_${i.key}` as DictKey)}</span>
                   <span className="tabular font-semibold">

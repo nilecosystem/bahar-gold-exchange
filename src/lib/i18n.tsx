@@ -229,6 +229,9 @@ const dict = {
   payment_unavailable: { fa: "این روش پرداخت فعال نیست", en: "This payment method is not active" },
   invalid_address: { fa: "استان، شهر، نشانی و کد پستی ۱۰ رقمی را کامل کنید", en: "Complete province, city, address and 10-digit postal code" },
   barsTitle: { fa: "شمش طلا", en: "Gold bars" },
+  announcement: { fa: "اطلاعیه", en: "Notice" },
+  announcementHelp: { fa: "متنی که اینجا بنویسید وسط صفحهٔ اول برای همهٔ مشتری‌ها نمایش داده می‌شود. خالی بگذارید تا پنهان شود.", en: "Text written here is shown in the middle of the home page to all customers. Leave empty to hide it." },
+  clear: { fa: "پاک کردن", en: "Clear" },
   allOrders: { fa: "همهٔ سفارش‌ها", en: "All orders" },
   customer: { fa: "مشتری", en: "Customer" },
   product: { fa: "محصول", en: "Product" },
@@ -280,6 +283,7 @@ const dict = {
 } as const;
 
 export type DictKey = keyof typeof dict;
+export const hasKey = (k: string): k is DictKey => k in dict;
 
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: DictKey) => string };
 const I18nContext = createContext<Ctx>({ lang: "fa", setLang: () => {}, t: (k) => dict[k].fa });
