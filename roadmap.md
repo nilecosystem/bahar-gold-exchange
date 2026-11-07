@@ -35,3 +35,6 @@
 - [x] Install as phone app (home-screen icon)
 - [x] Installed phone app uses the live store data (same site)
 - [x] Admin notice box shown mid home page
+- [x] Customer signup/sign-in page saving real accounts
+- [x] Admin login test (orders page OK)
+- [ ] Invoice display test — waits for first real paid order
