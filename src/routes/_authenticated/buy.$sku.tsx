@@ -13,7 +13,7 @@ import { BRANCHES, deliveryEstimate, useLivePrices } from "@/lib/prices";
 import { normalizeDigits } from "@/lib/validators";
 
 export const Route = createFileRoute("/_authenticated/buy/$sku")({
-  head: () => storePageHead("خرید سکه و شمش", "انتخاب تعداد، روش تحویل و پرداخت و ثبت سفارش با قیمت فروشگاه سکه بهار."),
+  head: () => storePageHead("خرید سکه و شمش", "انتخاب تعداد، روش تحویل و پرداخت و ثبت سفارش با قیمت فروشگاه نیلی."),
   component: Buy,
 });
 

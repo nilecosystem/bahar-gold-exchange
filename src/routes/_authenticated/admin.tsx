@@ -18,7 +18,7 @@ import { formatDate, formatMoney, useI18n, type DictKey } from "@/lib/i18n";
 import { draftListing } from "@/lib/listing.functions";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => storePageHead("مدیریت فروشگاه", "مدیریت محصولات، دسته‌ها، قیمت‌ها، پرداخت و سفارش‌های فروشگاه سکه بهار."),
+  head: () => storePageHead("مدیریت فروشگاه", "مدیریت محصولات، دسته‌ها، قیمت‌ها، پرداخت و سفارش‌های فروشگاه نیلی."),
   component: Admin,
 });
 

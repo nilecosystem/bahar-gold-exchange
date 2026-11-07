@@ -22,7 +22,7 @@ const dict = {
   chatDifference: { fa: "تفاوت سکه تمام، نیم و ربع چیست؟", en: "How do full, half and quarter coins differ?" },
   chatPayment: { fa: "پرداخت آنلاین فعال است؟", en: "Is online payment available?" },
   chatUnavailable: { fa: "دستیار فعلاً در دسترس نیست.", en: "The assistant is currently unavailable." },
-  brand: { fa: "سکه بهار", en: "Bahar Coin" },
+  brand: { fa: "نیلی", en: "Nili" },
   navPrices: { fa: "قیمت‌ها", en: "Prices" },
   navOrders: { fa: "سفارش‌های من", en: "My orders" },
   navAccount: { fa: "حساب و احراز هویت", en: "Account & ID" },
