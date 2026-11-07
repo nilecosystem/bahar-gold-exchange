@@ -3,7 +3,6 @@ import { BadgeCheck, Info, KeyRound, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatDate, formatMoney, useI18n } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
 import { MarketBoard } from "@/components/MarketBoard";
 import heroImg from "@/assets/hero-vault.jpg";
 import { categoriesQuery, useLivePrices } from "@/lib/prices";
@@ -26,12 +25,6 @@ function GoldPage() {
   const { t, lang } = useI18n();
   const { data, isLoading } = useLivePrices();
   const { data: cats } = useQuery(categoriesQuery);
-  const { data: ann } = useQuery({
-    queryKey: ["announcement"],
-    queryFn: async () => (await supabase.from("market").select("announcement_fa, announcement_en").eq("id", 1).single()).data,
-    refetchInterval: 60_000,
-  });
-  const notice = lang === "fa" ? ann?.announcement_fa : ann?.announcement_en || ann?.announcement_fa;
   const open = data?.[0]?.sales_open ?? true;
   const nf = new Intl.NumberFormat(lang === "fa" ? "fa-IR" : "en-US", { maximumFractionDigits: 3 });
   const groups = [
