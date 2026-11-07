@@ -117,6 +117,24 @@ function OrdersAdmin() {
         <span className="tabular text-2xl font-extrabold text-primary">{formatMoney(handed, lang)}</span>
       </div>
       {data?.length === 0 && <p className="text-muted-foreground">{t("nothing")}</p>}
+      {!!data?.length && (
+        <div className={`${card} overflow-x-auto p-0`}>
+          <h2 className="p-4 pb-2 font-bold">{t("allOrders")}</h2>
+          <table className="w-full min-w-[560px] text-sm">
+            <thead className="text-xs text-muted-foreground"><tr className="border-b border-border">
+              <th className="p-3 text-start">{t("customer")}</th><th className="p-3 text-start">{t("product")}</th>
+              <th className="p-3 text-start">{t("date")}</th><th className="p-3 text-start">{t("status")}</th>
+            </tr></thead>
+            <tbody>{data.map((o) => (
+              <tr key={o.id} className="border-b border-border last:border-0">
+                <td className="p-3">{users[o.user_id]?.full_name || users[o.user_id]?.email}</td>
+                <td className="p-3">{formatMoney(o.qty, lang)} × {lang === "fa" ? o.products?.name_fa : o.products?.name_en}</td>
+                <td className="p-3 text-muted-foreground">{formatDate(o.created_at, lang)}</td>
+                <td className="p-3"><Badge variant="secondary">{t(`st_${o.status}` as DictKey)}</Badge></td>
+              </tr>))}</tbody>
+          </table>
+        </div>
+      )}
       {data?.map((o) => (
         <div key={o.id} className={card}>
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -441,6 +459,12 @@ function PaymentsAdmin() {
   return (
     <div className="mt-4 space-y-6">
       <section className={`${card} space-y-3`}>
+        <div className="rounded-lg border border-primary/30 bg-primary/5 p-3 text-xs leading-6 text-muted-foreground">
+          <p className="mb-1 font-bold text-primary">{t("guideTitle")}</p>
+          <p>{t("guideKyc1")}</p><p>{t("guideKyc2")}</p><p>{t("guideKyc3")}</p>
+          <p className="mt-2 font-bold text-primary">{t("guideDelivery")}</p>
+          <p>{t("guidePickup")}</p><p>{t("guidePost")}</p>
+        </div>
         <h2 className="font-bold">{t("paymentMethods")}</h2>
         {methods?.map((m) => (
           <div key={m.id} className="space-y-2 border-b border-border pb-3 last:border-0">
