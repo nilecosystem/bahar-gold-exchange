@@ -1,20 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { storePageHead } from "@/lib/page-head";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { Minus, Plus, Sparkles, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
+import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsAdmin } from "@/lib/auth";
 import { formatDate, formatMoney, useI18n, type DictKey } from "@/lib/i18n";
+import { draftListing } from "@/lib/listing.functions";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => storePageHead("مدیریت فروشگاه", "مدیریت سکه‌ها، قیمت‌ها، سفارش‌ها و درخواست‌های فروشگاه سکه بهار."),
+  head: () => storePageHead("مدیریت فروشگاه", "مدیریت محصولات، دسته‌ها، قیمت‌ها، پرداخت و سفارش‌های فروشگاه سکه بهار."),
   component: Admin,
 });
 
@@ -29,22 +33,26 @@ function Admin() {
       <Tabs defaultValue="orders">
         <TabsList className="flex h-auto flex-wrap">
           <TabsTrigger value="orders">{t("admOrders")}</TabsTrigger>
-          <TabsTrigger value="kyc">{t("admKyc")}</TabsTrigger>
+          <TabsTrigger value="catalog">{t("admProducts")}</TabsTrigger>
           <TabsTrigger value="market">{t("admMarket")}</TabsTrigger>
-          <TabsTrigger value="products">{t("admProducts")}</TabsTrigger>
+          <TabsTrigger value="payments">{t("admPayments")}</TabsTrigger>
+          <TabsTrigger value="delivery">{t("admDelivery")}</TabsTrigger>
+          <TabsTrigger value="kyc">{t("admKyc")}</TabsTrigger>
           <TabsTrigger value="tickets">{t("admTickets")}</TabsTrigger>
         </TabsList>
         <TabsContent value="orders"><OrdersAdmin /></TabsContent>
-        <TabsContent value="kyc"><KycAdmin /></TabsContent>
+        <TabsContent value="catalog"><CatalogAdmin /></TabsContent>
         <TabsContent value="market"><MarketAdmin /></TabsContent>
-        <TabsContent value="products"><ProductsAdmin /></TabsContent>
+        <TabsContent value="payments"><PaymentsAdmin /></TabsContent>
+        <TabsContent value="delivery"><DeliveryAdmin /></TabsContent>
+        <TabsContent value="kyc"><KycAdmin /></TabsContent>
         <TabsContent value="tickets"><TicketsAdmin /></TabsContent>
       </Tabs>
     </main>
   );
 }
 
-const card = "rounded-xl border border-border bg-card p-4";
+const card = "rounded-xl border border-border bg-card/90 p-4 backdrop-blur";
 
 function OrdersAdmin() {
   const { t, lang } = useI18n();
@@ -82,7 +90,13 @@ function OrdersAdmin() {
             <Badge variant="secondary">{t(`st_${o.status}` as DictKey)}</Badge>
           </div>
           <p className="mt-1 text-sm">{users[o.user_id]?.full_name ?? users[o.user_id]?.email} · <span dir="ltr">{users[o.user_id]?.mobile}</span></p>
-          <p className="tabular text-sm text-primary">{formatMoney(o.total, lang)} {t("toman")} · {o.branch} · {formatDate(o.created_at, lang)}</p>
+          <p className="tabular text-sm text-primary">{formatMoney(o.total, lang)} {t("toman")} · {formatDate(o.created_at, lang)}</p>
+          <p className="text-sm text-muted-foreground">
+            {o.delivery_method === "post"
+              ? `${t("deliveryPost")}: ${o.province} – ${o.city} – ${o.address} (${o.postal_code}) · ${formatMoney(o.eta_min, lang)}–${formatMoney(o.eta_max, lang)} ${t("days")}`
+              : `${t("deliveryPickup")}: ${o.branch}`}
+            {o.payment_method ? ` · ${t("payment")}: ${o.payment_method}` : ""}
+          </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {o.status === "pending_payment" && <Button size="sm" onClick={() => setStatus(o.id, "paid")}>{t("markPaid")}</Button>}
             {o.status === "paid" && <Button size="sm" onClick={() => setStatus(o.id, "ready")}>{t("markReady")}</Button>}
@@ -115,14 +129,14 @@ function KycAdmin() {
     queryKey: ["adm-profiles"],
     queryFn: async () => (await supabase.from("profiles").select("*").order("updated_at", { ascending: false })).data ?? [],
   });
-  const decide = async (id: string, kyc_status: "approved" | "rejected") => {
-    const kyc_note = kyc_status === "rejected" ? window.prompt(t("reject")) ?? null : null;
-    const { error } = await supabase.from("profiles").update({ kyc_status, kyc_note }).eq("id", id);
+  const update = async (id: string, patch: { kyc_status?: "approved" | "rejected"; kyc_note?: string | null; kyc_level?: number }) => {
+    const { error } = await supabase.from("profiles").update(patch).eq("id", id);
     if (error) toast.error(t("genericError")); else qc.invalidateQueries({ queryKey: ["adm-profiles"] });
   };
   const list = data?.filter((p) => p.kyc_status !== "none") ?? [];
   return (
     <div className="mt-4 space-y-3">
+      <p className="text-sm text-muted-foreground">{t("kycLevelsHelp")}</p>
       {list.length === 0 && <p className="text-muted-foreground">{t("nothing")}</p>}
       {list.map((p) => (
         <div key={p.id} className={card}>
@@ -132,8 +146,16 @@ function KycAdmin() {
           </dl>
           {p.kyc_status === "pending" && (
             <div className="mt-3 flex gap-2">
-              <Button size="sm" variant="gold" onClick={() => decide(p.id, "approved")}>{t("approve")}</Button>
-              <Button size="sm" variant="outline" onClick={() => decide(p.id, "rejected")}>{t("reject")}</Button>
+              <Button size="sm" variant="gold" onClick={() => update(p.id, { kyc_status: "approved", kyc_note: null, kyc_level: Math.max(1, p.kyc_level) })}>{t("approve")}</Button>
+              <Button size="sm" variant="outline" onClick={() => update(p.id, { kyc_status: "rejected", kyc_note: window.prompt(t("reject")) ?? null })}>{t("reject")}</Button>
+            </div>
+          )}
+          {p.kyc_status === "approved" && (
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+              <span>{t("kycLevel")}:</span>
+              {[1, 2, 3].map((l) => (
+                <Button key={l} size="sm" variant={p.kyc_level === l ? "gold" : "outline"} onClick={() => update(p.id, { kyc_level: l })}>{t(`kycL${l}` as DictKey)}</Button>
+              ))}
             </div>
           )}
         </div>
@@ -143,23 +165,40 @@ function KycAdmin() {
 }
 
 function MarketAdmin() {
-  const { t } = useI18n();
-  const [m, setM] = useState({ gold_usd_oz: "", usd_rate: "", spread_pct: "", sales_open: true });
-  useEffect(() => {
+  const { t, lang } = useI18n();
+  const [m, setM] = useState({ gold_usd_oz: "", usd_rate: "", spread_pct: "", sales_open: true, price_mode: "live" });
+  const [info, setInfo] = useState<{ at: string | null; err: string | null; src: string | null }>({ at: null, err: null, src: null });
+  const load = () =>
     supabase.from("market").select("*").eq("id", 1).single().then(({ data }) => {
-      if (data) setM({ gold_usd_oz: String(data.gold_usd_oz), usd_rate: String(data.usd_rate), spread_pct: String(data.spread_pct), sales_open: data.sales_open });
+      if (!data) return;
+      setM({ gold_usd_oz: String(data.gold_usd_oz), usd_rate: String(data.usd_rate), spread_pct: String(data.spread_pct), sales_open: data.sales_open, price_mode: data.price_mode });
+      setInfo({ at: data.live_fetched_at, err: data.live_error, src: data.live_source });
     });
-  }, []);
+  useEffect(() => { load(); }, []);
   const save = async () => {
-    const { error } = await supabase.from("market").update({
-      gold_usd_oz: Number(m.gold_usd_oz), usd_rate: Number(m.usd_rate), spread_pct: Number(m.spread_pct), sales_open: m.sales_open,
-    }).eq("id", 1);
-    if (error) toast.error(t("genericError")); else toast.success(t("saved"));
+    const patch = m.price_mode === "manual"
+      ? { gold_usd_oz: Number(m.gold_usd_oz), usd_rate: Number(m.usd_rate), spread_pct: Number(m.spread_pct), sales_open: m.sales_open, price_mode: m.price_mode }
+      : { spread_pct: Number(m.spread_pct), sales_open: m.sales_open, price_mode: m.price_mode, live_fetched_at: null };
+    const { error } = await supabase.from("market").update(patch).eq("id", 1);
+    if (error) { toast.error(t("genericError")); return; }
+    toast.success(t("saved"));
+    if (m.price_mode === "live") { await fetch("/api/public/refresh-prices", { method: "POST" }); load(); }
   };
+  const live = m.price_mode === "live";
   return (
     <div className={`${card} mt-4 max-w-md space-y-3`}>
-      <div className="space-y-1"><Label>{t("goldOz")}</Label><Input dir="ltr" type="number" value={m.gold_usd_oz} onChange={(e) => setM({ ...m, gold_usd_oz: e.target.value })} /></div>
-      <div className="space-y-1"><Label>{t("usdRate")}</Label><Input dir="ltr" type="number" value={m.usd_rate} onChange={(e) => setM({ ...m, usd_rate: e.target.value })} /></div>
+      <div className="flex gap-2">
+        <Button size="sm" variant={live ? "gold" : "outline"} onClick={() => setM({ ...m, price_mode: "live" })}>{t("modeLive")}</Button>
+        <Button size="sm" variant={!live ? "gold" : "outline"} onClick={() => setM({ ...m, price_mode: "manual" })}>{t("modeManual")}</Button>
+      </div>
+      {live && (
+        <p className="text-xs text-muted-foreground">
+          {t("liveHelp")} {info.src && <span dir="ltr">({info.src})</span>} {info.at && `· ${formatDate(info.at, lang)}`}
+          {info.err && <span className="block text-destructive">{t("liveError")}</span>}
+        </p>
+      )}
+      <div className="space-y-1"><Label>{t("goldOz")}</Label><Input dir="ltr" type="number" disabled={live} value={m.gold_usd_oz} onChange={(e) => setM({ ...m, gold_usd_oz: e.target.value })} /></div>
+      <div className="space-y-1"><Label>{t("usdRate")}</Label><Input dir="ltr" type="number" disabled={live} value={m.usd_rate} onChange={(e) => setM({ ...m, usd_rate: e.target.value })} /></div>
       <div className="space-y-1"><Label>{t("spread")}</Label><Input dir="ltr" type="number" step="0.1" value={m.spread_pct} onChange={(e) => setM({ ...m, spread_pct: e.target.value })} /></div>
       <label className="flex items-center gap-2 text-sm"><Switch checked={m.sales_open} onCheckedChange={(v) => setM({ ...m, sales_open: v })} />{t("salesOpen")}</label>
       <Button variant="gold" onClick={save}>{t("save")}</Button>
@@ -167,29 +206,266 @@ function MarketAdmin() {
   );
 }
 
-function ProductsAdmin() {
+type ProductForm = { sku: string; name_fa: string; name_en: string; description_fa: string; description_en: string; weight_g: string; fineness: string; premium: string; stock: string; category_id: string; image_url: string };
+const emptyProduct: ProductForm = { sku: "", name_fa: "", name_en: "", description_fa: "", description_en: "", weight_g: "", fineness: "0.995", premium: "0", stock: "0", category_id: "", image_url: "" };
+
+function CatalogAdmin() {
   const { t, lang } = useI18n();
   const qc = useQueryClient();
-  const { data } = useQuery({ queryKey: ["adm-products"], queryFn: async () => (await supabase.from("products").select("*").order("sort")).data ?? [] });
-  const [edit, setEdit] = useState<Record<string, { stock: string; premium: string }>>({});
-  const save = async (sku: string) => {
-    const e = edit[sku]; if (!e) return;
-    const { error } = await supabase.from("products").update({ stock: Number(e.stock), premium: Number(e.premium) }).eq("sku", sku);
-    if (error) toast.error(t("genericError")); else { toast.success(t("saved")); qc.invalidateQueries({ queryKey: ["adm-products"] }); }
+  const draft = useServerFn(draftListing);
+  const { data: cats } = useQuery({ queryKey: ["adm-cats"], queryFn: async () => (await supabase.from("categories").select("*").order("sort")).data ?? [] });
+  const { data: products } = useQuery({ queryKey: ["adm-products"], queryFn: async () => (await supabase.from("products").select("*").order("sort")).data ?? [] });
+  const refresh = () => { qc.invalidateQueries({ queryKey: ["adm-products"] }); qc.invalidateQueries({ queryKey: ["adm-cats"] }); qc.invalidateQueries({ queryKey: ["prices"] }); };
+  const [cat, setCat] = useState({ fa: "", en: "" });
+  const [form, setForm] = useState<ProductForm>(emptyProduct);
+  const [row, setRow] = useState("");
+  const [aiBusy, setAiBusy] = useState(false);
+  const [prem, setPrem] = useState<Record<string, string>>({});
+
+  const addCat = async () => {
+    if (!cat.fa.trim() || !cat.en.trim()) return;
+    const { error } = await supabase.from("categories").insert({ name_fa: cat.fa.trim(), name_en: cat.en.trim(), sort: (cats?.length ?? 0) + 1 });
+    if (error) toast.error(t("genericError")); else { setCat({ fa: "", en: "" }); refresh(); }
+  };
+  const patchCat = async (id: string, patch: { active?: boolean }) => {
+    const { error } = await supabase.from("categories").update(patch).eq("id", id); if (error) toast.error(t("genericError")); else refresh();
+  };
+  const delCat = async (id: string) => {
+    if (!window.confirm(t("confirmDelete"))) return;
+    const { error } = await supabase.from("categories").delete().eq("id", id); if (error) toast.error(t("genericError")); else refresh();
+  };
+  const patchProduct = async (sku: string, patch: { stock?: number; active?: boolean; premium?: number; category_id?: string | null }) => {
+    const { error } = await supabase.from("products").update(patch).eq("sku", sku);
+    if (error) toast.error(t("genericError")); else refresh();
+  };
+  const delProduct = async (sku: string) => {
+    if (!window.confirm(t("confirmDelete"))) return;
+    const { error } = await supabase.from("products").delete().eq("sku", sku);
+    if (error) toast.error(t("productHasOrders")); else refresh();
+  };
+  const addProduct = async () => {
+    const weight = Number(form.weight_g), fin = Number(form.fineness);
+    if (!/^[a-z0-9-]{2,40}$/.test(form.sku) || !form.name_fa.trim() || !form.name_en.trim() || !(weight > 0) || !(fin > 0 && fin <= 1)) { toast.error(t("invalidProduct")); return; }
+    const { error } = await supabase.from("products").insert({
+      sku: form.sku, name_fa: form.name_fa.trim(), name_en: form.name_en.trim(),
+      description_fa: form.description_fa || null, description_en: form.description_en || null,
+      weight_g: weight, fineness: fin, premium: Number(form.premium) || 0, stock: Math.max(0, Number(form.stock) || 0),
+      category_id: form.category_id || null, image_url: form.image_url || null, sort: (products?.length ?? 0) + 1,
+    });
+    if (error) toast.error(t("genericError")); else { toast.success(t("saved")); setForm(emptyProduct); setRow(""); refresh(); }
+  };
+  const runAi = async (imageDataUrl?: string) => {
+    setAiBusy(true);
+    try {
+      const d = await draft({ data: { imageDataUrl, row: imageDataUrl ? undefined : row } });
+      setForm((f) => ({ ...f, name_fa: d.name_fa, name_en: d.name_en, description_fa: d.description_fa, description_en: d.description_en,
+        weight_g: d.weight_g ? String(d.weight_g) : f.weight_g, fineness: d.fineness ? String(d.fineness) : f.fineness }));
+      toast.success(t("aiDrafted"));
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : "";
+      toast.error(msg.includes("ai_credits") ? t("aiCredits") : msg.includes("ai_busy") ? t("aiBusy") : t("aiFailed"));
+    } finally { setAiBusy(false); }
+  };
+  const onPhoto = (file?: File) => {
+    if (!file) return;
+    if (file.size > 5_000_000 || !/^image\/(png|jpeg|webp)$/.test(file.type)) { toast.error(t("photoInvalid")); return; }
+    const r = new FileReader(); r.onload = () => runAi(String(r.result)); r.readAsDataURL(file);
+  };
+  const f = (k: keyof ProductForm) => ({ value: form[k], onChange: (e: { target: { value: string } }) => setForm({ ...form, [k]: e.target.value }) });
+
+  return (
+    <div className="mt-4 space-y-6">
+      <section className={`${card} space-y-3`}>
+        <h2 className="font-bold">{t("categories")}</h2>
+        <div className="flex flex-wrap gap-2">
+          {cats?.map((c) => (
+            <div key={c.id} className="flex items-center gap-2 rounded-md border border-border px-3 py-1.5 text-sm">
+              {lang === "fa" ? c.name_fa : c.name_en}
+              <Switch checked={c.active} onCheckedChange={(v) => patchCat(c.id, { active: v })} aria-label={t("visible")} />
+              <button onClick={() => delCat(c.id)} aria-label={t("delete")}><Trash2 className="size-4 text-destructive" /></button>
+            </div>
+          ))}
+        </div>
+        <div className="grid gap-2 sm:grid-cols-[1fr_1fr_auto]">
+          <Input placeholder={t("nameFa")} value={cat.fa} onChange={(e) => setCat({ ...cat, fa: e.target.value })} />
+          <Input placeholder={t("nameEn")} dir="ltr" value={cat.en} onChange={(e) => setCat({ ...cat, en: e.target.value })} />
+          <Button variant="gold" onClick={addCat}><Plus className="size-4" />{t("addCategory")}</Button>
+        </div>
+      </section>
+
+      <section className="grid gap-3 sm:grid-cols-2">
+        {products?.map((p) => (
+          <div key={p.sku} className={`${card} space-y-2 ${p.active ? "" : "opacity-60"}`}>
+            <div className="flex items-start justify-between gap-2">
+              <div><b>{lang === "fa" ? p.name_fa : p.name_en}</b><p className="text-xs text-muted-foreground" dir="ltr">{p.sku} · {Number(p.weight_g)} g · {Number(p.fineness)}</p></div>
+              <label className="flex items-center gap-1 text-xs"><Switch checked={p.active} onCheckedChange={(v) => patchProduct(p.sku, { active: v })} />{t("visible")}</label>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-muted-foreground">{t("stock")}</span>
+              <Button size="icon" variant="outline" aria-label="-" onClick={() => patchProduct(p.sku, { stock: Math.max(0, p.stock - 1) })}><Minus className="size-4" /></Button>
+              <span className="tabular w-10 text-center font-bold">{formatMoney(p.stock, lang)}</span>
+              <Button size="icon" variant="outline" aria-label="+" onClick={() => patchProduct(p.sku, { stock: p.stock + 1 })}><Plus className="size-4" /></Button>
+              <Button size="sm" variant="outline" onClick={() => { const v = window.prompt(t("setStock"), String(p.stock)); if (v !== null && Number(v) >= 0) patchProduct(p.sku, { stock: Math.floor(Number(v)) }); }}>{t("setStock")}</Button>
+            </div>
+            <select className="w-full rounded-md border border-input bg-background p-2 text-sm" value={p.category_id ?? ""} onChange={(e) => patchProduct(p.sku, { category_id: e.target.value || null })}>
+              <option value="">{t("noCategory")}</option>
+              {cats?.map((c) => <option key={c.id} value={c.id}>{lang === "fa" ? c.name_fa : c.name_en}</option>)}
+            </select>
+            <div className="flex gap-2">
+              <Input dir="ltr" type="number" aria-label={t("premium")} placeholder={t("premium")} value={prem[p.sku] ?? String(p.premium)} onChange={(e) => setPrem({ ...prem, [p.sku]: e.target.value })} />
+              <Button size="sm" variant="gold" onClick={() => patchProduct(p.sku, { premium: Number(prem[p.sku] ?? p.premium) })}>{t("save")}</Button>
+              <Button size="icon" variant="outline" aria-label={t("delete")} onClick={() => delProduct(p.sku)}><Trash2 className="size-4 text-destructive" /></Button>
+            </div>
+            <p className="text-xs text-muted-foreground">{t("premium")}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className={`${card} space-y-3`}>
+        <h2 className="font-bold">{t("addProduct")}</h2>
+        <div className="rounded-lg border border-primary/40 p-3 space-y-2">
+          <p className="flex items-center gap-1 text-sm font-semibold"><Sparkles className="size-4 text-primary" />{t("aiListing")}</p>
+          <p className="text-xs text-muted-foreground">{t("aiListingHelp")}</p>
+          <Textarea dir="auto" placeholder={t("aiRowPlaceholder")} value={row} onChange={(e) => setRow(e.target.value)} rows={2} />
+          <div className="flex flex-wrap gap-2">
+            <Button size="sm" variant="outline" disabled={aiBusy || !row.trim()} onClick={() => runAi()}>{aiBusy ? t("aiWorking") : t("aiFromRow")}</Button>
+            <label className={`inline-flex cursor-pointer items-center rounded-md border border-input px-3 text-sm ${aiBusy ? "pointer-events-none opacity-50" : ""}`}>
+              {t("aiFromPhoto")}
+              <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={(e) => onPhoto(e.target.files?.[0])} />
+            </label>
+          </div>
+        </div>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <div className="space-y-1"><Label>{t("sku")}</Label><Input dir="ltr" placeholder="bar-50g" {...f("sku")} /></div>
+          <div className="space-y-1"><Label>{t("category")}</Label>
+            <select className="w-full rounded-md border border-input bg-background p-2 text-sm" {...f("category_id")}>
+              <option value="">{t("noCategory")}</option>
+              {cats?.map((c) => <option key={c.id} value={c.id}>{lang === "fa" ? c.name_fa : c.name_en}</option>)}
+            </select>
+          </div>
+          <div className="space-y-1"><Label>{t("nameFa")}</Label><Input {...f("name_fa")} /></div>
+          <div className="space-y-1"><Label>{t("nameEn")}</Label><Input dir="ltr" {...f("name_en")} /></div>
+          <div className="space-y-1"><Label>{t("descFa")}</Label><Textarea rows={2} {...f("description_fa")} /></div>
+          <div className="space-y-1"><Label>{t("descEn")}</Label><Textarea dir="ltr" rows={2} {...f("description_en")} /></div>
+          <div className="space-y-1"><Label>{t("weightG")}</Label><Input dir="ltr" type="number" step="0.001" {...f("weight_g")} /></div>
+          <div className="space-y-1"><Label>{t("fineness")}</Label><Input dir="ltr" type="number" step="0.001" {...f("fineness")} /></div>
+          <div className="space-y-1"><Label>{t("premium")}</Label><Input dir="ltr" type="number" {...f("premium")} /></div>
+          <div className="space-y-1"><Label>{t("stock")}</Label><Input dir="ltr" type="number" {...f("stock")} /></div>
+          <div className="space-y-1 sm:col-span-2"><Label>{t("imageUrl")}</Label><Input dir="ltr" placeholder="https://" {...f("image_url")} /></div>
+        </div>
+        <Button variant="gold" onClick={addProduct}><Plus className="size-4" />{t("addProduct")}</Button>
+      </section>
+    </div>
+  );
+}
+
+const PROVIDERS = ["zarinpal", "sadad", "mellat", "saman", "parsian", "pasargad", "zibal", "idpay", "nextpay", "other"] as const;
+
+function PaymentsAdmin() {
+  const { t, lang } = useI18n();
+  const qc = useQueryClient();
+  const { data: methods } = useQuery({ queryKey: ["adm-methods"], queryFn: async () => (await supabase.from("payment_methods").select("*").order("sort")).data ?? [] });
+  const { data: gws } = useQuery({ queryKey: ["adm-gateways"], queryFn: async () => (await supabase.from("payment_gateways").select("*").order("created_at")).data ?? [] });
+  const refresh = () => { qc.invalidateQueries({ queryKey: ["adm-methods"] }); qc.invalidateQueries({ queryKey: ["adm-gateways"] }); };
+  const [g, setG] = useState({ provider: "zarinpal", title: "", merchant_id: "", api_key: "", terminal_id: "", callback_url: "" });
+
+  const patchMethod = async (id: string, patch: { enabled?: boolean; min_kyc_level?: number; instructions_fa?: string; instructions_en?: string }) => {
+    const { error } = await supabase.from("payment_methods").update(patch).eq("id", id);
+    if (error) toast.error(t("genericError")); else refresh();
+  };
+  const addGw = async () => {
+    if (!g.title.trim() || !g.merchant_id.trim()) { toast.error(t("gwRequired")); return; }
+    const { error } = await supabase.from("payment_gateways").insert({ ...g, title: g.title.trim(), merchant_id: g.merchant_id.trim() });
+    if (error) toast.error(t("genericError")); else { setG({ ...g, title: "", merchant_id: "", api_key: "", terminal_id: "", callback_url: "" }); refresh(); }
+  };
+  const patchGw = async (id: string, patch: { enabled?: boolean; sandbox?: boolean }) => {
+    const { error } = await supabase.from("payment_gateways").update(patch).eq("id", id); if (error) toast.error(t("genericError")); else refresh();
+  };
+  const delGw = async (id: string) => {
+    if (!window.confirm(t("confirmDelete"))) return;
+    const { error } = await supabase.from("payment_gateways").delete().eq("id", id); if (error) toast.error(t("genericError")); else refresh();
+  };
+
+  return (
+    <div className="mt-4 space-y-6">
+      <section className={`${card} space-y-3`}>
+        <h2 className="font-bold">{t("paymentMethods")}</h2>
+        {methods?.map((m) => (
+          <div key={m.id} className="space-y-2 border-b border-border pb-3 last:border-0">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div><b>{lang === "fa" ? m.name_fa : m.name_en}</b> <Badge variant="secondary">{t(`cur_${m.currency}` as DictKey)}</Badge></div>
+              <label className="flex items-center gap-2 text-sm"><Switch checked={m.enabled} onCheckedChange={(v) => patchMethod(m.id, { enabled: v })} />{t("enabled")}</label>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              <span className="text-muted-foreground">{t("minKyc")}:</span>
+              {[1, 2, 3].map((l) => <Button key={l} size="sm" variant={m.min_kyc_level === l ? "gold" : "outline"} onClick={() => patchMethod(m.id, { min_kyc_level: l })}>{t(`kycL${l}` as DictKey)}</Button>)}
+            </div>
+            <Textarea rows={2} placeholder={t("instructionsFa")} defaultValue={m.instructions_fa ?? ""} onBlur={(e) => e.target.value !== (m.instructions_fa ?? "") && patchMethod(m.id, { instructions_fa: e.target.value })} />
+            {m.currency === "CRYPTO" && <p className="text-xs text-destructive">{t("cryptoLegal")}</p>}
+          </div>
+        ))}
+      </section>
+
+      <section className={`${card} space-y-3`}>
+        <h2 className="font-bold">{t("gateways")}</h2>
+        <p className="text-xs text-muted-foreground">{t("gatewaysHelp")}</p>
+        {gws?.map((x) => (
+          <div key={x.id} className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border p-3 text-sm">
+            <div><b>{x.title}</b> <span className="text-muted-foreground" dir="ltr">({x.provider} · {x.merchant_id?.slice(0, 4)}••••)</span></div>
+            <div className="flex items-center gap-3">
+              <label className="flex items-center gap-1"><Switch checked={x.sandbox} onCheckedChange={(v) => patchGw(x.id, { sandbox: v })} />{t("testMode")}</label>
+              <label className="flex items-center gap-1"><Switch checked={x.enabled} onCheckedChange={(v) => patchGw(x.id, { enabled: v })} />{t("enabled")}</label>
+              <button onClick={() => delGw(x.id)} aria-label={t("delete")}><Trash2 className="size-4 text-destructive" /></button>
+            </div>
+          </div>
+        ))}
+        <div className="grid gap-2 sm:grid-cols-2">
+          <div className="space-y-1"><Label>{t("gwProvider")}</Label>
+            <select className="w-full rounded-md border border-input bg-background p-2 text-sm" value={g.provider} onChange={(e) => setG({ ...g, provider: e.target.value })}>
+              {PROVIDERS.map((p) => <option key={p} value={p}>{t(`gw_${p}` as DictKey)}</option>)}
+            </select>
+          </div>
+          <div className="space-y-1"><Label>{t("gwTitle")}</Label><Input value={g.title} onChange={(e) => setG({ ...g, title: e.target.value })} /></div>
+          <div className="space-y-1"><Label>{t("gwMerchant")}</Label><Input dir="ltr" autoComplete="off" value={g.merchant_id} onChange={(e) => setG({ ...g, merchant_id: e.target.value })} /></div>
+          <div className="space-y-1"><Label>{t("gwApiKey")}</Label><Input dir="ltr" type="password" autoComplete="new-password" value={g.api_key} onChange={(e) => setG({ ...g, api_key: e.target.value })} /></div>
+          <div className="space-y-1"><Label>{t("gwTerminal")}</Label><Input dir="ltr" value={g.terminal_id} onChange={(e) => setG({ ...g, terminal_id: e.target.value })} /></div>
+          <div className="space-y-1"><Label>{t("gwCallback")}</Label><Input dir="ltr" placeholder="https://" value={g.callback_url} onChange={(e) => setG({ ...g, callback_url: e.target.value })} /></div>
+        </div>
+        <Button variant="gold" onClick={addGw}><Plus className="size-4" />{t("addGateway")}</Button>
+      </section>
+    </div>
+  );
+}
+
+function DeliveryAdmin() {
+  const { t, lang } = useI18n();
+  const qc = useQueryClient();
+  const { data } = useQuery({ queryKey: ["zones"], queryFn: async () => (await supabase.from("delivery_zones").select("*").order("sort")).data ?? [] });
+  const patch = async (province: string, k: "capital_min" | "capital_max" | "other_min" | "other_max", v: string) => {
+    const n = Math.floor(Number(v)); if (!(n >= 1 && n <= 60)) return;
+    const { error } = await supabase.from("delivery_zones").update({ [k]: n }).eq("province", province);
+    if (error) toast.error(t("genericError")); else qc.invalidateQueries({ queryKey: ["zones"] });
   };
   return (
-    <div className="mt-4 grid gap-3 sm:grid-cols-2">
-      {data?.map((p) => {
-        const e = edit[p.sku] ?? { stock: String(p.stock), premium: String(p.premium) };
-        return (
-          <div key={p.sku} className={`${card} space-y-2`}>
-            <b>{lang === "fa" ? p.name_fa : p.name_en}</b>
-            <div className="space-y-1"><Label>{t("stock")}</Label><Input dir="ltr" type="number" value={e.stock} onChange={(x) => setEdit({ ...edit, [p.sku]: { ...e, stock: x.target.value } })} /></div>
-            <div className="space-y-1"><Label>{t("premium")}</Label><Input dir="ltr" type="number" value={e.premium} onChange={(x) => setEdit({ ...edit, [p.sku]: { ...e, premium: x.target.value } })} /></div>
-            <Button size="sm" variant="gold" onClick={() => save(p.sku)}>{t("save")}</Button>
-          </div>
-        );
-      })}
+    <div className={`${card} mt-4 overflow-x-auto`}>
+      <p className="mb-3 text-sm text-muted-foreground">{t("deliveryHelp")}</p>
+      <table className="w-full text-sm">
+        <thead><tr className="text-muted-foreground"><th className="p-1 text-start">{t("province")}</th><th>{t("capitalDays")}</th><th>{t("otherDays")}</th></tr></thead>
+        <tbody>
+          {data?.map((z) => (
+            <tr key={z.province} className="border-t border-border">
+              <td className="p-1">{z.province}</td>
+              {(["capital", "other"] as const).map((k) => (
+                <td key={k} className="p-1"><div className="flex items-center justify-center gap-1" dir="ltr">
+                  <Input className="h-8 w-14" type="number" defaultValue={z[`${k}_min`]} onBlur={(e) => patch(z.province, `${k}_min`, e.target.value)} />–
+                  <Input className="h-8 w-14" type="number" defaultValue={z[`${k}_max`]} onBlur={(e) => patch(z.province, `${k}_max`, e.target.value)} />
+                </div></td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <span className="sr-only">{lang}</span>
     </div>
   );
 }
