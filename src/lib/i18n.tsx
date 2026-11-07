@@ -283,6 +283,7 @@ const dict = {
 } as const;
 
 export type DictKey = keyof typeof dict;
+export const hasKey = (k: string): k is DictKey => k in dict;
 
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: DictKey) => string };
 const I18nContext = createContext<Ctx>({ lang: "fa", setLang: () => {}, t: (k) => dict[k].fa });
