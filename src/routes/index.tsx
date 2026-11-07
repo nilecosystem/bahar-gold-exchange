@@ -24,6 +24,7 @@ export const Route = createFileRoute("/")({
 function StoreHome() {
   const { t, lang } = useI18n();
   const { data: cats } = useQuery(categoriesQuery);
+  const { data: products } = useLivePrices();
   const { data: ann } = useQuery({
     queryKey: ["announcement"],
     queryFn: async () => (await supabase.from("market").select("announcement_fa, announcement_en").eq("id", 1).single()).data,
