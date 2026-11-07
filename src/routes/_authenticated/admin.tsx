@@ -42,7 +42,7 @@ function Admin() {
         </TabsList>
         <TabsContent value="orders"><OrdersAdmin /></TabsContent>
         <TabsContent value="catalog"><CatalogAdmin /></TabsContent>
-        <TabsContent value="market"><MarketAdmin /></TabsContent>
+        <TabsContent value="market"><AnnouncementAdmin /><MarketAdmin /></TabsContent>
         <TabsContent value="payments"><PaymentsAdmin /></TabsContent>
         <TabsContent value="delivery"><DeliveryAdmin /></TabsContent>
         <TabsContent value="kyc"><KycAdmin /></TabsContent>
@@ -215,6 +215,28 @@ function KycAdmin() {
           )}
         </div>
       ))}
+    </div>
+  );
+}
+
+function AnnouncementAdmin() {
+  const { t } = useI18n();
+  const [a, setA] = useState({ fa: "", en: "" });
+  useEffect(() => { supabase.from("market").select("announcement_fa, announcement_en").eq("id", 1).single().then(({ data }) => data && setA({ fa: data.announcement_fa ?? "", en: data.announcement_en ?? "" })); }, []);
+  const save = async () => {
+    const { error } = await supabase.from("market").update({ announcement_fa: a.fa.trim() || null, announcement_en: a.en.trim() || null }).eq("id", 1);
+    if (error) toast.error(t("genericError")); else toast.success(t("saved"));
+  };
+  return (
+    <div className={`${card} mt-4 max-w-md space-y-3`}>
+      <h2 className="font-bold">{t("announcement")}</h2>
+      <p className="text-xs text-muted-foreground">{t("announcementHelp")}</p>
+      <Textarea rows={4} placeholder={t("descFa")} value={a.fa} onChange={(e) => setA({ ...a, fa: e.target.value })} />
+      <Textarea rows={4} dir="ltr" placeholder={t("descEn")} value={a.en} onChange={(e) => setA({ ...a, en: e.target.value })} />
+      <div className="flex gap-2">
+        <Button variant="gold" onClick={save}>{t("save")}</Button>
+        <Button variant="outline" onClick={() => setA({ fa: "", en: "" })}>{t("clear")}</Button>
+      </div>
     </div>
   );
 }

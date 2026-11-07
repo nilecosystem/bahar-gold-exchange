@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BadgeCheck, Info, KeyRound, ShieldCheck } from "lucide-react";
+import { BadgeCheck, Info, Megaphone, KeyRound, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatDate, formatMoney, useI18n } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 import { MarketBoard } from "@/components/MarketBoard";
 import heroImg from "@/assets/hero-vault.jpg";
 import { categoriesQuery, useLivePrices } from "@/lib/prices";
@@ -25,6 +26,12 @@ function Index() {
   const { t, lang } = useI18n();
   const { data, isLoading } = useLivePrices();
   const { data: cats } = useQuery(categoriesQuery);
+  const { data: ann } = useQuery({
+    queryKey: ["announcement"],
+    queryFn: async () => (await supabase.from("market").select("announcement_fa, announcement_en").eq("id", 1).single()).data,
+    refetchInterval: 60_000,
+  });
+  const notice = lang === "fa" ? ann?.announcement_fa : ann?.announcement_en || ann?.announcement_fa;
   const open = data?.[0]?.sales_open ?? true;
   const nf = new Intl.NumberFormat(lang === "fa" ? "fa-IR" : "en-US", { maximumFractionDigits: 3 });
   const groups = [
@@ -51,6 +58,14 @@ function Index() {
       </section>
 
       <MarketBoard />
+      {notice && (
+        <section className="mx-auto max-w-6xl px-4 pb-6">
+          <div role="status" className="flex gap-3 rounded-xl border border-primary/40 bg-card/85 p-4 shadow-gold backdrop-blur">
+            <Megaphone className="mt-0.5 size-5 shrink-0 text-primary" />
+            <div><p className="font-bold text-primary">{t("announcement")}</p><p className="mt-1 whitespace-pre-line text-sm leading-7">{notice}</p></div>
+          </div>
+        </section>
+      )}
       <section className="mx-auto max-w-6xl px-4 pb-16">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2 text-sm">
