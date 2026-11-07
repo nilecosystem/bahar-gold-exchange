@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { formatDate, formatMoney, useI18n } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { MarketBoard } from "@/components/MarketBoard";
+import heroImg from "@/assets/hero-vault.jpg";
 import { categoriesQuery, useLivePrices } from "@/lib/prices";
 
 export const Route = createFileRoute("/")({
@@ -33,9 +34,12 @@ function Index() {
 
   return (
     <main>
-      <section className="bg-gradient-hero">
-        <div className="mx-auto max-w-6xl px-4 pb-8 pt-10 md:pt-16">
-          <h1 className="max-w-2xl text-3xl font-extrabold leading-tight md:text-5xl">{t("heroTitle")}</h1>
+      <section className="relative isolate overflow-hidden border-b border-border">
+        <img src={heroImg} alt="" width={1920} height={912} className="absolute inset-0 -z-20 size-full object-cover object-left" />
+        <div className="absolute inset-0 -z-10 bg-hero-overlay" />
+        <div className="mx-auto max-w-6xl px-4 pb-12 pt-12 md:pb-20 md:pt-20">
+          <p className="mb-3 inline-block rounded-full border border-primary/40 bg-background/40 px-3 py-1 text-xs font-semibold text-primary backdrop-blur">{t("brand")}</p>
+          <h1 className="text-gold-gradient max-w-2xl text-3xl font-extrabold leading-tight md:text-5xl">{t("heroTitle")}</h1>
           <p className="mt-3 max-w-xl text-muted-foreground">{t("heroSub")}</p>
           <Button variant="outline" className="mt-4" asChild><Link to="/assistant">{t("askAssistant")}</Link></Button>
           <div className="mt-6 flex flex-wrap gap-4 text-sm text-muted-foreground">
