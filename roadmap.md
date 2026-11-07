@@ -34,3 +34,4 @@
 - [ ] Replace demo photos with real ones — waiting for the user's photos
 - [x] Install as phone app (home-screen icon)
 - [x] Installed phone app uses the live store data (same site)
+- [x] Admin notice box shown mid home page
