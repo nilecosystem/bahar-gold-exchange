@@ -11,11 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
 import { Route as AuthenticatedSupportRouteImport } from './routes/_authenticated/support'
+import { Route as ApiCoinChatRouteImport } from './routes/api/coin-chat'
+import { Route as AssistantThreadIdRouteImport } from './routes/assistant.$threadId'
 import { Route as AuthenticatedBuySkuRouteImport } from './routes/_authenticated/buy.$sku'
 
 const IndexRoute = IndexRouteImport.update({
@@ -25,6 +28,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -52,6 +60,16 @@ const AuthenticatedSupportRoute = AuthenticatedSupportRouteImport.update({
   path: '/support',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiCoinChatRoute = ApiCoinChatRouteImport.update({
+  id: '/api/coin-chat',
+  path: '/api/coin-chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssistantThreadIdRoute = AssistantThreadIdRouteImport.update({
+  id: '/$threadId',
+  path: '/$threadId',
+  getParentRoute: () => AssistantRoute,
+} as any)
 const AuthenticatedBuySkuRoute = AuthenticatedBuySkuRouteImport.update({
   id: '/buy/$sku',
   path: '/buy/$sku',
@@ -60,56 +78,88 @@ const AuthenticatedBuySkuRoute = AuthenticatedBuySkuRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRouteWithChildren
   '/auth': typeof AuthRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/orders': typeof AuthenticatedOrdersRoute
   '/support': typeof AuthenticatedSupportRoute
+  '/api/coin-chat': typeof ApiCoinChatRoute
+  '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/assistant': typeof AssistantRouteWithChildren
   '/auth': typeof AuthRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/orders': typeof AuthenticatedOrdersRoute
   '/support': typeof AuthenticatedSupportRoute
+  '/api/coin-chat': typeof ApiCoinChatRoute
+  '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/assistant': typeof AssistantRouteWithChildren
   '/auth': typeof AuthRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/orders': typeof AuthenticatedOrdersRoute
   '/_authenticated/support': typeof AuthenticatedSupportRoute
+  '/api/coin-chat': typeof ApiCoinChatRoute
+  '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/_authenticated/buy/$sku': typeof AuthenticatedBuySkuRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/auth' | '/account' | '/admin' | '/orders' | '/support' | '/buy/$sku'
+    | '/'
+    | '/assistant'
+    | '/auth'
+    | '/account'
+    | '/admin'
+    | '/orders'
+    | '/support'
+    | '/api/coin-chat'
+    | '/assistant/$threadId'
+    | '/buy/$sku'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/auth' | '/account' | '/admin' | '/orders' | '/support' | '/buy/$sku'
+    | '/'
+    | '/assistant'
+    | '/auth'
+    | '/account'
+    | '/admin'
+    | '/orders'
+    | '/support'
+    | '/api/coin-chat'
+    | '/assistant/$threadId'
+    | '/buy/$sku'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/assistant'
     | '/auth'
     | '/_authenticated/account'
     | '/_authenticated/admin'
     | '/_authenticated/orders'
     | '/_authenticated/support'
+    | '/api/coin-chat'
+    | '/assistant/$threadId'
     | '/_authenticated/buy/$sku'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AssistantRoute: typeof AssistantRouteWithChildren
   AuthRoute: typeof AuthRoute
+  ApiCoinChatRoute: typeof ApiCoinChatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -126,6 +176,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -163,6 +220,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSupportRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/coin-chat': {
+      id: '/api/coin-chat'
+      path: '/api/coin-chat'
+      fullPath: '/api/coin-chat'
+      preLoaderRoute: typeof ApiCoinChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assistant/$threadId': {
+      id: '/assistant/$threadId'
+      path: '/$threadId'
+      fullPath: '/assistant/$threadId'
+      preLoaderRoute: typeof AssistantThreadIdRouteImport
+      parentRoute: typeof AssistantRoute
+    }
     '/_authenticated/buy/$sku': {
       id: '/_authenticated/buy/$sku'
       path: '/buy/$sku'
@@ -192,10 +263,24 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface AssistantRouteChildren {
+  AssistantThreadIdRoute: typeof AssistantThreadIdRoute
+}
+
+const AssistantRouteChildren: AssistantRouteChildren = {
+  AssistantThreadIdRoute: AssistantThreadIdRoute,
+}
+
+const AssistantRouteWithChildren = AssistantRoute._addFileChildren(
+  AssistantRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AssistantRoute: AssistantRouteWithChildren,
   AuthRoute: AuthRoute,
+  ApiCoinChatRoute: ApiCoinChatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
