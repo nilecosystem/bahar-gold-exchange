@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Add store-grounded AI coin/delivery assistant with browser-only threaded history and verify answers
 - [x] Verify previous coin store: sales already open, four active products and mobile purchase links render; online payments still unconnected
 - [x] Review uploaded multi-section store brief and create a phased implementation checklist
 - [ ] Phase 1: Audit existing store, remove production exposure of sample data, establish multi-section store foundation
