@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Verify previous coin store: sales already open, four active products and mobile purchase links render; online payments still unconnected
 - [x] Review uploaded multi-section store brief and create a phased implementation checklist
 - [ ] Phase 1: Audit existing store, remove production exposure of sample data, establish multi-section store foundation
 - [ ] Phase 2: Categories, product variants, images and administrator-managed catalog
