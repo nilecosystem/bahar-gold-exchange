@@ -1,0 +1,2 @@
+ALTER TABLE public.categories ADD COLUMN storefront_group text NOT NULL DEFAULT 'other' CHECK (storefront_group IN ('gift_cards','software','gold','currency','other'));
+UPDATE public.categories SET storefront_group='gold' WHERE id IN ('00000000-0000-0000-0000-0000000000c1','00000000-0000-0000-0000-0000000000c2','00000000-0000-0000-0000-0000000000c3');
