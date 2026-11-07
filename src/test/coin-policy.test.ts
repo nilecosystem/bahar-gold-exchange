@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { COIN_POLICY } from "@/lib/coin-policy.server";
 describe("Coin assistant store rules", () => {
   it("does not enable online payments", () => expect(COIN_POLICY.paymentOnline).toBe(false));
-  it("does not promise active shipping", () => expect(COIN_POLICY.shippingActive).toBe(false));
+  it("offers insured post delivery", () => expect(COIN_POLICY.shippingActive).toBe(true));
   it("requires ID and code for ready-order pickup", () =>
     expect(COIN_POLICY.pickup).toEqual({ identityCard: true, pickupCode: true, readyOrder: true }));
   it("locks prices at order submission", () => expect(COIN_POLICY.priceLockedAtOrder).toBe(true));
