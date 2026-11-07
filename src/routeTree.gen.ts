@@ -20,6 +20,7 @@ import { Route as AuthenticatedSupportRouteImport } from './routes/_authenticate
 import { Route as ApiCoinChatRouteImport } from './routes/api/coin-chat'
 import { Route as AssistantThreadIdRouteImport } from './routes/assistant.$threadId'
 import { Route as AuthenticatedBuySkuRouteImport } from './routes/_authenticated/buy.$sku'
+import { Route as ApiPublicRefreshPricesRouteImport } from './routes/api/public/refresh-prices'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -75,6 +76,11 @@ const AuthenticatedBuySkuRoute = AuthenticatedBuySkuRouteImport.update({
   path: '/buy/$sku',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiPublicRefreshPricesRoute = ApiPublicRefreshPricesRouteImport.update({
+  id: '/api/public/refresh-prices',
+  path: '/api/public/refresh-prices',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -87,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/api/coin-chat': typeof ApiCoinChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
+  '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -99,6 +106,7 @@ export interface FileRoutesByTo {
   '/api/coin-chat': typeof ApiCoinChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
+  '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -113,6 +121,7 @@ export interface FileRoutesById {
   '/api/coin-chat': typeof ApiCoinChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/_authenticated/buy/$sku': typeof AuthenticatedBuySkuRoute
+  '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -127,6 +136,7 @@ export interface FileRouteTypes {
     | '/api/coin-chat'
     | '/assistant/$threadId'
     | '/buy/$sku'
+    | '/api/public/refresh-prices'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -139,6 +149,7 @@ export interface FileRouteTypes {
     | '/api/coin-chat'
     | '/assistant/$threadId'
     | '/buy/$sku'
+    | '/api/public/refresh-prices'
   id:
     | '__root__'
     | '/'
@@ -152,6 +163,7 @@ export interface FileRouteTypes {
     | '/api/coin-chat'
     | '/assistant/$threadId'
     | '/_authenticated/buy/$sku'
+    | '/api/public/refresh-prices'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -160,6 +172,7 @@ export interface RootRouteChildren {
   AssistantRoute: typeof AssistantRouteWithChildren
   AuthRoute: typeof AuthRoute
   ApiCoinChatRoute: typeof ApiCoinChatRoute
+  ApiPublicRefreshPricesRoute: typeof ApiPublicRefreshPricesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -241,6 +254,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedBuySkuRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/refresh-prices': {
+      id: '/api/public/refresh-prices'
+      path: '/api/public/refresh-prices'
+      fullPath: '/api/public/refresh-prices'
+      preLoaderRoute: typeof ApiPublicRefreshPricesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -281,6 +301,7 @@ const rootRouteChildren: RootRouteChildren = {
   AssistantRoute: AssistantRouteWithChildren,
   AuthRoute: AuthRoute,
   ApiCoinChatRoute: ApiCoinChatRoute,
+  ApiPublicRefreshPricesRoute: ApiPublicRefreshPricesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
