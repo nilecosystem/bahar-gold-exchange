@@ -3,6 +3,7 @@ import { BadgeCheck, Info, KeyRound, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatDate, formatMoney, useI18n } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
+import { MarketBoard } from "@/components/MarketBoard";
 import { categoriesQuery, useLivePrices } from "@/lib/prices";
 
 export const Route = createFileRoute("/")({
@@ -45,6 +46,7 @@ function Index() {
         </div>
       </section>
 
+      <MarketBoard />
       <section className="mx-auto max-w-6xl px-4 pb-16">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2 text-sm">
