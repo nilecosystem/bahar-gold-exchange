@@ -68,6 +68,50 @@ export type Database = {
         }
         Relationships: []
       }
+      invoices: {
+        Row: {
+          buyer_mobile: string | null
+          buyer_name: string | null
+          buyer_national_id: string | null
+          id: string
+          issued_at: string
+          issued_by: string
+          number: string
+          order_id: string
+          user_id: string
+        }
+        Insert: {
+          buyer_mobile?: string | null
+          buyer_name?: string | null
+          buyer_national_id?: string | null
+          id?: string
+          issued_at?: string
+          issued_by?: string
+          number?: string
+          order_id: string
+          user_id: string
+        }
+        Update: {
+          buyer_mobile?: string | null
+          buyer_name?: string | null
+          buyer_national_id?: string | null
+          id?: string
+          issued_at?: string
+          issued_by?: string
+          number?: string
+          order_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoices_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       market: {
         Row: {
           board: Json
@@ -442,6 +486,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      issue_invoice: { Args: { _order: string }; Returns: string }
       place_order: {
         Args: {
           _address?: string
