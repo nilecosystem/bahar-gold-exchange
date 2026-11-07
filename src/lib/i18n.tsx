@@ -242,6 +242,8 @@ const dict = {
   storeTitle: { fa: "نیلی استور", en: "Nili Store" },
   storeSub: { fa: "اولین فروشگاه با قابلیت عرضه جنس‌های خارجی در ایران و ارائه محصولات ایرانی به اقصی نقاط دنیا", en: "The first store offering foreign goods in Iran and delivering Iranian products worldwide" },
   storeCats: { fa: "دسته‌بندی‌ها", en: "Categories" },
+  allCats: { fa: "همه", en: "All" },
+  viewAll: { fa: "مشاهده همه", en: "View all" },
   navShop: { fa: "فروشگاه", en: "Shop" },
   allOrders: { fa: "همهٔ سفارش‌ها", en: "All orders" },
   customer: { fa: "مشتری", en: "Customer" },

@@ -7,6 +7,10 @@ import { formatMoney, useI18n } from "@/lib/i18n";
 import { categoriesQuery, useLivePrices } from "@/lib/prices";
 
 export const Route = createFileRoute("/shop")({
+  validateSearch: (s: Record<string, unknown>) => {
+    const cat = typeof s.cat === "string" && s.cat ? s.cat : undefined;
+    return cat ? { cat } : {};
+  },
   head: () => ({
     meta: [
       { title: "فروشگاه سکه و شمش طلا | Nili" },
