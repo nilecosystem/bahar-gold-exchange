@@ -61,7 +61,7 @@ function OrdersAdmin() {
   };
   const handOver = async (id: string) => {
     const { data: ok } = await supabase.rpc("hand_over", { _order: id, _code: (codes[id] ?? "").trim() });
-    if (!ok) return toast.error(t("wrongCode"));
+    if (!ok) { toast.error(t("wrongCode")); return; }
     toast.success(t("done")); refresh();
   };
   const monthStart = new Date(); monthStart.setDate(1); monthStart.setHours(0, 0, 0, 0);
@@ -199,7 +199,7 @@ function TicketsAdmin() {
   const [replies, setReplies] = useState<Record<string, string>>({});
   const { data } = useQuery({ queryKey: ["adm-tickets"], queryFn: async () => (await supabase.from("tickets").select("*").order("created_at", { ascending: false })).data ?? [] });
   const send = async (id: string) => {
-    const { error } = await supabase.from("tickets").update({ reply: replies[id], status: "answered" }).eq("id", id);
+    const { error } = await supabase.from("tickets").update({ reply: replies[id] ?? "", status: "answered" }).eq("id", id);
     if (error) toast.error(t("genericError")); else qc.invalidateQueries({ queryKey: ["adm-tickets"] });
   };
   return (

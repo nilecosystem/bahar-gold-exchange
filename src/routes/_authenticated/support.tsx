@@ -28,7 +28,7 @@ function Support() {
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
     const { error } = await supabase.from("tickets").insert({ subject: subject.trim(), message: message.trim(), user_id: user.id });
-    if (error) return toast.error(t("genericError"));
+    if (error) { toast.error(t("genericError")); return; }
     setSubject(""); setMessage("");
     toast.success(t("saved"));
     qc.invalidateQueries({ queryKey: ["my-tickets"] });

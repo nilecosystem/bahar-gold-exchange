@@ -20,7 +20,7 @@ function Buy() {
   const { data } = useLivePrices();
   const p = data?.find((x) => x.sku === sku);
   const [qty, setQty] = useState(1);
-  const [branch, setBranch] = useState(BRANCHES[0].id);
+  const [branch, setBranch] = useState(BRANCHES[0]!.id);
   const [kyc, setKyc] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -32,7 +32,7 @@ function Buy() {
     setBusy(true);
     const { error } = await supabase.rpc("place_order", { _sku: sku, _qty: qty, _branch: branch });
     setBusy(false);
-    if (error) return toast.error(errorText(error.message, t));
+    if (error) { toast.error(errorText(error.message, t)); return; }
     toast.success(t("orderPlaced"));
     navigate({ to: "/orders" });
   };

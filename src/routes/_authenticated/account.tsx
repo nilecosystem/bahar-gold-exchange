@@ -34,14 +34,14 @@ function Account() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const v = { ...f, mobile: normalizeDigits(f.mobile), national_id: normalizeDigits(f.national_id), card_number: normalizeDigits(f.card_number) };
-    if (!v.full_name.trim()) return toast.error(t("invalid_name"));
-    if (!isValidMobile(v.mobile)) return toast.error(t("invalid_mobile"));
-    if (!isValidNationalId(v.national_id)) return toast.error(t("invalid_national_id"));
-    if (!isValidCard(v.card_number)) return toast.error(t("invalid_card"));
+    if (!v.full_name.trim()) { toast.error(t("invalid_name")); return; }
+    if (!isValidMobile(v.mobile)) { toast.error(t("invalid_mobile")); return; }
+    if (!isValidNationalId(v.national_id)) { toast.error(t("invalid_national_id")); return; }
+    if (!isValidCard(v.card_number)) { toast.error(t("invalid_card")); return; }
     setBusy(true);
     const { error } = await supabase.from("profiles").update({ ...v, kyc_status: "pending" }).eq("id", user.id);
     setBusy(false);
-    if (error) return toast.error(errorText(error.message, t));
+    if (error) { toast.error(errorText(error.message, t)); return; }
     setStatus("pending");
     toast.success(t("saved"));
   };
