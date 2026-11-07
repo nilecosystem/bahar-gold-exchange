@@ -27,8 +27,8 @@ function Index() {
   const open = data?.[0]?.sales_open ?? true;
   const nf = new Intl.NumberFormat(lang === "fa" ? "fa-IR" : "en-US", { maximumFractionDigits: 3 });
   const groups = [
-    ...(cats ?? []).map((c) => ({ id: c.id, name: lang === "fa" ? c.name_fa : c.name_en, items: (data ?? []).filter((p) => p.category_id === c.id) })),
-    { id: "other", name: "", items: (data ?? []).filter((p) => !cats?.some((c) => c.id === p.category_id)) },
+    ...(cats ?? []).map((c) => ({ id: c.id, name: lang === "fa" ? c.name_fa : c.name_en, desc: lang === "fa" ? c.description_fa : c.description_en, img: c.image_url, items: (data ?? []).filter((p) => p.category_id === c.id) })),
+    { id: "other", name: "", desc: null as string | null, img: null as string | null, items: (data ?? []).filter((p) => !cats?.some((c) => c.id === p.category_id)) },
   ].filter((g) => g.items.length > 0);
 
   return (
@@ -65,7 +65,7 @@ function Index() {
         )}
         {groups.map((g) => (
         <div key={g.id} className="mb-8">
-        <h2 className="mb-3 text-lg font-bold text-primary">{g.name}</h2>
+        <div className="mb-3 flex items-center gap-3">{g.img && <img src={g.img} alt="" className="size-10 rounded-full object-cover" />}<div><h2 className="text-lg font-bold text-primary">{g.name}</h2>{g.desc && <p className="text-xs text-muted-foreground">{g.desc}</p>}</div></div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {g.items.map((p) => (
             <article key={p.sku} className="flex flex-col rounded-xl border border-border bg-card/85 p-5 shadow-gold backdrop-blur">
