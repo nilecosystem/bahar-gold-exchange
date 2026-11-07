@@ -124,8 +124,7 @@
 
 @media print {
   body { background: none; }
-  header, nav { display: none; }
-  .invoice-sheet { border: 1px solid #000; }
+  .site-header { display: none; }
 }
 
 @utility bg-gradient-gold { background-image: var(--gradient-gold); }

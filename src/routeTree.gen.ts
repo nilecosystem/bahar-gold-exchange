@@ -20,6 +20,7 @@ import { Route as AuthenticatedSupportRouteImport } from './routes/_authenticate
 import { Route as ApiCoinChatRouteImport } from './routes/api/coin-chat'
 import { Route as AssistantThreadIdRouteImport } from './routes/assistant.$threadId'
 import { Route as AuthenticatedBuySkuRouteImport } from './routes/_authenticated/buy.$sku'
+import { Route as AuthenticatedInvoiceIdRouteImport } from './routes/_authenticated/invoice.$id'
 import { Route as ApiPublicRefreshPricesRouteImport } from './routes/api/public/refresh-prices'
 
 const IndexRoute = IndexRouteImport.update({
@@ -76,6 +77,11 @@ const AuthenticatedBuySkuRoute = AuthenticatedBuySkuRouteImport.update({
   path: '/buy/$sku',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedInvoiceIdRoute = AuthenticatedInvoiceIdRouteImport.update({
+  id: '/invoice/$id',
+  path: '/invoice/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const ApiPublicRefreshPricesRoute = ApiPublicRefreshPricesRouteImport.update({
   id: '/api/public/refresh-prices',
   path: '/api/public/refresh-prices',
@@ -93,6 +99,7 @@ export interface FileRoutesByFullPath {
   '/api/coin-chat': typeof ApiCoinChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
+  '/invoice/$id': typeof AuthenticatedInvoiceIdRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
 }
 export interface FileRoutesByTo {
@@ -106,6 +113,7 @@ export interface FileRoutesByTo {
   '/api/coin-chat': typeof ApiCoinChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
+  '/invoice/$id': typeof AuthenticatedInvoiceIdRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
 }
 export interface FileRoutesById {
@@ -121,6 +129,7 @@ export interface FileRoutesById {
   '/api/coin-chat': typeof ApiCoinChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/_authenticated/buy/$sku': typeof AuthenticatedBuySkuRoute
+  '/_authenticated/invoice/$id': typeof AuthenticatedInvoiceIdRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
 }
 export interface FileRouteTypes {
@@ -136,6 +145,7 @@ export interface FileRouteTypes {
     | '/api/coin-chat'
     | '/assistant/$threadId'
     | '/buy/$sku'
+    | '/invoice/$id'
     | '/api/public/refresh-prices'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -149,6 +159,7 @@ export interface FileRouteTypes {
     | '/api/coin-chat'
     | '/assistant/$threadId'
     | '/buy/$sku'
+    | '/invoice/$id'
     | '/api/public/refresh-prices'
   id:
     | '__root__'
@@ -163,6 +174,7 @@ export interface FileRouteTypes {
     | '/api/coin-chat'
     | '/assistant/$threadId'
     | '/_authenticated/buy/$sku'
+    | '/_authenticated/invoice/$id'
     | '/api/public/refresh-prices'
   fileRoutesById: FileRoutesById
 }
@@ -254,6 +266,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedBuySkuRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/invoice/$id': {
+      id: '/_authenticated/invoice/$id'
+      path: '/invoice/$id'
+      fullPath: '/invoice/$id'
+      preLoaderRoute: typeof AuthenticatedInvoiceIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/public/refresh-prices': {
       id: '/api/public/refresh-prices'
       path: '/api/public/refresh-prices'
@@ -270,6 +289,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedOrdersRoute: typeof AuthenticatedOrdersRoute
   AuthenticatedSupportRoute: typeof AuthenticatedSupportRoute
   AuthenticatedBuySkuRoute: typeof AuthenticatedBuySkuRoute
+  AuthenticatedInvoiceIdRoute: typeof AuthenticatedInvoiceIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -278,6 +298,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedOrdersRoute: AuthenticatedOrdersRoute,
   AuthenticatedSupportRoute: AuthenticatedSupportRoute,
   AuthenticatedBuySkuRoute: AuthenticatedBuySkuRoute,
+  AuthenticatedInvoiceIdRoute: AuthenticatedInvoiceIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
