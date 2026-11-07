@@ -37,7 +37,7 @@ function Orders() {
               <p className="mt-1 text-xs text-muted-foreground">{o.delivery_method === "post"
                 ? `${t("deliveryPost")} · ${o.province} – ${o.city} · ${t("eta")}: ${formatMoney(o.eta_min, lang)}–${formatMoney(o.eta_max, lang)} ${t("days")}`
                 : b ? (lang === "fa" ? b.fa : b.en) : o.branch} · {formatDate(o.created_at, lang)}</p>
-              {o.invoices?.[0] && <Link to="/invoice/$id" params={{ id: o.invoices[0].id }} className="mt-2 inline-block text-sm text-primary underline">{t("viewInvoice")}</Link>}
+              {o.invoices?.id && <Link to="/invoice/$id" params={{ id: o.invoices.id }} className="mt-2 inline-block text-sm text-primary underline">{t("viewInvoice")}</Link>}
               {o.status === "pending_payment" && <p className="mt-3 text-xs text-muted-foreground">{t("paymentNote")}</p>}
               {showCode && (
                 <div className="mt-4 rounded-lg border border-primary/50 p-4 text-center">
