@@ -443,7 +443,7 @@ function DeliveryAdmin() {
   const { data } = useQuery({ queryKey: ["zones"], queryFn: async () => (await supabase.from("delivery_zones").select("*").order("sort")).data ?? [] });
   const patch = async (province: string, k: "capital_min" | "capital_max" | "other_min" | "other_max", v: string) => {
     const n = Math.floor(Number(v)); if (!(n >= 1 && n <= 60)) return;
-    const { error } = await supabase.from("delivery_zones").update({ [k]: n }).eq("province", province);
+    const { error } = await supabase.from("delivery_zones").update({ [k]: n } as { capital_min?: number }).eq("province", province);
     if (error) toast.error(t("genericError")); else qc.invalidateQueries({ queryKey: ["zones"] });
   };
   return (

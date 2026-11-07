@@ -68,7 +68,8 @@ export const draftListing = createServerFn({ method: "POST" })
         },
       },
     });
-    const text = await result.text.catch(() => "");
+    let text = "";
+    try { text = await result.text; } catch { text = ""; }
     if (failure === "402") throw new Error("ai_credits");
     if (failure === "429") throw new Error("ai_busy");
     if (failure) throw new Error("ai_failed");
