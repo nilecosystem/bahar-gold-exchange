@@ -14,10 +14,68 @@ export type Database = {
   }
   public: {
     Tables: {
+      categories: {
+        Row: {
+          active: boolean
+          created_at: string
+          id: string
+          name_en: string
+          name_fa: string
+          sort: number
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          name_en: string
+          name_fa: string
+          sort?: number
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          id?: string
+          name_en?: string
+          name_fa?: string
+          sort?: number
+        }
+        Relationships: []
+      }
+      delivery_zones: {
+        Row: {
+          capital_max: number
+          capital_min: number
+          other_max: number
+          other_min: number
+          province: string
+          sort: number
+        }
+        Insert: {
+          capital_max?: number
+          capital_min?: number
+          other_max?: number
+          other_min?: number
+          province: string
+          sort?: number
+        }
+        Update: {
+          capital_max?: number
+          capital_min?: number
+          other_max?: number
+          other_min?: number
+          province?: string
+          sort?: number
+        }
+        Relationships: []
+      }
       market: {
         Row: {
           gold_usd_oz: number
           id: number
+          live_error: string | null
+          live_fetched_at: string | null
+          live_source: string | null
+          price_mode: string
           sales_open: boolean
           spread_pct: number
           updated_at: string
@@ -26,6 +84,10 @@ export type Database = {
         Insert: {
           gold_usd_oz: number
           id?: number
+          live_error?: string | null
+          live_fetched_at?: string | null
+          live_source?: string | null
+          price_mode?: string
           sales_open?: boolean
           spread_pct?: number
           updated_at?: string
@@ -34,6 +96,10 @@ export type Database = {
         Update: {
           gold_usd_oz?: number
           id?: number
+          live_error?: string | null
+          live_fetched_at?: string | null
+          live_source?: string | null
+          price_mode?: string
           sales_open?: boolean
           spread_pct?: number
           updated_at?: string
@@ -43,11 +109,19 @@ export type Database = {
       }
       orders: {
         Row: {
+          address: string | null
           branch: string
+          city: string | null
           created_at: string
+          delivery_method: string
+          eta_max: number | null
+          eta_min: number | null
           handed_over_at: string | null
           id: string
+          payment_method: string | null
           pickup_code: string
+          postal_code: string | null
+          province: string | null
           qty: number
           sku: string
           status: Database["public"]["Enums"]["order_status"]
@@ -56,11 +130,19 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          address?: string | null
           branch: string
+          city?: string | null
           created_at?: string
+          delivery_method?: string
+          eta_max?: number | null
+          eta_min?: number | null
           handed_over_at?: string | null
           id?: string
+          payment_method?: string | null
           pickup_code: string
+          postal_code?: string | null
+          province?: string | null
           qty: number
           sku: string
           status?: Database["public"]["Enums"]["order_status"]
@@ -69,11 +151,19 @@ export type Database = {
           user_id: string
         }
         Update: {
+          address?: string | null
           branch?: string
+          city?: string | null
           created_at?: string
+          delivery_method?: string
+          eta_max?: number | null
+          eta_min?: number | null
           handed_over_at?: string | null
           id?: string
+          payment_method?: string | null
           pickup_code?: string
+          postal_code?: string | null
+          province?: string | null
           qty?: number
           sku?: string
           status?: Database["public"]["Enums"]["order_status"]
@@ -91,10 +181,84 @@ export type Database = {
           },
         ]
       }
+      payment_gateways: {
+        Row: {
+          api_key: string | null
+          callback_url: string | null
+          created_at: string
+          enabled: boolean
+          id: string
+          merchant_id: string | null
+          provider: string
+          sandbox: boolean
+          terminal_id: string | null
+          title: string
+        }
+        Insert: {
+          api_key?: string | null
+          callback_url?: string | null
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          merchant_id?: string | null
+          provider: string
+          sandbox?: boolean
+          terminal_id?: string | null
+          title: string
+        }
+        Update: {
+          api_key?: string | null
+          callback_url?: string | null
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          merchant_id?: string | null
+          provider?: string
+          sandbox?: boolean
+          terminal_id?: string | null
+          title?: string
+        }
+        Relationships: []
+      }
+      payment_methods: {
+        Row: {
+          enabled: boolean
+          id: string
+          instructions_en: string | null
+          instructions_fa: string | null
+          name_en: string
+          name_fa: string
+          sort: number
+        }
+        Insert: {
+          enabled?: boolean
+          id: string
+          instructions_en?: string | null
+          instructions_fa?: string | null
+          name_en: string
+          name_fa: string
+          sort?: number
+        }
+        Update: {
+          enabled?: boolean
+          id?: string
+          instructions_en?: string | null
+          instructions_fa?: string | null
+          name_en?: string
+          name_fa?: string
+          sort?: number
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           active: boolean
+          category_id: string | null
+          description_en: string | null
+          description_fa: string | null
           fineness: number
+          image_url: string | null
+          max_per_order: number
           name_en: string
           name_fa: string
           premium: number
@@ -105,7 +269,12 @@ export type Database = {
         }
         Insert: {
           active?: boolean
+          category_id?: string | null
+          description_en?: string | null
+          description_fa?: string | null
           fineness?: number
+          image_url?: string | null
+          max_per_order?: number
           name_en: string
           name_fa: string
           premium?: number
@@ -116,7 +285,12 @@ export type Database = {
         }
         Update: {
           active?: boolean
+          category_id?: string | null
+          description_en?: string | null
+          description_fa?: string | null
           fineness?: number
+          image_url?: string | null
+          max_per_order?: number
           name_en?: string
           name_fa?: string
           premium?: number
@@ -125,7 +299,15 @@ export type Database = {
           stock?: number
           weight_g?: number
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "products_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
@@ -223,8 +405,15 @@ export type Database = {
         Args: never
         Returns: {
           buy_price: number
+          category_id: string
+          description_en: string
+          description_fa: string
+          fineness: number
+          image_url: string
+          max_per_order: number
           name_en: string
           name_fa: string
+          price_mode: string
           sales_open: boolean
           sell_price: number
           sku: string
@@ -242,7 +431,18 @@ export type Database = {
         Returns: boolean
       }
       place_order: {
-        Args: { _branch: string; _qty: number; _sku: string }
+        Args: {
+          _address?: string
+          _branch: string
+          _capital?: boolean
+          _city?: string
+          _delivery: string
+          _payment: string
+          _postal?: string
+          _province?: string
+          _qty: number
+          _sku: string
+        }
         Returns: string
       }
       valid_card: { Args: { v: string }; Returns: boolean }
