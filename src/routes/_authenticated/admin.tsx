@@ -52,6 +52,34 @@ function Admin() {
   );
 }
 
+/** Resize an uploaded photo in the browser and return a compact WEBP data URL. */
+async function photoToDataUrl(file: File): Promise<string> {
+  const bmp = await createImageBitmap(file);
+  const size = 640, scale = Math.min(1, size / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+  c.getContext("2d")!.drawImage(bmp, 0, 0, c.width, c.height);
+  return c.toDataURL("image/webp", 0.75);
+}
+
+function PhotoPicker({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const { t } = useI18n();
+  return (
+    <div className="flex items-center gap-3">
+      {value ? <img src={value} alt="" className="size-16 rounded-md object-cover" /> : <div className="size-16 rounded-md bg-muted" />}
+      <label className="inline-flex h-9 cursor-pointer items-center rounded-md border border-input px-3 text-sm">
+        {t("uploadPhoto")}
+        <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={async (e) => {
+          const f = e.target.files?.[0]; if (!f) return;
+          if (f.size > 8_000_000 || !/^image\/(png|jpeg|webp)$/.test(f.type)) { toast.error(t("photoInvalid")); return; }
+          onChange(await photoToDataUrl(f));
+        }} />
+      </label>
+      {value && <Button size="sm" variant="outline" onClick={() => onChange("")}>{t("delete")}</Button>}
+    </div>
+  );
+}
+
 const card = "rounded-xl border border-border bg-card/90 p-4 backdrop-blur";
 
 function OrdersAdmin() {
@@ -225,16 +253,17 @@ function CatalogAdmin() {
   const { data: cats } = useQuery({ queryKey: ["adm-cats"], queryFn: async () => (await supabase.from("categories").select("*").order("sort")).data ?? [] });
   const { data: products } = useQuery({ queryKey: ["adm-products"], queryFn: async () => (await supabase.from("products").select("*").order("sort")).data ?? [] });
   const refresh = () => { qc.invalidateQueries({ queryKey: ["adm-products"] }); qc.invalidateQueries({ queryKey: ["adm-cats"] }); qc.invalidateQueries({ queryKey: ["prices"] }); };
-  const [cat, setCat] = useState({ fa: "", en: "" });
+  const [cat, setCat] = useState({ fa: "", en: "", dfa: "", den: "", img: "" });
   const [form, setForm] = useState<ProductForm>(emptyProduct);
+  const [editing, setEditing] = useState<string | null>(null);
   const [row, setRow] = useState("");
   const [aiBusy, setAiBusy] = useState(false);
   const [prem, setPrem] = useState<Record<string, string>>({});
 
   const addCat = async () => {
     if (!cat.fa.trim() || !cat.en.trim()) return;
-    const { error } = await supabase.from("categories").insert({ name_fa: cat.fa.trim(), name_en: cat.en.trim(), sort: (cats?.length ?? 0) + 1 });
-    if (error) toast.error(t("genericError")); else { setCat({ fa: "", en: "" }); refresh(); }
+    const { error } = await supabase.from("categories").insert({ name_fa: cat.fa.trim(), name_en: cat.en.trim(), description_fa: cat.dfa || null, description_en: cat.den || null, image_url: cat.img || null, sort: (cats?.length ?? 0) + 1 });
+    if (error) toast.error(t("genericError")); else { setCat({ fa: "", en: "", dfa: "", den: "", img: "" }); refresh(); }
   };
   const patchCat = async (id: string, patch: { active?: boolean }) => {
     const { error } = await supabase.from("categories").update(patch).eq("id", id); if (error) toast.error(t("genericError")); else refresh();
@@ -255,13 +284,16 @@ function CatalogAdmin() {
   const addProduct = async () => {
     const weight = Number(form.weight_g), fin = Number(form.fineness);
     if (!/^[a-z0-9-]{2,40}$/.test(form.sku) || !form.name_fa.trim() || !form.name_en.trim() || !(weight > 0) || !(fin > 0 && fin <= 1)) { toast.error(t("invalidProduct")); return; }
-    const { error } = await supabase.from("products").insert({
-      sku: form.sku, name_fa: form.name_fa.trim(), name_en: form.name_en.trim(),
+    const fields = {
+      name_fa: form.name_fa.trim(), name_en: form.name_en.trim(),
       description_fa: form.description_fa || null, description_en: form.description_en || null,
       weight_g: weight, fineness: fin, premium: Number(form.premium) || 0, stock: Math.max(0, Number(form.stock) || 0),
-      category_id: form.category_id || null, image_url: form.image_url || null, sort: (products?.length ?? 0) + 1,
-    });
-    if (error) toast.error(t("genericError")); else { toast.success(t("saved")); setForm(emptyProduct); setRow(""); refresh(); }
+      category_id: form.category_id || null, image_url: form.image_url || null,
+    };
+    const { error } = editing
+      ? await supabase.from("products").update(fields).eq("sku", editing)
+      : await supabase.from("products").insert({ ...fields, sku: form.sku, sort: (products?.length ?? 0) + 1 });
+    if (error) toast.error(t("genericError")); else { toast.success(t("saved")); setForm(emptyProduct); setEditing(null); setRow(""); refresh(); }
   };
   const runAi = async (imageDataUrl?: string) => {
     setAiBusy(true);
@@ -289,6 +321,7 @@ function CatalogAdmin() {
         <div className="flex flex-wrap gap-2">
           {cats?.map((c) => (
             <div key={c.id} className="flex items-center gap-2 rounded-md border border-border px-3 py-1.5 text-sm">
+              {c.image_url && <img src={c.image_url} alt="" className="size-6 rounded object-cover" />}
               {lang === "fa" ? c.name_fa : c.name_en}
               <Switch checked={c.active} onCheckedChange={(v) => patchCat(c.id, { active: v })} aria-label={t("visible")} />
               <button onClick={() => delCat(c.id)} aria-label={t("delete")}><Trash2 className="size-4 text-destructive" /></button>
@@ -300,13 +333,19 @@ function CatalogAdmin() {
           <Input placeholder={t("nameEn")} dir="ltr" value={cat.en} onChange={(e) => setCat({ ...cat, en: e.target.value })} />
           <Button variant="gold" onClick={addCat}><Plus className="size-4" />{t("addCategory")}</Button>
         </div>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <Textarea rows={2} placeholder={t("descFa")} value={cat.dfa} onChange={(e) => setCat({ ...cat, dfa: e.target.value })} />
+          <Textarea rows={2} dir="ltr" placeholder={t("descEn")} value={cat.den} onChange={(e) => setCat({ ...cat, den: e.target.value })} />
+        </div>
+        <PhotoPicker value={cat.img} onChange={(v) => setCat({ ...cat, img: v })} />
       </section>
 
       <section className="grid gap-3 sm:grid-cols-2">
         {products?.map((p) => (
           <div key={p.sku} className={`${card} space-y-2 ${p.active ? "" : "opacity-60"}`}>
             <div className="flex items-start justify-between gap-2">
-              <div><b>{lang === "fa" ? p.name_fa : p.name_en}</b><p className="text-xs text-muted-foreground" dir="ltr">{p.sku} · {Number(p.weight_g)} g · {Number(p.fineness)}</p></div>
+              {p.image_url && <img src={p.image_url} alt="" className="size-12 rounded-md object-cover" />}
+              <div className="flex-1"><b>{lang === "fa" ? p.name_fa : p.name_en}</b><p className="text-xs text-muted-foreground" dir="ltr">{p.sku} · {Number(p.weight_g)} g · {Number(p.fineness)}</p></div>
               <label className="flex items-center gap-1 text-xs"><Switch checked={p.active} onCheckedChange={(v) => patchProduct(p.sku, { active: v })} />{t("visible")}</label>
             </div>
             <div className="flex items-center gap-2">
@@ -323,6 +362,7 @@ function CatalogAdmin() {
             <div className="flex gap-2">
               <Input dir="ltr" type="number" aria-label={t("premium")} placeholder={t("premium")} value={prem[p.sku] ?? String(p.premium)} onChange={(e) => setPrem({ ...prem, [p.sku]: e.target.value })} />
               <Button size="sm" variant="gold" onClick={() => patchProduct(p.sku, { premium: Number(prem[p.sku] ?? p.premium) })}>{t("save")}</Button>
+              <Button size="sm" variant="outline" onClick={() => { setEditing(p.sku); setForm({ sku: p.sku, name_fa: p.name_fa, name_en: p.name_en, description_fa: p.description_fa ?? "", description_en: p.description_en ?? "", weight_g: String(p.weight_g), fineness: String(p.fineness), premium: String(p.premium), stock: String(p.stock), category_id: p.category_id ?? "", image_url: p.image_url ?? "" }); document.getElementById("product-form")?.scrollIntoView({ behavior: "smooth" }); }}>{t("edit")}</Button>
               <Button size="icon" variant="outline" aria-label={t("delete")} onClick={() => delProduct(p.sku)}><Trash2 className="size-4 text-destructive" /></Button>
             </div>
             <p className="text-xs text-muted-foreground">{t("premium")}</p>
@@ -330,8 +370,8 @@ function CatalogAdmin() {
         ))}
       </section>
 
-      <section className={`${card} space-y-3`}>
-        <h2 className="font-bold">{t("addProduct")}</h2>
+      <section id="product-form" className={`${card} space-y-3`}>
+        <h2 className="font-bold">{editing ? `${t("edit")}: ${editing}` : t("addProduct")}</h2>
         <div className="rounded-lg border border-primary/40 p-3 space-y-2">
           <p className="flex items-center gap-1 text-sm font-semibold"><Sparkles className="size-4 text-primary" />{t("aiListing")}</p>
           <p className="text-xs text-muted-foreground">{t("aiListingHelp")}</p>
@@ -345,7 +385,7 @@ function CatalogAdmin() {
           </div>
         </div>
         <div className="grid gap-2 sm:grid-cols-2">
-          <div className="space-y-1"><Label>{t("sku")}</Label><Input dir="ltr" placeholder="bar-50g" {...f("sku")} /></div>
+          <div className="space-y-1"><Label>{t("sku")}</Label><Input dir="ltr" placeholder="bar-50g" disabled={!!editing} {...f("sku")} /></div>
           <div className="space-y-1"><Label>{t("category")}</Label>
             <select className="w-full rounded-md border border-input bg-background p-2 text-sm" {...f("category_id")}>
               <option value="">{t("noCategory")}</option>
@@ -360,9 +400,12 @@ function CatalogAdmin() {
           <div className="space-y-1"><Label>{t("fineness")}</Label><Input dir="ltr" type="number" step="0.001" {...f("fineness")} /></div>
           <div className="space-y-1"><Label>{t("premium")}</Label><Input dir="ltr" type="number" {...f("premium")} /></div>
           <div className="space-y-1"><Label>{t("stock")}</Label><Input dir="ltr" type="number" {...f("stock")} /></div>
-          <div className="space-y-1 sm:col-span-2"><Label>{t("imageUrl")}</Label><Input dir="ltr" placeholder="https://" {...f("image_url")} /></div>
+          <div className="space-y-1 sm:col-span-2"><Label>{t("photo")}</Label><PhotoPicker value={form.image_url} onChange={(v) => setForm({ ...form, image_url: v })} /></div>
         </div>
-        <Button variant="gold" onClick={addProduct}><Plus className="size-4" />{t("addProduct")}</Button>
+        <div className="flex gap-2">
+          <Button variant="gold" onClick={addProduct}><Plus className="size-4" />{editing ? t("save") : t("addProduct")}</Button>
+          {editing && <Button variant="outline" onClick={() => { setEditing(null); setForm(emptyProduct); }}>{t("cancel")}</Button>}
+        </div>
       </section>
     </div>
   );
