@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BadgeCheck, Info, Megaphone, KeyRound, ShieldCheck } from "lucide-react";
+import { BadgeCheck, Info, KeyRound, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatDate, formatMoney, useI18n } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
@@ -8,7 +8,7 @@ import { MarketBoard } from "@/components/MarketBoard";
 import heroImg from "@/assets/hero-vault.jpg";
 import { categoriesQuery, useLivePrices } from "@/lib/prices";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/gold")({
   head: () => ({
     meta: [
       { title: "قیمت لحظه‌ای سکه بهار آزادی | Nili" },
@@ -19,10 +19,10 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: Index,
+  component: GoldPage,
 });
 
-function Index() {
+function GoldPage() {
   const { t, lang } = useI18n();
   const { data, isLoading } = useLivePrices();
   const { data: cats } = useQuery(categoriesQuery);
@@ -58,14 +58,6 @@ function Index() {
       </section>
 
       <MarketBoard />
-      {notice && (
-        <section className="mx-auto max-w-6xl px-4 pb-6">
-          <div role="status" className="flex gap-3 rounded-xl border border-primary/40 bg-card/85 p-4 shadow-gold backdrop-blur">
-            <Megaphone className="mt-0.5 size-5 shrink-0 text-primary" />
-            <div><p className="font-bold text-primary">{t("announcement")}</p><p className="mt-1 whitespace-pre-line text-sm leading-7">{notice}</p></div>
-          </div>
-        </section>
-      )}
       <section className="mx-auto max-w-6xl px-4 pb-16">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2 text-sm">
