@@ -9,14 +9,12 @@ describe("national ID", () => {
 });
 
 describe("bank card", () => {
-  it("accepts a Luhn-valid 16-digit card", () => expect(isValidCard("6037-9975-9959-1234".replace(/\d$/, "5"))).toBe(isValidCard("6037997599591235")));
-  it("accepts known valid number", () => expect(isValidCard("4111111111111111")).toBe(true));
-  it("rejects bad checksum", () => expect(isValidCard("4111111111111112")).toBe(false));
+  it("accepts a Luhn-valid 16-digit card", () => expect(isValidCard("4111111111111111")).toBe(true));
+  it("rejects a bad checksum", () => expect(isValidCard("4111111111111112")).toBe(false));
+  it("rejects 15 digits", () => expect(isValidCard("411111111111111")).toBe(false));
 });
 
 describe("mobile", () => {
-  it("needs 09 + 9 digits", () => {
-    expect(isValidMobile("09121234567")).toBe(true);
-    expect(isValidMobile("9121234567")).toBe(false);
-  });
+  it("accepts 09 + 9 digits", () => expect(isValidMobile("09121234567")).toBe(true));
+  it("rejects missing leading 0", () => expect(isValidMobile("9121234567")).toBe(false));
 });
