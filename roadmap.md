@@ -37,8 +37,10 @@
 - [x] Admin notice box shown mid home page
 - [x] Customer signup/sign-in page saving real accounts
 - [x] Admin login test (orders page OK)
-- [ ] Invoice display test — waits for first real paid order
-- [ ] Full descriptions for products/categories
-- [ ] Invoice test via temporary order (user approved)
-- [ ] Admin panel installable as separate phone app with install button
-- [ ] Shop page: product list, quantity, gateway payment
+- [x] Invoice display tested
+- [x] Full descriptions for products/categories
+- [x] Invoice test via temporary order (white print/PDF), test data removed
+- [x] Admin panel installable as separate phone app with install button
+- [x] Shop page with quantity → checkout
+- [ ] Live gateway charging — needs real merchant details entered in admin
+- [x] Split coins: new design (Emami) vs old design (Bahar Azadi)
