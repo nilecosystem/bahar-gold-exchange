@@ -1,5 +1,7 @@
 # Roadmap
-- [ ] Bahar Azadi store MVP: live prices, accounts + ID checks, orders + branch pickup, admin dashboard
-- [ ] Zoho CRM (leads, deals, cases) — blocked: user skipped connection
-- [ ] WordPress.com product pages — blocked: user skipped connection
-- [ ] Confirm site language (Persian/RTL?) — waiting on user
+- [x] Bahar Azadi store MVP: live prices, accounts + ID checks, orders + branch pickup, admin dashboard
+- [x] Bilingual (Persian primary, English)
+- [ ] Zoho CRM (leads, deals, cases) — blocked: connection failed for user
+- [ ] WordPress.com product pages — blocked: connection failed for user
+- [ ] Online payment gateway — needs user's chosen gateway
+- [ ] Automatic gold/dollar price feed — needs a price data source
