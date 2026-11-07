@@ -22,6 +22,7 @@ export function SiteHeader() {
         </Link>
         <nav className="hidden flex-1 items-center gap-1 md:flex">
           <Link to="/" className={linkCls} activeProps={active} activeOptions={{ exact: true }}>{t("navPrices")}</Link>
+          <Link to="/assistant" className={linkCls} activeProps={active}>{t("assistant")}</Link>
           {user && (
             <>
               <Link to="/orders" className={linkCls} activeProps={active}>{t("navOrders")}</Link>

@@ -29,6 +29,7 @@ function Index() {
         <div className="mx-auto max-w-6xl px-4 pb-8 pt-10 md:pt-16">
           <h1 className="max-w-2xl text-3xl font-extrabold leading-tight md:text-5xl">{t("heroTitle")}</h1>
           <p className="mt-3 max-w-xl text-muted-foreground">{t("heroSub")}</p>
+          <Button variant="outline" className="mt-4" asChild><Link to="/assistant">{t("askAssistant")}</Link></Button>
           <div className="mt-6 flex flex-wrap gap-4 text-sm text-muted-foreground">
             <span className="flex items-center gap-1.5"><BadgeCheck className="size-4 text-primary" />{t("trust1")}</span>
             <span className="flex items-center gap-1.5"><KeyRound className="size-4 text-primary" />{t("trust2")}</span>
