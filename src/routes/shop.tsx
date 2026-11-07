@@ -8,7 +8,7 @@ import { categoriesQuery, useLivePrices } from "@/lib/prices";
 
 export const Route = createFileRoute("/shop")({
   validateSearch: (s: Record<string, unknown>) => {
-    const cat = typeof s.cat === "string" && s.cat ? s.cat : undefined;
+    const cat = typeof s["cat"] === "string" && s["cat"] ? (s["cat"] as string) : undefined;
     return cat ? { cat } : {};
   },
   head: () => ({
