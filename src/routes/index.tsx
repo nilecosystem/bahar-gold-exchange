@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Megaphone, Globe2, ArrowLeft } from "lucide-react";
+import { Megaphone, Globe2, ArrowLeft, CreditCard, Package, Coins, Banknote, KeyRound } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { formatMoney, useI18n } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { categoriesQuery, useLivePrices } from "@/lib/prices";
 import heroImg from "@/assets/hero-vault.jpg";
+import { categoryGroup, groupLabels, storefrontSections } from "@/lib/storefront";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -54,14 +55,28 @@ function StoreHome() {
         </section>
       )}
 
-      {(cats ?? []).map((c) => {
+      {storefrontSections.map((section) => (
+        <section key={section.id} className="border-b border-border py-8">
+          <div className="mx-auto max-w-6xl px-4">
+            <h2 className="flex items-center gap-3 text-2xl font-bold">
+              {section.id === "digital" ? <CreditCard className="size-7 text-primary" /> : <Package className="size-7 text-primary" />}
+              {t(section.label)}
+            </h2>
+          </div>
+          {section.groups.map((group) => {
+            const groupCats = (cats ?? []).filter((c) => categoryGroup(c.storefront_group) === group);
+            if (!groupCats.length) return null;
+            return <div key={group} className="mx-auto max-w-6xl px-4 pt-8">
+              <h3 className="border-b border-border pb-3 text-lg font-bold text-primary">{t(groupLabels[group])}</h3>
+              {groupCats.map((c) => {
         const items = (products ?? []).filter((p) => p.category_id === c.id);
         return (
-          <section key={c.id} className="mx-auto max-w-6xl px-4 py-10">
+          <section key={c.id} className="py-6">
             <div className="flex flex-wrap items-center gap-4">
               {c.image_url && <img src={c.image_url} alt="" className="size-16 rounded-full border border-primary/40 object-cover shadow-gold" loading="lazy" />}
+              {!c.image_url && <div className="flex size-14 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-primary">{group === "currency" ? <Banknote className="size-7" /> : group === "software" ? <KeyRound className="size-7" /> : group === "gold" ? <Coins className="size-7" /> : <CreditCard className="size-7" />}</div>}
               <div className="min-w-0 flex-1">
-                <h2 className="text-xl font-bold text-primary">{lang === "fa" ? c.name_fa : c.name_en}</h2>
+                <h4 className="text-lg font-bold">{lang === "fa" ? c.name_fa : c.name_en}</h4>
                 {(lang === "fa" ? c.description_fa : c.description_en) && (
                   <p className="mt-1 line-clamp-2 text-sm leading-7 text-muted-foreground">{lang === "fa" ? c.description_fa : c.description_en}</p>
                 )}
@@ -72,6 +87,7 @@ function StoreHome() {
                 </Link>
               </Button>
             </div>
+            {!items.length && <p className="mt-3 text-sm text-muted-foreground">{t("pendingSupply")}</p>}
             {items.length > 0 && (
               <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {items.map((p) => (
@@ -87,7 +103,11 @@ function StoreHome() {
             )}
           </section>
         );
-      })}
+              })}
+            </div>;
+          })}
+        </section>
+      ))}
     </main>
   );
 }

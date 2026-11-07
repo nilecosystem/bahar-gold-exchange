@@ -5,6 +5,7 @@ import { Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatMoney, useI18n } from "@/lib/i18n";
 import { categoriesQuery, useLivePrices } from "@/lib/prices";
+import { categoryGroup, groupLabels, storefrontSections } from "@/lib/storefront";
 
 export const Route = createFileRoute("/shop")({
   validateSearch: (s: Record<string, unknown>) => {
@@ -13,10 +14,10 @@ export const Route = createFileRoute("/shop")({
   },
   head: () => ({
     meta: [
-      { title: "فروشگاه سکه و شمش طلا | Nili" },
-      { name: "description", content: "فهرست سکه‌های طرح جدید و قدیم و شمش طلا با قیمت زنده؛ تعداد را انتخاب کنید و پرداخت کنید." },
-      { property: "og:title", content: "فروشگاه سکه و شمش طلا نیلی" },
-      { property: "og:description", content: "سکه طرح جدید، طرح قدیم و شمش طلا با قیمت لحظه‌ای." },
+      { title: "محصولات مجازی و فیزیکی | نیلی استور" },
+      { name: "description", content: "دسته‌های گیفت کارت، لایسنس نرم‌افزار، طلا و سکه و ارز فیزیکی در نیلی استور؛ شرایط عرضه و محصولات موجود." },
+      { property: "og:title", content: "فروشگاه محصولات مجازی و فیزیکی نیلی" },
+      { property: "og:description", content: "گیفت کارت، نرم‌افزار، طلا و سکه و ارز فیزیکی؛ مشاهده دسته‌ها و شرایط عرضه." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -44,24 +45,28 @@ function Shop() {
         >
           {t("allCats")}
         </Link>
-        {(cats ?? []).map((c) => (
-          <Link
-            key={c.id}
-            to="/shop"
-            search={{ cat: c.id }}
-            className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition ${cat === c.id ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:border-primary/60"}`}
-          >
-            {lang === "fa" ? c.name_fa : c.name_en}
-          </Link>
-        ))}
+        {storefrontSections.map((section) => <div key={section.id} className="w-full space-y-3 border-t border-border pt-3">
+          <h2 className="font-bold">{t(section.label)}</h2>
+          {section.groups.map((group) => {
+            const groupCats = (cats ?? []).filter((c) => categoryGroup(c.storefront_group) === group);
+            if (!groupCats.length) return null;
+            return <div key={group} className="flex flex-wrap items-center gap-2">
+              <span className="w-full text-sm text-muted-foreground sm:w-auto">{t(groupLabels[group])}</span>
+              {groupCats.map((c) => <Button key={c.id} variant={cat === c.id ? "default" : "outline"} size="sm" asChild>
+                <Link to="/shop" search={{ cat: c.id }}>{lang === "fa" ? c.name_fa : c.name_en}</Link>
+              </Button>)}
+            </div>;
+          })}
+        </div>)}
       </nav>
       {isLoading && <div className="mt-6 h-40 animate-pulse rounded-xl bg-card" />}
       {visible.map((c) => {
         const items = (data ?? []).filter((p) => p.category_id === c.id);
-        if (!items.length) return null;
         return (
           <section key={c.id} className="mt-8">
             <h2 className="font-bold text-primary">{lang === "fa" ? c.name_fa : c.name_en}</h2>
+            <p className="mt-2 text-sm leading-7 text-muted-foreground">{lang === "fa" ? c.description_fa : c.description_en}</p>
+            {!items.length && <p className="mt-2 text-sm text-muted-foreground">{t("pendingSupply")}</p>}
             <ul className="mt-3 divide-y divide-border rounded-xl border border-border bg-card/85 backdrop-blur">
               {items.map((p) => {
                 const max = Math.min(p.max_per_order, p.stock);
