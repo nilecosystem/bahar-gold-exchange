@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Coin prices are computed only in the database function `current_prices()`; orders go through `place_order()` so the client never sets a price.
+- KYC status changes are guarded by the `profiles_guard` trigger; users can only submit (pending), admins approve/reject.
+- UI strings live in `src/lib/i18n.tsx` (fa default, en) — add every new string in both languages.
+- First account to sign up becomes admin (handle_new_user trigger); further admins are added in user_roles.
