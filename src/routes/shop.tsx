@@ -7,6 +7,10 @@ import { formatMoney, useI18n } from "@/lib/i18n";
 import { categoriesQuery, useLivePrices } from "@/lib/prices";
 
 export const Route = createFileRoute("/shop")({
+  validateSearch: (s: Record<string, unknown>) => {
+    const cat = typeof s["cat"] === "string" && s["cat"] ? (s["cat"] as string) : undefined;
+    return cat ? { cat } : {};
+  },
   head: () => ({
     meta: [
       { title: "فروشگاه سکه و شمش طلا | Nili" },
@@ -22,16 +26,37 @@ export const Route = createFileRoute("/shop")({
 
 function Shop() {
   const { t, lang } = useI18n();
+  const { cat } = Route.useSearch();
   const { data, isLoading } = useLivePrices();
   const { data: cats } = useQuery(categoriesQuery);
   const [qty, setQty] = useState<Record<string, number>>({});
   const open = data?.[0]?.sales_open ?? true;
+  const visible = (cats ?? []).filter((c) => !cat || c.id === cat);
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
       <h1 className="text-2xl font-bold">{t("shopTitle")}</h1>
       <p className="mt-1 text-sm text-muted-foreground">{t("shopSub")}</p>
+      <nav className="mt-4 flex flex-wrap gap-2" aria-label={t("storeCats")}>
+        <Link
+          to="/shop"
+          search={{}}
+          className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition ${!cat ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:border-primary/60"}`}
+        >
+          {t("allCats")}
+        </Link>
+        {(cats ?? []).map((c) => (
+          <Link
+            key={c.id}
+            to="/shop"
+            search={{ cat: c.id }}
+            className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition ${cat === c.id ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:border-primary/60"}`}
+          >
+            {lang === "fa" ? c.name_fa : c.name_en}
+          </Link>
+        ))}
+      </nav>
       {isLoading && <div className="mt-6 h-40 animate-pulse rounded-xl bg-card" />}
-      {(cats ?? []).map((c) => {
+      {visible.map((c) => {
         const items = (data ?? []).filter((p) => p.category_id === c.id);
         if (!items.length) return null;
         return (
