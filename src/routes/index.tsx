@@ -54,7 +54,7 @@ function Index() {
           {data?.map((p) => (
             <article key={p.sku} className="flex flex-col rounded-xl border border-border bg-card p-5">
               <h2 className="font-bold">{lang === "fa" ? p.name_fa : p.name_en}</h2>
-              <p className="text-xs text-muted-foreground">{formatMoney(p.weight_g, lang)} g · 900</p>
+              <p className="text-xs text-muted-foreground">{new Intl.NumberFormat(lang === "fa" ? "fa-IR" : "en-US", { maximumFractionDigits: 3 }).format(Number(p.weight_g))} {lang === "fa" ? "گرم" : "g"} · {lang === "fa" ? "عیار ۹۰۰" : "900 fine"}</p>
               <div className="mt-4">
                 <p className="text-xs text-muted-foreground">{t("buyPrice")}</p>
                 <p className="tabular text-2xl font-extrabold text-primary">
