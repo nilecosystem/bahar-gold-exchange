@@ -22,6 +22,7 @@ export function SiteHeader() {
         </Link>
         <nav className="hidden flex-1 items-center gap-1 md:flex">
           <Link to="/" className={linkCls} activeProps={active} activeOptions={{ exact: true }}>{t("navPrices")}</Link>
+          <Link to="/shop" className={linkCls} activeProps={active}>{t("navShop")}</Link>
           <Link to="/assistant" className={linkCls} activeProps={active}>{t("assistant")}</Link>
           {user && (
             <>
@@ -45,15 +46,16 @@ export function SiteHeader() {
           )}
         </div>
       </div>
-      {user && (
-        <nav className="flex gap-1 overflow-x-auto border-t border-border px-3 py-2 md:hidden">
+      <nav className="flex gap-1 overflow-x-auto border-t border-border px-3 py-2 md:hidden">
           <Link to="/" className={linkCls} activeProps={active} activeOptions={{ exact: true }}>{t("navPrices")}</Link>
+          <Link to="/shop" className={linkCls} activeProps={active}>{t("navShop")}</Link>
+          {user && (<>
           <Link to="/orders" className={linkCls} activeProps={active}>{t("navOrders")}</Link>
           <Link to="/account" className={linkCls} activeProps={active}>{t("navAccount")}</Link>
           <Link to="/support" className={linkCls} activeProps={active}>{t("navSupport")}</Link>
           {isAdmin && <Link to="/admin" className={linkCls} activeProps={active}>{t("navAdmin")}</Link>}
+          </>)}
         </nav>
-      )}
     </header>
   );
 }

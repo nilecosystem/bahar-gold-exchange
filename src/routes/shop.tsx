@@ -1,0 +1,72 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { Minus, Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { formatMoney, useI18n } from "@/lib/i18n";
+import { categoriesQuery, useLivePrices } from "@/lib/prices";
+
+export const Route = createFileRoute("/shop")({
+  head: () => ({
+    meta: [
+      { title: "فروشگاه سکه و شمش طلا | Nili" },
+      { name: "description", content: "فهرست سکه‌های طرح جدید و قدیم و شمش طلا با قیمت زنده؛ تعداد را انتخاب کنید و پرداخت کنید." },
+      { property: "og:title", content: "فروشگاه سکه و شمش طلا نیلی" },
+      { property: "og:description", content: "سکه طرح جدید، طرح قدیم و شمش طلا با قیمت لحظه‌ای." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
+  component: Shop,
+});
+
+function Shop() {
+  const { t, lang } = useI18n();
+  const { data, isLoading } = useLivePrices();
+  const { data: cats } = useQuery(categoriesQuery);
+  const [qty, setQty] = useState<Record<string, number>>({});
+  const open = data?.[0]?.sales_open ?? true;
+  return (
+    <main className="mx-auto max-w-5xl px-4 py-8">
+      <h1 className="text-2xl font-bold">{t("shopTitle")}</h1>
+      <p className="mt-1 text-sm text-muted-foreground">{t("shopSub")}</p>
+      {isLoading && <div className="mt-6 h-40 animate-pulse rounded-xl bg-card" />}
+      {(cats ?? []).map((c) => {
+        const items = (data ?? []).filter((p) => p.category_id === c.id);
+        if (!items.length) return null;
+        return (
+          <section key={c.id} className="mt-8">
+            <h2 className="font-bold text-primary">{lang === "fa" ? c.name_fa : c.name_en}</h2>
+            <ul className="mt-3 divide-y divide-border rounded-xl border border-border bg-card/85 backdrop-blur">
+              {items.map((p) => {
+                const max = Math.min(p.max_per_order, p.stock);
+                const q = Math.min(qty[p.sku] ?? 1, Math.max(1, max));
+                const can = open && max > 0;
+                return (
+                  <li key={p.sku} className="flex flex-wrap items-center gap-3 p-3">
+                    {p.image_url && <img src={p.image_url} alt="" loading="lazy" className="size-14 rounded-md object-cover" />}
+                    <div className="min-w-0 flex-1">
+                      <p className="font-semibold">{lang === "fa" ? p.name_fa : p.name_en}</p>
+                      <p className="tabular text-sm text-primary">{formatMoney(p.buy_price, lang)} {t("toman")}</p>
+                      {!can && <p className="text-xs text-muted-foreground">{t("outOfStock")}</p>}
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Button size="icon" variant="outline" aria-label="-" disabled={!can || q <= 1} onClick={() => setQty({ ...qty, [p.sku]: q - 1 })}><Minus className="size-4" /></Button>
+                      <span className="tabular w-8 text-center font-bold">{formatMoney(q, lang)}</span>
+                      <Button size="icon" variant="outline" aria-label="+" disabled={!can || q >= max} onClick={() => setQty({ ...qty, [p.sku]: q + 1 })}><Plus className="size-4" /></Button>
+                    </div>
+                    <div className="w-full text-end sm:w-auto">
+                      {can ? (
+                        <Button variant="gold" asChild><Link to="/buy/$sku" params={{ sku: p.sku }} search={{ qty: q }}>{t("buyAndPay")} · <span className="tabular">{formatMoney(Number(p.buy_price) * q, lang)}</span></Link></Button>
+                      ) : <Button variant="gold" disabled>{t("buy")}</Button>}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })}
+    </main>
+  );
+}
