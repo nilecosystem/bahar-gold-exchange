@@ -1,4 +1,17 @@
 # Roadmap
+- [x] Review uploaded multi-section store brief and create a phased implementation checklist
+- [ ] Phase 1: Audit existing store, remove production exposure of sample data, establish multi-section store foundation
+- [ ] Phase 2: Categories, product variants, images and administrator-managed catalog
+- [ ] Phase 3: Mobile-first bilingual storefront, search, filters and product details
+- [ ] Phase 4: Database-owned currency pricing, rate history and price snapshots
+- [ ] Phase 5: Customer accounts, private identity documents and service eligibility
+- [ ] Phase 6: Multi-item cart, atomic order submission and fulfillment
+- [ ] Phase 7: Verified payments and refunds — live activation blocked by provider/account details and legal approval
+- [ ] Phase 8: Customer dashboard, approved invoices, wallet ledger and notifications
+- [ ] Phase 9: Administrator workflows, permissions and immutable activity records
+- [ ] Phase 10: Editable brand, website content and legal pages
+- [ ] Phase 11: Digital fulfillment, physical shipping and regulated catalog activation — blocked by suppliers/legal approval
+- [ ] Phase 12: Security, rule tests, real-user flow verification and release readiness
 - [x] Bahar Azadi store MVP: live prices, accounts + ID checks, orders + branch pickup, admin dashboard
 - [x] Bilingual (Persian primary, English)
 - [ ] Zoho CRM (leads, deals, cases) — blocked: connection failed for user
