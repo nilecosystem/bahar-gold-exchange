@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { storePageHead } from "@/lib/page-head";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -10,7 +11,7 @@ import { errorText, useI18n, type DictKey } from "@/lib/i18n";
 import { isValidCard, isValidMobile, isValidNationalId, normalizeDigits } from "@/lib/validators";
 
 export const Route = createFileRoute("/_authenticated/account")({
-  head: () => ({ meta: [{ title: "حساب و احراز هویت | Bahar Coin" }] }),
+  head: () => storePageHead("حساب و احراز هویت", "اطلاعات حساب و بررسی هویت برای خرید سکه بهار آزادی."),
   component: Account,
 });
 

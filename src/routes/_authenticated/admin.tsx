@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { storePageHead } from "@/lib/page-head";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -13,7 +14,7 @@ import { useIsAdmin } from "@/lib/auth";
 import { formatDate, formatMoney, useI18n, type DictKey } from "@/lib/i18n";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => ({ meta: [{ title: "مدیریت | Bahar Coin" }] }),
+  head: () => storePageHead("مدیریت فروشگاه", "مدیریت سکه‌ها، قیمت‌ها، سفارش‌ها و درخواست‌های فروشگاه سکه بهار."),
   component: Admin,
 });
 

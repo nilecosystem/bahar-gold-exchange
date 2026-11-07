@@ -1,0 +1,116 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { createClient } from "@supabase/supabase-js";
+import { convertToModelMessages, validateUIMessages } from "ai";
+import { z } from "zod";
+
+const bodySchema = z
+  .object({
+    conversationId: z.string().uuid(),
+    lang: z.enum(["fa", "en"]),
+    messages: z
+      .array(
+        z
+          .object({
+            id: z.string().max(200),
+            role: z.enum(["user", "assistant"]),
+            parts: z.array(z.unknown()).max(30),
+          })
+          .passthrough(),
+      )
+      .min(1)
+      .max(80),
+  })
+  .passthrough();
+
+export const Route = createFileRoute("/api/coin-chat")({
+  server: {
+    handlers: {
+      POST: async ({ request }) => {
+        const lang = request.headers.get("Accept-Language")?.startsWith("en") ? "en" : "fa";
+        const fail = (status: number, fa: string, en: string) =>
+          Response.json({ error: lang === "fa" ? fa : en }, { status });
+        if (
+          request.headers.get("origin") &&
+          request.headers.get("origin") !== new URL(request.url).origin
+        )
+          return fail(403, "درخواست مجاز نیست.", "Request not allowed.");
+        const key =
+          process.env["SUPABASE_PUBLISHABLE_KEY"] ??
+          import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
+        const url = process.env["SUPABASE_URL"] ?? import.meta.env["VITE_SUPABASE_URL"];
+        if (!key || !url)
+          return fail(503, "اطلاعات فروشگاه در دسترس نیست.", "Store information unavailable.");
+        const db = createClient(url, key, {
+          auth: { persistSession: false, autoRefreshToken: false },
+          global: {
+            fetch: (input, init) => {
+              const headers = new Headers(init?.headers);
+              if (headers.get("Authorization") === `Bearer ${key}` && key.startsWith("sb_"))
+                headers.delete("Authorization");
+              headers.set("apikey", key);
+              return fetch(input, { ...init, headers });
+            },
+          },
+        });
+        const token = request.headers.get("Authorization")?.replace(/^Bearer /, "");
+        if (!token)
+          return fail(401, "برای دریافت پاسخ وارد حساب شوید.", "Sign in to receive an answer.");
+        const { data: auth, error: authError } = await db.auth.getUser(token);
+        if (authError || !auth.user)
+          return fail(401, "لطفاً دوباره وارد حساب شوید.", "Please sign in again.");
+        const raw = await request.text();
+        if (raw.length > 100000)
+          return fail(
+            400,
+            "گفت‌وگو طولانی است؛ گفت‌وگوی جدیدی شروع کنید.",
+            "Conversation too long; start a new conversation.",
+          );
+        let parsed: z.infer<typeof bodySchema>;
+        try {
+          parsed = bodySchema.parse(JSON.parse(raw));
+        } catch {
+          return fail(400, "پرسش معتبر نیست.", "Invalid question.");
+        }
+        try {
+          const messages = await validateUIMessages({ messages: parsed.messages });
+          if (messages.at(-1)?.role !== "user")
+            return fail(400, "پرسش معتبر نیست.", "Invalid question.");
+          const { data: catalog, error } = await db.rpc("current_prices");
+          if (error)
+            return fail(503, "اطلاعات فروشگاه در دسترس نیست.", "Store information unavailable.");
+          const apiKey = process.env["LOVABLE_API_KEY"];
+          if (!apiKey)
+            return fail(503, "دستیار هنوز تنظیم نشده است.", "Assistant is not configured.");
+          const { createResponsesCall } = await import("@/lib/ai/responses");
+          const { storeInstructions } = await import("@/lib/coin-policy.server");
+          const call = createResponsesCall(
+            request,
+            { baseURL: "https://ai.gateway.lovable.dev/v1", apiKey, model: "openai/gpt-6-astra" },
+            await convertToModelMessages(messages),
+            storeInstructions(catalog, parsed.lang),
+          );
+          const response = await call.result.toUIMessageStreamResponse({
+            originalMessages: messages,
+            sendReasoning: true,
+            onError: () =>
+              call.getFailure()?.message ??
+              (parsed.lang === "fa" ? "دستیار فعلاً در دسترس نیست." : "Assistant unavailable."),
+          });
+          const { withLovableAiGatewayRunIdHeader } = await import("@/lib/ai/run-id");
+          const wrapped = await withLovableAiGatewayRunIdHeader(response, call.gateway, {
+            "Cache-Control": "no-store",
+          });
+          const failure = call.getFailure();
+          if (failure) {
+            await wrapped.body?.cancel();
+            return Response.json({ error: failure.message }, { status: failure.status });
+          }
+          return wrapped;
+        } catch {
+          if (request.signal.aborted) return new Response(null, { status: 499 });
+          return fail(400, "پرسش یا تاریخچه معتبر نیست.", "Invalid question or history.");
+        }
+      },
+    },
+  },
+});

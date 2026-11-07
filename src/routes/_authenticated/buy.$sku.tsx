@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { storePageHead } from "@/lib/page-head";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -8,7 +9,7 @@ import { errorText, formatMoney, useI18n } from "@/lib/i18n";
 import { BRANCHES, useLivePrices } from "@/lib/prices";
 
 export const Route = createFileRoute("/_authenticated/buy/$sku")({
-  head: () => ({ meta: [{ title: "خرید سکه | Bahar Coin" }] }),
+  head: () => storePageHead("خرید سکه", "انتخاب تعداد سکه و شعبه تحویل و ثبت سفارش با قیمت فروشگاه سکه بهار."),
   component: Buy,
 });
 
