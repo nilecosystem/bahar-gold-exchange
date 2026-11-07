@@ -14,6 +14,7 @@ import { normalizeDigits } from "@/lib/validators";
 
 export const Route = createFileRoute("/_authenticated/buy/$sku")({
   head: () => storePageHead("خرید سکه و شمش", "انتخاب تعداد، روش تحویل و پرداخت و ثبت سفارش با قیمت فروشگاه نیلی."),
+  validateSearch: (s: Record<string, unknown>): { qty?: number } => (Number(s["qty"]) > 0 ? { qty: Math.floor(Number(s["qty"])) } : {}),
   component: Buy,
 });
 
@@ -28,7 +29,8 @@ function Buy() {
   const p = data?.find((x) => x.sku === sku);
   const { data: methods } = useQuery({ queryKey: ["methods"], queryFn: async () => (await supabase.from("payment_methods").select("*").eq("enabled", true).order("sort")).data ?? [] });
   const { data: zones } = useQuery({ queryKey: ["zones"], queryFn: async () => (await supabase.from("delivery_zones").select("*").order("sort")).data ?? [] });
-  const [qty, setQty] = useState(1);
+  const { qty: initialQty } = Route.useSearch();
+  const [qty, setQty] = useState(initialQty ?? 1);
   const [delivery, setDelivery] = useState<"pickup" | "post">("pickup");
   const [branch, setBranch] = useState(BRANCHES[0]!.id);
   const [addr, setAddr] = useState({ province: "", city: "", address: "", postal: "", capital: true });

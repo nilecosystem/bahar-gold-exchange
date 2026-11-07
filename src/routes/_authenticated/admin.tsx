@@ -16,6 +16,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useIsAdmin } from "@/lib/auth";
 import { formatDate, formatMoney, useI18n, type DictKey } from "@/lib/i18n";
 import { draftListing } from "@/lib/listing.functions";
+import { InstallApp } from "@/components/InstallApp";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => storePageHead("مدیریت فروشگاه", "مدیریت محصولات، دسته‌ها، قیمت‌ها، پرداخت و سفارش‌های فروشگاه نیلی."),
@@ -29,7 +30,7 @@ function Admin() {
   if (!isAdmin) return <main className="mx-auto max-w-lg px-4 py-10 text-muted-foreground">{t("notAdmin")}</main>;
   return (
     <main className="mx-auto max-w-5xl px-4 py-8">
-      <h1 className="mb-4 text-2xl font-bold">{t("navAdmin")}</h1>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2"><h1 className="text-2xl font-bold">{t("navAdmin")}</h1><InstallApp manifest="/manifest-admin.webmanifest" icon="/admin-apple-touch-icon.png" /></div>
       <Tabs defaultValue="orders">
         <TabsList className="flex h-auto flex-wrap">
           <TabsTrigger value="orders">{t("admOrders")}</TabsTrigger>
