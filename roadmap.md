@@ -38,3 +38,7 @@
 - [x] Customer signup/sign-in page saving real accounts
 - [x] Admin login test (orders page OK)
 - [ ] Invoice display test — waits for first real paid order
+- [ ] Full descriptions for products/categories
+- [ ] Invoice test via temporary order (user approved)
+- [ ] Admin panel installable as separate phone app with install button
+- [ ] Shop page: product list, quantity, gateway payment
