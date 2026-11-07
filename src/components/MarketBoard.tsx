@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { formatDate, useI18n, type DictKey } from "@/lib/i18n";
+import { formatDate, hasKey, useI18n, type DictKey } from "@/lib/i18n";
 
 type Item = { key: string; group: "gold" | "coin" | "fx" | "crypto"; price: number; unit: "toman" | "usd"; change: number | null };
 const GROUPS = ["gold", "coin", "fx", "crypto"] as const;
