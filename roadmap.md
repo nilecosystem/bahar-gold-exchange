@@ -27,3 +27,4 @@
 - [x] Delivery: insured post by province (2–4 / 5–10 days) or branch pickup
 - [x] Official invoices issued from admin (NILI- numbers, print/PDF)
 - [x] Rename site to Nili + professional background
+- [x] Photos for all current products/categories; admin photo upload + title/description for products and categories (edit existing too)
