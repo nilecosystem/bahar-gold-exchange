@@ -17,6 +17,7 @@ import { useIsAdmin } from "@/lib/auth";
 import { formatDate, formatMoney, useI18n, type DictKey } from "@/lib/i18n";
 import { draftListing } from "@/lib/listing.functions";
 import { InstallApp } from "@/components/InstallApp";
+import { categoryGroup, groupLabels, storefrontGroups, type StorefrontGroup } from "@/lib/storefront";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => storePageHead("مدیریت فروشگاه", "مدیریت محصولات، دسته‌ها، قیمت‌ها، پرداخت و سفارش‌های فروشگاه نیلی."),
@@ -293,8 +294,9 @@ function CatalogAdmin() {
   const draft = useServerFn(draftListing);
   const { data: cats } = useQuery({ queryKey: ["adm-cats"], queryFn: async () => (await supabase.from("categories").select("*").order("sort")).data ?? [] });
   const { data: products } = useQuery({ queryKey: ["adm-products"], queryFn: async () => (await supabase.from("products").select("*").order("sort")).data ?? [] });
-  const refresh = () => { qc.invalidateQueries({ queryKey: ["adm-products"] }); qc.invalidateQueries({ queryKey: ["adm-cats"] }); qc.invalidateQueries({ queryKey: ["prices"] }); };
+  const refresh = () => { qc.invalidateQueries({ queryKey: ["adm-products"] }); qc.invalidateQueries({ queryKey: ["adm-cats"] }); qc.invalidateQueries({ queryKey: ["categories"] }); qc.invalidateQueries({ queryKey: ["prices"] }); };
   const [cat, setCat] = useState({ fa: "", en: "", dfa: "", den: "", img: "" });
+  const [newGroup, setNewGroup] = useState<StorefrontGroup>("other");
   const [form, setForm] = useState<ProductForm>(emptyProduct);
   const [editing, setEditing] = useState<string | null>(null);
   const [row, setRow] = useState("");
@@ -303,10 +305,10 @@ function CatalogAdmin() {
 
   const addCat = async () => {
     if (!cat.fa.trim() || !cat.en.trim()) return;
-    const { error } = await supabase.from("categories").insert({ name_fa: cat.fa.trim(), name_en: cat.en.trim(), description_fa: cat.dfa || null, description_en: cat.den || null, image_url: cat.img || null, sort: (cats?.length ?? 0) + 1 });
+    const { error } = await supabase.from("categories").insert({ name_fa: cat.fa.trim(), name_en: cat.en.trim(), description_fa: cat.dfa || null, description_en: cat.den || null, image_url: cat.img || null, storefront_group: newGroup, sort: (cats?.length ?? 0) + 1 });
     if (error) toast.error(t("genericError")); else { setCat({ fa: "", en: "", dfa: "", den: "", img: "" }); refresh(); }
   };
-  const patchCat = async (id: string, patch: { active?: boolean }) => {
+  const patchCat = async (id: string, patch: { active?: boolean; storefront_group?: StorefrontGroup }) => {
     const { error } = await supabase.from("categories").update(patch).eq("id", id); if (error) toast.error(t("genericError")); else refresh();
   };
   const delCat = async (id: string) => {
@@ -361,13 +363,22 @@ function CatalogAdmin() {
         <h2 className="font-bold">{t("categories")}</h2>
         <div className="flex flex-wrap gap-2">
           {cats?.map((c) => (
-            <div key={c.id} className="flex items-center gap-2 rounded-md border border-border px-3 py-1.5 text-sm">
+            <div key={c.id} className="flex max-w-full flex-wrap items-center gap-2 rounded-md border border-border px-3 py-1.5 text-sm">
               {c.image_url && <img src={c.image_url} alt="" className="size-6 rounded object-cover" />}
               {lang === "fa" ? c.name_fa : c.name_en}
+              <select className="max-w-full rounded-md border border-input bg-background p-2 text-sm" aria-label={`${t("storefrontGroup")} · ${lang === "fa" ? c.name_fa : c.name_en}`} value={categoryGroup(c.storefront_group)} onChange={(e) => patchCat(c.id, { storefront_group: categoryGroup(e.target.value) })}>
+                {storefrontGroups.map((group) => <option key={group} value={group}>{t(groupLabels[group])}</option>)}
+              </select>
               <Switch checked={c.active} onCheckedChange={(v) => patchCat(c.id, { active: v })} aria-label={t("visible")} />
               <button onClick={() => delCat(c.id)} aria-label={t("delete")}><Trash2 className="size-4 text-destructive" /></button>
             </div>
           ))}
+        </div>
+        <div className="space-y-1">
+          <Label htmlFor="new-category-group">{t("storefrontGroup")}</Label>
+          <select id="new-category-group" className="w-full rounded-md border border-input bg-background p-2 text-sm" value={newGroup} onChange={(e) => setNewGroup(categoryGroup(e.target.value))}>
+            {storefrontGroups.map((group) => <option key={group} value={group}>{t(groupLabels[group])}</option>)}
+          </select>
         </div>
         <div className="grid gap-2 sm:grid-cols-[1fr_1fr_auto]">
           <Input placeholder={t("nameFa")} value={cat.fa} onChange={(e) => setCat({ ...cat, fa: e.target.value })} />

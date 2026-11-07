@@ -25,6 +25,7 @@ export type Database = {
           name_en: string
           name_fa: string
           sort: number
+          storefront_group: string
         }
         Insert: {
           active?: boolean
@@ -36,6 +37,7 @@ export type Database = {
           name_en: string
           name_fa: string
           sort?: number
+          storefront_group?: string
         }
         Update: {
           active?: boolean
@@ -47,6 +49,7 @@ export type Database = {
           name_en?: string
           name_fa?: string
           sort?: number
+          storefront_group?: string
         }
         Relationships: []
       }

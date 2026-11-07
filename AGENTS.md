@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Storefront category grouping is persisted in categories.storefront_group; shared storefront definitions drive home, shop, and admin selection without applying gold pricing to empty regulated categories.
 - Coin assistant uses route-addressable browser-only threads and AI Elements; authenticated streaming calls read only public catalog RPC data so customer records never enter model context.
 - Coin prices are computed only in the database function `current_prices()`; orders go through `place_order()` so the client never sets a price.
 - KYC status changes are guarded by the `profiles_guard` trigger; users can only submit (pending), admins approve/reject.
