@@ -28,3 +28,8 @@
 - [x] Official invoices issued from admin (NILI- numbers, print/PDF)
 - [x] Rename site to Nili + professional background
 - [x] Photos for all current products/categories; admin photo upload + title/description for products and categories (edit existing too)
+- [x] Enable crypto (KYC 3) + panel help text for each payment/delivery method
+- [ ] Issue NILI invoice for a real order, test PDF/print
+- [x] Admin orders list: customer name, product, date, status
+- [ ] Replace demo photos with real ones — waiting for the user's photos
+- [x] Install as phone app (home-screen icon)
