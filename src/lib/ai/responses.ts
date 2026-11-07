@@ -22,8 +22,14 @@ export function createResponsesCall(
     fetch: async (input, init) => {
       const response = await runIdFetch.fetch(input, init);
       if (!response.ok) {
-        const body = await response.clone().json().catch(() => ({}));
-        failure = { status: response.status, message: body.error?.message ?? body.message ?? `AI service error (${response.status})` };
+        const body = await response
+          .clone()
+          .json()
+          .catch(() => ({}));
+        failure = {
+          status: response.status,
+          message: body.error?.message ?? body.message ?? `AI service error (${response.status})`,
+        };
       }
       return response;
     },
@@ -55,6 +61,9 @@ export function createResponsesCall(
     gateway: runIdFetch,
     getFailure: () => failure,
     response: () =>
-      withLovableAiGatewayRunIdHeader(result.toUIMessageStreamResponse({ sendReasoning: true }), runIdFetch),
+      withLovableAiGatewayRunIdHeader(
+        result.toUIMessageStreamResponse({ sendReasoning: true }),
+        runIdFetch,
+      ),
   };
 }
