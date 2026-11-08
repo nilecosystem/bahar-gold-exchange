@@ -64,6 +64,13 @@
       "when": 1794166993268,
       "tag": "0008_fixed_price_products",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794167326411,
+      "tag": "0009_usd_priced_products",
+      "breakpoints": true
     }
   ]
 }
