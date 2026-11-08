@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { formatMoney, useI18n } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
-import { categoriesQuery, useLivePrices } from "@/lib/prices";
+import { categoriesQuery, useLivePrices, useUsdPrices } from "@/lib/prices";
 import { shippingQuery } from "@/components/ShippingAdmin";
 import heroImg from "@/assets/hero-vault.jpg";
 import { categoryGroup, groupLabels, storefrontSections } from "@/lib/storefront";
@@ -27,6 +27,7 @@ function StoreHome() {
   const { t, lang } = useI18n();
   const { data: cats } = useQuery(categoriesQuery);
   const { data: products } = useLivePrices();
+  const usd = useUsdPrices();
   const { data: ann } = useQuery({
     queryKey: ["announcement"],
     queryFn: async () => (await supabase.from("market").select("announcement_fa, announcement_en").eq("id", 1).single()).data,

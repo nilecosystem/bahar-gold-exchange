@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatMoney, useI18n } from "@/lib/i18n";
-import { categoriesQuery, useLivePrices } from "@/lib/prices";
+import { categoriesQuery, useLivePrices, useUsdPrices } from "@/lib/prices";
 import { categoryGroup, groupLabels, storefrontSections } from "@/lib/storefront";
 
 export const Route = createFileRoute("/shop")({
@@ -29,6 +29,7 @@ function Shop() {
   const { t, lang } = useI18n();
   const { cat } = Route.useSearch();
   const { data, isLoading } = useLivePrices();
+  const usd = useUsdPrices();
   const { data: cats } = useQuery(categoriesQuery);
   const [qty, setQty] = useState<Record<string, number>>({});
   const open = data?.[0]?.sales_open ?? true;
