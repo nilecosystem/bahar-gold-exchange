@@ -117,7 +117,9 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    background-image: var(--backdrop-pro);
+    background-image: linear-gradient(color-mix(in oklab, var(--background) 55%, transparent), color-mix(in oklab, var(--background) 80%, transparent)), var(--bg-image, none), var(--backdrop-pro);
+    background-size: cover;
+    background-position: center;
     background-attachment: fixed;
     min-height: 100vh;
   }
