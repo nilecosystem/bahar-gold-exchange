@@ -452,6 +452,51 @@ export type Database = {
         }
         Relationships: []
       }
+      shipping_rates: {
+        Row: {
+          active: boolean
+          cost_toman: number | null
+          country_en: string
+          country_fa: string
+          created_at: string
+          direction: string
+          eta_max: number
+          eta_min: number
+          id: string
+          note_en: string | null
+          note_fa: string | null
+          sort: number
+        }
+        Insert: {
+          active?: boolean
+          cost_toman?: number | null
+          country_en: string
+          country_fa: string
+          created_at?: string
+          direction?: string
+          eta_max?: number
+          eta_min?: number
+          id?: string
+          note_en?: string | null
+          note_fa?: string | null
+          sort?: number
+        }
+        Update: {
+          active?: boolean
+          cost_toman?: number | null
+          country_en?: string
+          country_fa?: string
+          created_at?: string
+          direction?: string
+          eta_max?: number
+          eta_min?: number
+          id?: string
+          note_en?: string | null
+          note_fa?: string | null
+          sort?: number
+        }
+        Relationships: []
+      }
       tickets: {
         Row: {
           created_at: string

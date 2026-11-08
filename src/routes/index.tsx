@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { formatMoney, useI18n } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { categoriesQuery, useLivePrices } from "@/lib/prices";
+import { shippingQuery } from "@/components/ShippingAdmin";
 import heroImg from "@/assets/hero-vault.jpg";
 import { categoryGroup, groupLabels, storefrontSections } from "@/lib/storefront";
 
@@ -31,6 +32,7 @@ function StoreHome() {
     queryFn: async () => (await supabase.from("market").select("announcement_fa, announcement_en").eq("id", 1).single()).data,
     refetchInterval: 60_000,
   });
+  const { data: ship } = useQuery(shippingQuery);
   const notice = lang === "fa" ? ann?.announcement_fa : ann?.announcement_en || ann?.announcement_fa;
 
   return (
@@ -58,11 +60,22 @@ function StoreHome() {
       <section id="shipping" className="mx-auto max-w-6xl px-4 pt-8">
         <h2 className="flex items-center gap-3 text-2xl font-bold"><Plane className="size-7 text-primary" />{t("shipTitle")}</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
-          {([["shipInTitle", "shipInText", PackageCheck], ["shipOutTitle", "shipOutText", Globe2]] as const).map(([h, d, Icon]) => (
+          {([["shipInTitle", "shipInText", PackageCheck, "import"], ["shipOutTitle", "shipOutText", Globe2, "export"]] as const).map(([h, d, Icon, dir]) => (
             <div key={h} className="rounded-xl border border-border bg-card/85 p-5 backdrop-blur">
               <Icon className="size-6 text-primary" />
               <h3 className="mt-3 font-bold text-primary">{t(h)}</h3>
               <p className="mt-2 text-sm leading-7 text-muted-foreground">{t(d)}</p>
+              <ul className="mt-3 divide-y divide-border text-sm">
+                {ship?.filter((r) => r.active && r.direction === dir).map((r) => (
+                  <li key={r.id} className="py-2">
+                    <div className="flex flex-wrap justify-between gap-2">
+                      <b>{lang === "fa" ? r.country_fa : r.country_en}</b>
+                      <span className="text-muted-foreground">{r.eta_min}–{r.eta_max} {t("days")} · {r.cost_toman != null ? formatMoney(Number(r.cost_toman), lang) : t("shipCostAsk")}</span>
+                    </div>
+                    {(lang === "fa" ? r.note_fa : r.note_en || r.note_fa) && <p className="mt-1 text-xs text-muted-foreground">{lang === "fa" ? r.note_fa : r.note_en || r.note_fa}</p>}
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
