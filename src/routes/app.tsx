@@ -3,6 +3,8 @@ import { Activity, Boxes, Bot, Headset, ReceiptText, BadgeCheck, Sparkles, Downl
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
+import { KycLadder } from "@/components/KycLadder";
+import { PayMethodsList } from "@/components/PayMethodsList";
 import { InstallApp } from "@/components/InstallApp";
 import { storePageHead } from "@/lib/page-head";
 import { useI18n, type DictKey } from "@/lib/i18n";
@@ -94,6 +96,11 @@ function AppPage() {
           <PhoneFrame src={shotHome} alt="NUshop home screen" className="z-10 w-[220px] -translate-y-3" />
           <PhoneFrame src={shotRates} alt="NUshop rates screen" className="hidden -rotate-[4deg] sm:block" />
         </div>
+      </section>
+
+      <section className="mx-auto grid max-w-4xl gap-6 px-4 pb-12 md:grid-cols-2">
+        <div><h2 className="mb-3 text-lg font-bold">{t("kycLevelsTitleShort")}</h2><KycLadder /></div>
+        <div><h2 className="mb-3 text-lg font-bold">{t("payMethodsShort")}</h2><PayMethodsList /></div>
       </section>
 
       {/* Features as compact icon chips */}

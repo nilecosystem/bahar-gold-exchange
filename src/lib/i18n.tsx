@@ -378,6 +378,8 @@ const dict = {
   trackInvoice: { fa: "صدور فاکتور", en: "Invoice issued" },
   trackReady: { fa: "آماده تحویل", en: "Ready" },
   trackDone: { fa: "تحویل شد", en: "Delivered" },
+  kycLevelsTitleShort: { fa: "سطوح احراز هویت", en: "Verification levels" },
+  payMethodsShort: { fa: "روش‌های پرداخت", en: "Payment methods" },
   viewInvoice: { fa: "مشاهده فاکتور", en: "View invoice" },
   printInvoice: { fa: "چاپ / ذخیره PDF", en: "Print / save PDF" },
   officialInvoice: { fa: "فاکتور رسمی فروش", en: "Official sales invoice" },
