@@ -176,6 +176,13 @@
       "when": 1794177903135,
       "tag": "0024_crypto_sells",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1794178356907,
+      "tag": "0025_invest_plans",
+      "breakpoints": true
     }
   ]
 }

@@ -304,6 +304,98 @@ export type Database = {
         }
         Relationships: []
       }
+      invest_plans: {
+        Row: {
+          active: boolean
+          apy_pct: number | null
+          asset: string
+          created_at: string
+          id: string
+          kind: string
+          lock_days: number
+          min_amount: number | null
+          name_en: string
+          name_fa: string
+          note_en: string | null
+          note_fa: string | null
+          platform: string | null
+          sort: number
+        }
+        Insert: {
+          active?: boolean
+          apy_pct?: number | null
+          asset: string
+          created_at?: string
+          id?: string
+          kind?: string
+          lock_days?: number
+          min_amount?: number | null
+          name_en: string
+          name_fa: string
+          note_en?: string | null
+          note_fa?: string | null
+          platform?: string | null
+          sort?: number
+        }
+        Update: {
+          active?: boolean
+          apy_pct?: number | null
+          asset?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          lock_days?: number
+          min_amount?: number | null
+          name_en?: string
+          name_fa?: string
+          note_en?: string | null
+          note_fa?: string | null
+          platform?: string | null
+          sort?: number
+        }
+        Relationships: []
+      }
+      invest_requests: {
+        Row: {
+          admin_note: string | null
+          amount: number
+          contact: string | null
+          created_at: string
+          id: string
+          plan_id: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          admin_note?: string | null
+          amount: number
+          contact?: string | null
+          created_at?: string
+          id?: string
+          plan_id: string
+          status?: string
+          user_id?: string
+        }
+        Update: {
+          admin_note?: string | null
+          amount?: number
+          contact?: string | null
+          created_at?: string
+          id?: string
+          plan_id?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invest_requests_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "invest_plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       invoices: {
         Row: {
           buyer_mobile: string | null
