@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AppRouteImport } from './routes/app'
 import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CryptoRouteImport } from './routes/crypto'
 import { Route as GoldRouteImport } from './routes/gold'
 import { Route as RatesRouteImport } from './routes/rates'
 import { Route as RulesRouteImport } from './routes/rules'
@@ -27,6 +28,7 @@ import { Route as AssistantThreadIdRouteImport } from './routes/assistant.$threa
 import { Route as ShippingIdRouteImport } from './routes/shipping.$id'
 import { Route as AuthenticatedBuySkuRouteImport } from './routes/_authenticated/buy.$sku'
 import { Route as AuthenticatedInvoiceIdRouteImport } from './routes/_authenticated/invoice.$id'
+import { Route as ApiPublicRefreshCryptoRouteImport } from './routes/api/public/refresh-crypto'
 import { Route as ApiPublicRefreshPricesRouteImport } from './routes/api/public/refresh-prices'
 import { Route as ApiPublicPayZarinpalRouteImport } from './routes/api/public/pay/zarinpal'
 
@@ -52,6 +54,11 @@ const AssistantRoute = AssistantRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CryptoRoute = CryptoRouteImport.update({
+  id: '/crypto',
+  path: '/crypto',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GoldRoute = GoldRouteImport.update({
@@ -119,6 +126,11 @@ const AuthenticatedInvoiceIdRoute = AuthenticatedInvoiceIdRouteImport.update({
   path: '/invoice/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiPublicRefreshCryptoRoute = ApiPublicRefreshCryptoRouteImport.update({
+  id: '/api/public/refresh-crypto',
+  path: '/api/public/refresh-crypto',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicRefreshPricesRoute = ApiPublicRefreshPricesRouteImport.update({
   id: '/api/public/refresh-prices',
   path: '/api/public/refresh-prices',
@@ -135,6 +147,7 @@ export interface FileRoutesByFullPath {
   '/app': typeof AppRoute
   '/assistant': typeof AssistantRouteWithChildren
   '/auth': typeof AuthRoute
+  '/crypto': typeof CryptoRoute
   '/gold': typeof GoldRoute
   '/rates': typeof RatesRoute
   '/rules': typeof RulesRoute
@@ -148,6 +161,7 @@ export interface FileRoutesByFullPath {
   '/shipping/$id': typeof ShippingIdRoute
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/invoice/$id': typeof AuthenticatedInvoiceIdRoute
+  '/api/public/refresh-crypto': typeof ApiPublicRefreshCryptoRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
   '/api/public/pay/zarinpal': typeof ApiPublicPayZarinpalRoute
 }
@@ -156,6 +170,7 @@ export interface FileRoutesByTo {
   '/app': typeof AppRoute
   '/assistant': typeof AssistantRouteWithChildren
   '/auth': typeof AuthRoute
+  '/crypto': typeof CryptoRoute
   '/gold': typeof GoldRoute
   '/rates': typeof RatesRoute
   '/rules': typeof RulesRoute
@@ -169,6 +184,7 @@ export interface FileRoutesByTo {
   '/shipping/$id': typeof ShippingIdRoute
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/invoice/$id': typeof AuthenticatedInvoiceIdRoute
+  '/api/public/refresh-crypto': typeof ApiPublicRefreshCryptoRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
   '/api/public/pay/zarinpal': typeof ApiPublicPayZarinpalRoute
 }
@@ -179,6 +195,7 @@ export interface FileRoutesById {
   '/app': typeof AppRoute
   '/assistant': typeof AssistantRouteWithChildren
   '/auth': typeof AuthRoute
+  '/crypto': typeof CryptoRoute
   '/gold': typeof GoldRoute
   '/rates': typeof RatesRoute
   '/rules': typeof RulesRoute
@@ -192,6 +209,7 @@ export interface FileRoutesById {
   '/shipping/$id': typeof ShippingIdRoute
   '/_authenticated/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/_authenticated/invoice/$id': typeof AuthenticatedInvoiceIdRoute
+  '/api/public/refresh-crypto': typeof ApiPublicRefreshCryptoRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
   '/api/public/pay/zarinpal': typeof ApiPublicPayZarinpalRoute
 }
@@ -202,6 +220,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/assistant'
     | '/auth'
+    | '/crypto'
     | '/gold'
     | '/rates'
     | '/rules'
@@ -215,6 +234,7 @@ export interface FileRouteTypes {
     | '/shipping/$id'
     | '/buy/$sku'
     | '/invoice/$id'
+    | '/api/public/refresh-crypto'
     | '/api/public/refresh-prices'
     | '/api/public/pay/zarinpal'
   fileRoutesByTo: FileRoutesByTo
@@ -223,6 +243,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/assistant'
     | '/auth'
+    | '/crypto'
     | '/gold'
     | '/rates'
     | '/rules'
@@ -236,6 +257,7 @@ export interface FileRouteTypes {
     | '/shipping/$id'
     | '/buy/$sku'
     | '/invoice/$id'
+    | '/api/public/refresh-crypto'
     | '/api/public/refresh-prices'
     | '/api/public/pay/zarinpal'
   id:
@@ -245,6 +267,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/assistant'
     | '/auth'
+    | '/crypto'
     | '/gold'
     | '/rates'
     | '/rules'
@@ -258,6 +281,7 @@ export interface FileRouteTypes {
     | '/shipping/$id'
     | '/_authenticated/buy/$sku'
     | '/_authenticated/invoice/$id'
+    | '/api/public/refresh-crypto'
     | '/api/public/refresh-prices'
     | '/api/public/pay/zarinpal'
   fileRoutesById: FileRoutesById
@@ -268,12 +292,14 @@ export interface RootRouteChildren {
   AppRoute: typeof AppRoute
   AssistantRoute: typeof AssistantRouteWithChildren
   AuthRoute: typeof AuthRoute
+  CryptoRoute: typeof CryptoRoute
   GoldRoute: typeof GoldRoute
   RatesRoute: typeof RatesRoute
   RulesRoute: typeof RulesRoute
   ShopRoute: typeof ShopRoute
   ApiCoinChatRoute: typeof ApiCoinChatRoute
   ShippingIdRoute: typeof ShippingIdRoute
+  ApiPublicRefreshCryptoRoute: typeof ApiPublicRefreshCryptoRoute
   ApiPublicRefreshPricesRoute: typeof ApiPublicRefreshPricesRoute
   ApiPublicPayZarinpalRoute: typeof ApiPublicPayZarinpalRoute
 }
@@ -313,6 +339,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/crypto': {
+      id: '/crypto'
+      path: '/crypto'
+      fullPath: '/crypto'
+      preLoaderRoute: typeof CryptoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gold': {
@@ -406,6 +439,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInvoiceIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/refresh-crypto': {
+      id: '/api/public/refresh-crypto'
+      path: '/api/public/refresh-crypto'
+      fullPath: '/api/public/refresh-crypto'
+      preLoaderRoute: typeof ApiPublicRefreshCryptoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/refresh-prices': {
       id: '/api/public/refresh-prices'
       path: '/api/public/refresh-prices'
@@ -462,12 +502,14 @@ const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRoute,
   AssistantRoute: AssistantRouteWithChildren,
   AuthRoute: AuthRoute,
+  CryptoRoute: CryptoRoute,
   GoldRoute: GoldRoute,
   RatesRoute: RatesRoute,
   RulesRoute: RulesRoute,
   ShopRoute: ShopRoute,
   ApiCoinChatRoute: ApiCoinChatRoute,
   ShippingIdRoute: ShippingIdRoute,
+  ApiPublicRefreshCryptoRoute: ApiPublicRefreshCryptoRoute,
   ApiPublicRefreshPricesRoute: ApiPublicRefreshPricesRoute,
   ApiPublicPayZarinpalRoute: ApiPublicPayZarinpalRoute,
 }

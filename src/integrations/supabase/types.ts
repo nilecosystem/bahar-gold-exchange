@@ -53,6 +53,45 @@ export type Database = {
         }
         Relationships: []
       }
+      crypto_assets: {
+        Row: {
+          chain: string | null
+          contract: string | null
+          enabled: boolean
+          name: string
+          open24h: number | null
+          price_usd: number | null
+          sort: number
+          symbol: string
+          updated_at: string | null
+          vol_usd: number | null
+        }
+        Insert: {
+          chain?: string | null
+          contract?: string | null
+          enabled?: boolean
+          name?: string
+          open24h?: number | null
+          price_usd?: number | null
+          sort?: number
+          symbol: string
+          updated_at?: string | null
+          vol_usd?: number | null
+        }
+        Update: {
+          chain?: string | null
+          contract?: string | null
+          enabled?: boolean
+          name?: string
+          open24h?: number | null
+          price_usd?: number | null
+          sort?: number
+          symbol?: string
+          updated_at?: string | null
+          vol_usd?: number | null
+        }
+        Relationships: []
+      }
       delivery_zones: {
         Row: {
           capital_max: number
@@ -252,9 +291,13 @@ export type Database = {
           postal_code: string | null
           province: string | null
           qty: number
+          ship_name: string | null
+          ship_phone: string | null
+          shipped_at: string | null
           sku: string
           status: Database["public"]["Enums"]["order_status"]
           total: number
+          tracking_code: string | null
           unit_price: number
           user_id: string
         }
@@ -277,9 +320,13 @@ export type Database = {
           postal_code?: string | null
           province?: string | null
           qty: number
+          ship_name?: string | null
+          ship_phone?: string | null
+          shipped_at?: string | null
           sku: string
           status?: Database["public"]["Enums"]["order_status"]
           total: number
+          tracking_code?: string | null
           unit_price: number
           user_id: string
         }
@@ -302,9 +349,13 @@ export type Database = {
           postal_code?: string | null
           province?: string | null
           qty?: number
+          ship_name?: string | null
+          ship_phone?: string | null
+          shipped_at?: string | null
           sku?: string
           status?: Database["public"]["Enums"]["order_status"]
           total?: number
+          tracking_code?: string | null
           unit_price?: number
           user_id?: string
         }

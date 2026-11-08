@@ -46,3 +46,5 @@ use the editor.
 - Digital product terms (validity, delivery_method, restrictions, refund) live on products; checkout shows them plus a USD price breakdown and requires accepting /rules.
 - UI text overrides live in site_content (admin-only writes); I18nProvider merges them over src/lib/i18n.tsx defaults so admins can edit any string.
 - Header/footer links live in menu_items (admin-editable, public read of visible rows); account/admin links stay in code because they depend on sign-in and role.
+- Crypto prices come from OKX spot USDT tickers via the throttled public route `/api/public/refresh-crypto` (≤1 fetch/min) into `crypto_assets`; first run seeds all OKX pairs, afterwards only admin-listed symbols are priced.
+- Online card payment uses Zarinpal: `startPayment` server fn creates the request; `/api/public/pay/zarinpal` verifies with the gateway (and the stored authority) before marking the order paid and recording paid_amount.

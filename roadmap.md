@@ -87,3 +87,5 @@
 - [x] Show KYC levels + payment methods short cards on /app page
 - [x] Order tracking steps (payment → invoice → delivery)
 - [x] Test account/KYC page + admin levels with real account
+- [x] Crypto page with OKX live prices + admin add/remove with contract
+- [x] Admin page to record paid physical orders with customer address + phone

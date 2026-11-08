@@ -1,0 +1,1 @@
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS ship_name text, ADD COLUMN IF NOT EXISTS ship_phone text, ADD COLUMN IF NOT EXISTS tracking_code text, ADD COLUMN IF NOT EXISTS shipped_at timestamptz;

@@ -1,3 +1,5 @@
+import { ShipmentAdmin } from "@/components/ShipmentAdmin";
+import { CryptoAdmin } from "@/components/CryptoAdmin";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { storePageHead } from "@/lib/page-head";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -46,6 +48,8 @@ function Admin() {
           <TabsTrigger value="delivery">{t("admDelivery")}</TabsTrigger>
           <TabsTrigger value="shipping">{t("admShipping")}</TabsTrigger>
           <TabsTrigger value="kyc">{t("admKyc")}</TabsTrigger>
+          <TabsTrigger value="shipments">{t("admShipments")}</TabsTrigger>
+          <TabsTrigger value="crypto">{t("admCrypto")}</TabsTrigger>
           <TabsTrigger value="tickets">{t("admTickets")}</TabsTrigger>
         </TabsList>
         <TabsContent value="orders"><OrdersAdmin /></TabsContent>
@@ -56,6 +60,8 @@ function Admin() {
         <TabsContent value="shipping"><ShippingAdmin /></TabsContent>
         <TabsContent value="sitetext"><div className="space-y-6"><MenuAdmin /><SiteTextAdmin /></div></TabsContent>
         <TabsContent value="kyc"><KycAdmin /></TabsContent>
+        <TabsContent value="shipments"><ShipmentAdmin /></TabsContent>
+        <TabsContent value="crypto"><CryptoAdmin /></TabsContent>
         <TabsContent value="tickets"><TicketsAdmin /></TabsContent>
       </Tabs>
     </main>
