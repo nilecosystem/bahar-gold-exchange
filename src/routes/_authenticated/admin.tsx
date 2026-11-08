@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { DELIVERY, VALIDITY } from "@/lib/digital-terms";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsAdmin } from "@/lib/auth";
 import { formatDate, formatMoney, useI18n, type DictKey } from "@/lib/i18n";
@@ -288,8 +289,8 @@ function MarketAdmin() {
   );
 }
 
-type ProductForm = { sku: string; name_fa: string; name_en: string; description_fa: string; description_en: string; weight_g: string; fineness: string; premium: string; stock: string; category_id: string; image_url: string; fixed_price: string; price_usd: string };
-const emptyProduct: ProductForm = { sku: "", name_fa: "", name_en: "", description_fa: "", description_en: "", weight_g: "", fineness: "0.995", premium: "0", stock: "0", category_id: "", image_url: "", fixed_price: "", price_usd: "" };
+type ProductForm = { sku: string; name_fa: string; name_en: string; description_fa: string; description_en: string; weight_g: string; fineness: string; premium: string; stock: string; category_id: string; image_url: string; fixed_price: string; price_usd: string; validity: string; delivery_method: string; restrictions_fa: string; restrictions_en: string; refund_fa: string; refund_en: string };
+const emptyProduct: ProductForm = { sku: "", name_fa: "", name_en: "", description_fa: "", description_en: "", weight_g: "", fineness: "0.995", premium: "0", stock: "0", category_id: "", image_url: "", fixed_price: "", price_usd: "", validity: "", delivery_method: "", restrictions_fa: "", restrictions_en: "", refund_fa: "", refund_en: "" };
 
 function CatalogAdmin() {
   const { t, lang } = useI18n();
@@ -337,6 +338,9 @@ function CatalogAdmin() {
       description_fa: form.description_fa || null, description_en: form.description_en || null,
       weight_g: weight, fineness: fin, premium: Number(form.premium) || 0, stock: Math.max(0, Number(form.stock) || 0),
       category_id: form.category_id || null, image_url: form.image_url || null, fixed_price: usd !== null ? null : fixed, price_usd: usd,
+      validity: form.validity || null, delivery_method: form.delivery_method || null,
+      restrictions_fa: form.restrictions_fa || null, restrictions_en: form.restrictions_en || null,
+      refund_fa: form.refund_fa || null, refund_en: form.refund_en || null,
     };
     const { error } = editing
       ? await supabase.from("products").update(fields).eq("sku", editing)
@@ -424,7 +428,7 @@ function CatalogAdmin() {
             <div className="flex gap-2">
               <Input dir="ltr" type="number" aria-label={t("premium")} placeholder={t("premium")} value={prem[p.sku] ?? String(p.premium)} onChange={(e) => setPrem({ ...prem, [p.sku]: e.target.value })} />
               <Button size="sm" variant="gold" onClick={() => patchProduct(p.sku, { premium: Number(prem[p.sku] ?? p.premium) })}>{t("save")}</Button>
-              <Button size="sm" variant="outline" onClick={() => { setEditing(p.sku); setForm({ sku: p.sku, name_fa: p.name_fa, name_en: p.name_en, description_fa: p.description_fa ?? "", description_en: p.description_en ?? "", weight_g: String(p.weight_g), fineness: String(p.fineness), premium: String(p.premium), stock: String(p.stock), category_id: p.category_id ?? "", image_url: p.image_url ?? "", fixed_price: p.fixed_price != null ? String(p.fixed_price) : "", price_usd: p.price_usd != null ? String(p.price_usd) : "" }); document.getElementById("product-form")?.scrollIntoView({ behavior: "smooth" }); }}>{t("edit")}</Button>
+              <Button size="sm" variant="outline" onClick={() => { setEditing(p.sku); setForm({ sku: p.sku, name_fa: p.name_fa, name_en: p.name_en, description_fa: p.description_fa ?? "", description_en: p.description_en ?? "", weight_g: String(p.weight_g), fineness: String(p.fineness), premium: String(p.premium), stock: String(p.stock), category_id: p.category_id ?? "", image_url: p.image_url ?? "", fixed_price: p.fixed_price != null ? String(p.fixed_price) : "", price_usd: p.price_usd != null ? String(p.price_usd) : "", validity: p.validity ?? "", delivery_method: p.delivery_method ?? "", restrictions_fa: p.restrictions_fa ?? "", restrictions_en: p.restrictions_en ?? "", refund_fa: p.refund_fa ?? "", refund_en: p.refund_en ?? "" }); document.getElementById("product-form")?.scrollIntoView({ behavior: "smooth" }); }}>{t("edit")}</Button>
               <Button size="icon" variant="outline" aria-label={t("delete")} onClick={() => delProduct(p.sku)}><Trash2 className="size-4 text-destructive" /></Button>
             </div>
             <p className="text-xs text-muted-foreground">{t("premium")}</p>
@@ -464,6 +468,23 @@ function CatalogAdmin() {
           <div className="space-y-1"><Label>{t("priceUsd")}</Label><Input dir="ltr" type="number" step="0.01" {...f("price_usd")} /><p className="text-xs text-muted-foreground">{t("priceUsdHint")}</p></div>
           <div className="space-y-1"><Label>{t("fixedPrice")}</Label><Input dir="ltr" type="number" {...f("fixed_price")} /><p className="text-xs text-muted-foreground">{t("fixedPriceHint")}</p></div>
           <div className="space-y-1"><Label>{t("stock")}</Label><Input dir="ltr" type="number" {...f("stock")} /></div>
+          <div className="space-y-1"><Label>{t("validity")}</Label>
+            <select className="w-full rounded-md border border-input bg-background p-2 text-sm" {...f("validity")}>
+              <option value="">—</option>
+              {Object.entries(VALIDITY).map(([k, v]) => <option key={k} value={k}>{v[lang]}</option>)}
+            </select>
+          </div>
+          <div className="space-y-1"><Label>{t("digitalDelivery")}</Label>
+            <select className="w-full rounded-md border border-input bg-background p-2 text-sm" {...f("delivery_method")}>
+              <option value="">—</option>
+              {Object.entries(DELIVERY).map(([k, v]) => <option key={k} value={k}>{v[lang]}</option>)}
+            </select>
+            <p className="text-xs text-muted-foreground">{t("noSharedAccounts")}</p>
+          </div>
+          <div className="space-y-1"><Label>{t("restrictionsFa")}</Label><Textarea rows={2} {...f("restrictions_fa")} /></div>
+          <div className="space-y-1"><Label>{t("restrictionsEn")}</Label><Textarea dir="ltr" rows={2} {...f("restrictions_en")} /></div>
+          <div className="space-y-1"><Label>{t("refundFa")}</Label><Textarea rows={2} {...f("refund_fa")} /></div>
+          <div className="space-y-1"><Label>{t("refundEn")}</Label><Textarea dir="ltr" rows={2} {...f("refund_en")} /></div>
           <div className="space-y-1 sm:col-span-2"><Label>{t("photo")}</Label><PhotoPicker value={form.image_url} onChange={(v) => setForm({ ...form, image_url: v })} /></div>
         </div>
         <div className="flex gap-2">
