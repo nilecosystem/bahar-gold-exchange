@@ -249,6 +249,7 @@ function KycAdmin() {
   const list = data ?? [];
   return (
     <div className="mt-4 space-y-3">
+      <KycLevelsEditor />
       <p className="text-sm text-muted-foreground">{t("kycLevelsHelp")}</p>
       {list.length === 0 && <p className="text-muted-foreground">{t("nothing")}</p>}
       {list.map((p) => (
@@ -265,14 +266,14 @@ function KycAdmin() {
           )}
           <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
             <span>{t("kycLevel")}:</span>
-            {[0, 1, 2, 3].map((l) => (
+            {[0, ...levels.map((x) => x.level)].map((l) => (
               <Button
                 key={l}
                 size="sm"
                 variant={p.kyc_level === l ? "gold" : "outline"}
                 onClick={() => update(p.id, l === 0 ? { kyc_level: 0, kyc_status: "none", kyc_note: null } : { kyc_level: l, kyc_status: "approved", kyc_note: null })}
               >
-                {t(`kycL${l}` as DictKey)}
+                {l === 0 ? t("kycL0" as DictKey) : (levels.find((x) => x.level === l)?.[lang === "fa" ? "name_fa" : "name_en"] ?? t(`kycL${l}` as DictKey))}
               </Button>
             ))}
           </div>
@@ -635,7 +636,7 @@ function PaymentsAdmin() {
             )}
             <div className="flex flex-wrap items-center gap-2 text-sm">
               <span className="text-muted-foreground">{t("minKyc")}:</span>
-              {[1, 2, 3].map((l) => <Button key={l} size="sm" variant={m.min_kyc_level === l ? "gold" : "outline"} onClick={() => patchMethod(m.id, { min_kyc_level: l })}>{t(`kycL${l}` as DictKey)}</Button>)}
+              {useKycLevels().filter((x) => x.active).map((x) => <Button key={x.level} size="sm" variant={m.min_kyc_level === x.level ? "gold" : "outline"} onClick={() => patchMethod(m.id, { min_kyc_level: x.level })}>{lang === "fa" ? x.name_fa : x.name_en}</Button>)}
             </div>
             <Textarea rows={2} placeholder={t("instructionsFa")} defaultValue={m.instructions_fa ?? ""} onBlur={(e) => e.target.value !== (m.instructions_fa ?? "") && patchMethod(m.id, { instructions_fa: e.target.value })} />
             {m.currency === "CRYPTO" && <p className="text-xs text-destructive">{t("cryptoLegal")}</p>}
