@@ -53,6 +53,45 @@ export type Database = {
         }
         Relationships: []
       }
+      crypto_assets: {
+        Row: {
+          chain: string | null
+          contract: string | null
+          enabled: boolean
+          name: string
+          open24h: number | null
+          price_usd: number | null
+          sort: number
+          symbol: string
+          updated_at: string | null
+          vol_usd: number | null
+        }
+        Insert: {
+          chain?: string | null
+          contract?: string | null
+          enabled?: boolean
+          name?: string
+          open24h?: number | null
+          price_usd?: number | null
+          sort?: number
+          symbol: string
+          updated_at?: string | null
+          vol_usd?: number | null
+        }
+        Update: {
+          chain?: string | null
+          contract?: string | null
+          enabled?: boolean
+          name?: string
+          open24h?: number | null
+          price_usd?: number | null
+          sort?: number
+          symbol?: string
+          updated_at?: string | null
+          vol_usd?: number | null
+        }
+        Relationships: []
+      }
       delivery_zones: {
         Row: {
           capital_max: number
