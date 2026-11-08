@@ -235,7 +235,7 @@ function KycLevelsEditor() {
 }
 
 function KycAdmin() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const qc = useQueryClient();
   const levels = useKycLevels().filter((l) => l.active);
   const { data } = useQuery({
@@ -561,6 +561,7 @@ function PaymentsAdmin() {
   const qc = useQueryClient();
   const { data: methods } = useQuery({ queryKey: ["adm-methods"], queryFn: async () => (await supabase.from("payment_methods").select("*").order("sort")).data ?? [] });
   const { data: gws } = useQuery({ queryKey: ["adm-gateways"], queryFn: async () => (await supabase.from("payment_gateways").select("*").order("created_at")).data ?? [] });
+  const kycLevels = useKycLevels().filter((x) => x.active);
   const refresh = () => { qc.invalidateQueries({ queryKey: ["adm-methods"] }); qc.invalidateQueries({ queryKey: ["adm-gateways"] }); };
   const [g, setG] = useState({ provider: "zarinpal", title: "", merchant_id: "", api_key: "", terminal_id: "", callback_url: "" });
   const [m, setM] = useState({ kind: "crypto", name_fa: "", name_en: "", asset: "USDT", network: "TRC20", wallet_address: "", instructions_fa: "" });
