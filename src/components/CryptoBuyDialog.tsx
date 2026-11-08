@@ -28,6 +28,10 @@ export function CryptoBuyDialog({ symbol, priceUsd, rate }: { symbol: string; pr
     queryFn: async () => (await supabase.from("payment_methods").select("id,name_fa,name_en,asset,network,wallet_address,min_kyc_level,instructions_fa,instructions_en").eq("enabled", true).eq("kind", "crypto").order("sort")).data ?? [],
   });
   const amt = Number(amount) || 0;
+  const { data: assetPrices = {} } = useQuery({
+    queryKey: ["asset-prices"], enabled: open,
+    queryFn: async () => Object.fromEntries(((await supabase.from("crypto_assets").select("symbol,price_usd").in("symbol", ["BTC", "SOL", "ETH", "BNB", "TRX"])).data ?? []).map((r) => [r.symbol, Number(r.price_usd)])) as Record<string, number>,
+  });
   const sel = methods.find((m) => m.id === (order?.method_id ?? method));
 
   const place = async () => {
@@ -76,7 +80,7 @@ export function CryptoBuyDialog({ symbol, priceUsd, rate }: { symbol: string; pr
           <div className="space-y-4 text-sm">
             <p>{t("cbPayTo")}</p>
             <div className="rounded-lg border border-primary/40 bg-card p-3">
-              <p className="font-bold" dir="ltr">{Number(order.amount_usd).toLocaleString("en-US")} {sel?.asset} · {sel?.network}</p>
+              <p className="font-bold" dir="ltr">{(() => { const a = sel?.asset ?? ""; const stable = ["USDT", "USDC", "EURT"].includes(a); const px = assetPrices[a]; const v = stable ? Number(order.amount_usd) : px ? Number(order.amount_usd) / px : 0; return stable ? v.toLocaleString("en-US") : v ? v.toPrecision(6) : `$${order.amount_usd}`; })()} {sel?.asset} · {sel?.network}</p>
               <div className="mt-2 flex items-center gap-2"><code className="break-all text-xs" dir="ltr">{sel?.wallet_address}</code>
                 <Button size="icon" variant="ghost" onClick={() => { navigator.clipboard.writeText(sel?.wallet_address ?? ""); toast.success(t("copied" as never)); }}><Copy className="size-4" /></Button></div>
               {(lang === "fa" ? sel?.instructions_fa : sel?.instructions_en) && <p className="mt-2 text-xs text-muted-foreground">{lang === "fa" ? sel?.instructions_fa : sel?.instructions_en}</p>}

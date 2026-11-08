@@ -13,21 +13,29 @@ type Row = { id: string; symbol: string; network: string; coin_qty: number; pric
 export function CryptoSellsAdmin() {
   const { t } = useI18n();
   const { data = [] } = useQuery({ queryKey: ["adm-sells"], refetchInterval: 30_000, queryFn: async () => (await supabase.from("crypto_sells").select("*").order("created_at", { ascending: false }).limit(200)).data ?? [] });
+  const { data: wallets = [] } = useQuery({ queryKey: ["adm-wallets"], queryFn: async () => (await supabase.from("payment_methods").select("network,asset,wallet_address").eq("kind", "crypto").eq("enabled", true)).data ?? [] });
   const pending = data.filter((r) => r.status === "verified").length;
   return (
     <section>
       <h3 className="mb-1 font-bold">{t("admSells")}</h3>
       {pending > 0 && <p className="mb-3 rounded-lg border border-primary/50 bg-primary/10 p-2 text-sm text-primary">{t("admSellsPayNow").replace("{n}", String(pending))}</p>}
       {data.length === 0 && <p className="text-sm text-muted-foreground">—</p>}
-      {data.map((r) => <SellAdminRow key={r.id} r={r} />)}
+      {data.map((r) => <SellAdminRow key={r.id + defaultWallet(wallets, r.network, r.symbol)} r={r} suggest={defaultWallet(wallets, r.network, r.symbol)} />)}
     </section>
   );
 }
 
-function SellAdminRow({ r }: { r: Row }) {
+function defaultWallet(ws: { network: string | null; asset: string | null; wallet_address: string | null }[], net: string, sym: string) {
+  const n = net.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const evm = ["ERC20", "BEP20", "BSC", "ETH", "POLYGON", "ARBITRUM", "OPTIMISM", "BASE", "AVAXC"].some((x) => n.includes(x));
+  const hit = ws.find((w) => (w.network ?? "").toUpperCase() === n && w.asset === sym.toUpperCase()) ?? ws.find((w) => (w.network ?? "").toUpperCase() === n) ?? (evm ? ws.find((w) => (w.wallet_address ?? "").startsWith("0x")) : undefined);
+  return hit?.wallet_address ?? "";
+}
+
+function SellAdminRow({ r, suggest }: { r: Row; suggest: string }) {
   const { t, lang } = useI18n();
   const qc = useQueryClient();
-  const [addr, setAddr] = useState(r.deposit_address ?? "");
+  const [addr, setAddr] = useState(r.deposit_address ?? suggest);
   const [payout, setPayout] = useState(String(r.payout_toman));
   const [ref, setRef] = useState(r.bank_ref ?? "");
   const [note, setNote] = useState(r.admin_note ?? "");
