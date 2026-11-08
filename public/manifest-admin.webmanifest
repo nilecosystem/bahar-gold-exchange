@@ -1,7 +1,7 @@
 {
  "id": "/admin?app=nili-admin",
- "name": "مدیریت NilUSDT | NilUSDT Admin",
- "short_name": "مدیر NilUSDT",
+ "name": "مدیریت NilUSDT(NUshop) | NilUSDT(NUshop) Admin",
+ "short_name": "مدیر NilUSDT(NUshop)",
  "start_url": "/admin",
  "scope": "/",
  "display": "standalone",
