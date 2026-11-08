@@ -243,6 +243,10 @@ export type Database = {
           eta_min: number | null
           handed_over_at: string | null
           id: string
+          paid_amount: number | null
+          paid_at: string | null
+          pay_authority: string | null
+          pay_ref: string | null
           payment_method: string | null
           pickup_code: string
           postal_code: string | null
@@ -264,6 +268,10 @@ export type Database = {
           eta_min?: number | null
           handed_over_at?: string | null
           id?: string
+          paid_amount?: number | null
+          paid_at?: string | null
+          pay_authority?: string | null
+          pay_ref?: string | null
           payment_method?: string | null
           pickup_code: string
           postal_code?: string | null
@@ -285,6 +293,10 @@ export type Database = {
           eta_min?: number | null
           handed_over_at?: string | null
           id?: string
+          paid_amount?: number | null
+          paid_at?: string | null
+          pay_authority?: string | null
+          pay_ref?: string | null
           payment_method?: string | null
           pickup_code?: string
           postal_code?: string | null
