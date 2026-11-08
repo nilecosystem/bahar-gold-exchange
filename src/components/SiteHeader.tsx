@@ -25,6 +25,7 @@ export function SiteHeader() {
           <Link to="/gold" className={linkCls} activeProps={active}>{t("navGold")}</Link>
           <Link to="/shop" className={linkCls} activeProps={active}>{t("navShop")}</Link>
           <Link to="/rates" className={linkCls} activeProps={active}>{t("navRates")}</Link>
+          <Link to="/rules" className={linkCls} activeProps={active}>{t("navRules")}</Link>
           <Link to="/assistant" className={linkCls} activeProps={active}>{t("assistant")}</Link>
           {user && (
             <>
@@ -53,6 +54,7 @@ export function SiteHeader() {
           <Link to="/gold" className={linkCls} activeProps={active}>{t("navGold")}</Link>
           <Link to="/shop" className={linkCls} activeProps={active}>{t("navShop")}</Link>
           <Link to="/rates" className={linkCls} activeProps={active}>{t("navRates")}</Link>
+          <Link to="/rules" className={linkCls} activeProps={active}>{t("navRules")}</Link>
           {user && (<>
           <Link to="/orders" className={linkCls} activeProps={active}>{t("navOrders")}</Link>
           <Link to="/account" className={linkCls} activeProps={active}>{t("navAccount")}</Link>
