@@ -363,11 +363,16 @@ function CatalogAdmin() {
     <div className="mt-4 space-y-6">
       <section className={`${card} space-y-3`}>
         <h2 className="font-bold">{t("categories")}</h2>
+        <p className="text-xs text-muted-foreground">{t("catActivateHint")}</p>
         <div className="flex flex-wrap gap-2">
           {cats?.map((c) => (
             <div key={c.id} className="flex max-w-full flex-wrap items-center gap-2 rounded-md border border-border px-3 py-1.5 text-sm">
               {c.image_url && <img src={c.image_url} alt="" className="size-6 rounded object-cover" />}
               {lang === "fa" ? c.name_fa : c.name_en}
+              {(() => {
+                const live = products?.some((p) => p.category_id === c.id && p.active && p.stock > 0);
+                return <span className={`rounded px-1.5 py-0.5 text-xs ${live ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground"}`}>{t(live ? "catLive" : "catPending")}</span>;
+              })()}
               <select className="max-w-full rounded-md border border-input bg-background p-2 text-sm" aria-label={`${t("storefrontGroup")} · ${lang === "fa" ? c.name_fa : c.name_en}`} value={categoryGroup(c.storefront_group)} onChange={(e) => patchCat(c.id, { storefront_group: categoryGroup(e.target.value) })}>
                 {storefrontGroups.map((group) => <option key={group} value={group}>{t(groupLabels[group])}</option>)}
               </select>
