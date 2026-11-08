@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as GoldRouteImport } from './routes/gold'
+import { Route as RatesRouteImport } from './routes/rates'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -47,6 +48,11 @@ const AuthRoute = AuthRouteImport.update({
 const GoldRoute = GoldRouteImport.update({
   id: '/gold',
   path: '/gold',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RatesRoute = RatesRouteImport.update({
+  id: '/rates',
+  path: '/rates',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShopRoute = ShopRouteImport.update({
@@ -105,6 +111,7 @@ export interface FileRoutesByFullPath {
   '/assistant': typeof AssistantRouteWithChildren
   '/auth': typeof AuthRoute
   '/gold': typeof GoldRoute
+  '/rates': typeof RatesRoute
   '/shop': typeof ShopRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -121,6 +128,7 @@ export interface FileRoutesByTo {
   '/assistant': typeof AssistantRouteWithChildren
   '/auth': typeof AuthRoute
   '/gold': typeof GoldRoute
+  '/rates': typeof RatesRoute
   '/shop': typeof ShopRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -139,6 +147,7 @@ export interface FileRoutesById {
   '/assistant': typeof AssistantRouteWithChildren
   '/auth': typeof AuthRoute
   '/gold': typeof GoldRoute
+  '/rates': typeof RatesRoute
   '/shop': typeof ShopRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -157,6 +166,7 @@ export interface FileRouteTypes {
     | '/assistant'
     | '/auth'
     | '/gold'
+    | '/rates'
     | '/shop'
     | '/account'
     | '/admin'
@@ -173,6 +183,7 @@ export interface FileRouteTypes {
     | '/assistant'
     | '/auth'
     | '/gold'
+    | '/rates'
     | '/shop'
     | '/account'
     | '/admin'
@@ -190,6 +201,7 @@ export interface FileRouteTypes {
     | '/assistant'
     | '/auth'
     | '/gold'
+    | '/rates'
     | '/shop'
     | '/_authenticated/account'
     | '/_authenticated/admin'
@@ -208,6 +220,7 @@ export interface RootRouteChildren {
   AssistantRoute: typeof AssistantRouteWithChildren
   AuthRoute: typeof AuthRoute
   GoldRoute: typeof GoldRoute
+  RatesRoute: typeof RatesRoute
   ShopRoute: typeof ShopRoute
   ApiCoinChatRoute: typeof ApiCoinChatRoute
   ApiPublicRefreshPricesRoute: typeof ApiPublicRefreshPricesRoute
@@ -248,6 +261,13 @@ declare module '@tanstack/react-router' {
       path: '/gold'
       fullPath: '/gold'
       preLoaderRoute: typeof GoldRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rates': {
+      id: '/rates'
+      path: '/rates'
+      fullPath: '/rates'
+      preLoaderRoute: typeof RatesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shop': {
@@ -362,6 +382,7 @@ const rootRouteChildren: RootRouteChildren = {
   AssistantRoute: AssistantRouteWithChildren,
   AuthRoute: AuthRoute,
   GoldRoute: GoldRoute,
+  RatesRoute: RatesRoute,
   ShopRoute: ShopRoute,
   ApiCoinChatRoute: ApiCoinChatRoute,
   ApiPublicRefreshPricesRoute: ApiPublicRefreshPricesRoute,
