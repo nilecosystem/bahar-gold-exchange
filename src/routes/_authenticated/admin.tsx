@@ -187,9 +187,57 @@ function useProfilesMap() {
   return Object.fromEntries((data ?? []).map((p) => [p.id, p]));
 }
 
+type KycLevelRow = { level: number; name_fa: string; name_en: string; description_fa: string | null; description_en: string | null; active: boolean; sort: number };
+
+function useKycLevels() {
+  const { data } = useQuery({
+    queryKey: ["kyc-levels"],
+    queryFn: async () => (await supabase.from("kyc_levels").select("*").order("sort")).data ?? [],
+  });
+  return (data ?? []) as KycLevelRow[];
+}
+
+function KycLevelsEditor() {
+  const { t, lang } = useI18n();
+  const qc = useQueryClient();
+  const levels = useKycLevels();
+  const refresh = () => qc.invalidateQueries({ queryKey: ["kyc-levels"] });
+  const patch = async (level: number, p: Partial<KycLevelRow>) => {
+    const { error } = await supabase.from("kyc_levels").update(p).eq("level", level);
+    if (error) toast.error(t("genericError")); else { toast.success(t("saved")); refresh(); }
+  };
+  const add = async () => {
+    const next = Math.max(0, ...levels.map((l) => l.level)) + 1;
+    if (next > 9) return;
+    const { error } = await supabase.from("kyc_levels").insert({ level: next, name_fa: `سطح ${next}`, name_en: `Level ${next}`, sort: next });
+    if (error) toast.error(t("genericError")); else refresh();
+  };
+  return (
+    <section className={`${card} space-y-3`}>
+      <h2 className="font-bold">{t("kycLevelsTitle")}</h2>
+      <p className="text-xs text-muted-foreground">{t("kycLevelsEditHelp")}</p>
+      {levels.map((l) => (
+        <div key={l.level} className="space-y-2 border-b border-border pb-3 last:border-0">
+          <div className="flex items-center justify-between gap-2">
+            <b>{t("kycLevelNumber")} {l.level}</b>
+            <label className="flex items-center gap-2 text-sm"><Switch checked={l.active} onCheckedChange={(v) => patch(l.level, { active: v })} />{t("kycLevelActive")}</label>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-2">
+            <Input defaultValue={l.name_fa} placeholder={t("pmNameFa")} onBlur={(e) => e.target.value !== l.name_fa && patch(l.level, { name_fa: e.target.value })} />
+            <Input dir="ltr" defaultValue={l.name_en} placeholder={t("pmNameEn")} onBlur={(e) => e.target.value !== l.name_en && patch(l.level, { name_en: e.target.value })} />
+          </div>
+          <Textarea rows={2} defaultValue={(lang === "fa" ? l.description_fa : l.description_en) ?? ""} placeholder={t("descFa")} onBlur={(e) => patch(l.level, lang === "fa" ? { description_fa: e.target.value } : { description_en: e.target.value })} />
+        </div>
+      ))}
+      <Button variant="outline" size="sm" onClick={add}><Plus className="size-4" />{t("kycAddLevel")}</Button>
+    </section>
+  );
+}
+
 function KycAdmin() {
   const { t } = useI18n();
   const qc = useQueryClient();
+  const levels = useKycLevels().filter((l) => l.active);
   const { data } = useQuery({
     queryKey: ["adm-profiles"],
     queryFn: async () => (await supabase.from("profiles").select("*").order("updated_at", { ascending: false })).data ?? [],
