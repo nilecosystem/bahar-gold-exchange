@@ -71,4 +71,4 @@
 - [ ] NUshop app intro + install-guide page (/app)
 - [ ] Welcome email to every new signup, text editable in admin panel
 - [ ] Review theme and propose options for user to choose
-- [ ] Place uploaded logo in header, footer, favicon and app icons
+- [x] Place uploaded logo in header, footer, favicon and app icons
