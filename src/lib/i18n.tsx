@@ -25,6 +25,8 @@ const dict = {
   shipAdd: { fa: "افزودن مقصد", en: "Add destination" },
   shipCostAsk: { fa: "استعلام از پشتیبانی", en: "Ask support" },
   invalidShip: { fa: "نام کشور، روزها و هزینه را درست وارد کنید", en: "Enter valid country, days and cost" },
+  shipEta: { fa: "زمان تقریبی تحویل", en: "Estimated delivery" },
+  shipNotFound: { fa: "این مقصد پیدا نشد.", en: "Destination not found." },
   catLive: { fa: "در حال عرضه", en: "On sale" },
   catPending: { fa: "در انتظار تأمین", en: "Pending supply" },
   catActivateHint: { fa: "برای فعال کردن دسته‌ای که «در انتظار تأمین» است: پایین همین صفحه محصولش را ثبت یا ویرایش کنید، قیمت (دلاری یا ثابت) و موجودی بیشتر از صفر بگذارید و «نمایش» را روشن کنید. دسته خودکار «در حال عرضه» می‌شود و دکمهٔ خرید در سایت ظاهر می‌شود.", en: "To activate a “pending supply” category: add or edit its product below, set a price (USD or fixed) and stock above zero, and turn on “visible”. The category switches to “on sale” and the buy button appears on the site." },

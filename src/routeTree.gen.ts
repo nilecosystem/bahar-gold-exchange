@@ -22,6 +22,7 @@ import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedSupportRouteImport } from './routes/_authenticated/support'
 import { Route as ApiCoinChatRouteImport } from './routes/api/coin-chat'
 import { Route as AssistantThreadIdRouteImport } from './routes/assistant.$threadId'
+import { Route as ShippingIdRouteImport } from './routes/shipping.$id'
 import { Route as AuthenticatedBuySkuRouteImport } from './routes/_authenticated/buy.$sku'
 import { Route as AuthenticatedInvoiceIdRouteImport } from './routes/_authenticated/invoice.$id'
 import { Route as ApiPublicRefreshPricesRouteImport } from './routes/api/public/refresh-prices'
@@ -90,6 +91,11 @@ const AssistantThreadIdRoute = AssistantThreadIdRouteImport.update({
   path: '/$threadId',
   getParentRoute: () => AssistantRoute,
 } as any)
+const ShippingIdRoute = ShippingIdRouteImport.update({
+  id: '/shipping/$id',
+  path: '/shipping/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedBuySkuRoute = AuthenticatedBuySkuRouteImport.update({
   id: '/buy/$sku',
   path: '/buy/$sku',
@@ -119,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/support': typeof AuthenticatedSupportRoute
   '/api/coin-chat': typeof ApiCoinChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
+  '/shipping/$id': typeof ShippingIdRoute
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/invoice/$id': typeof AuthenticatedInvoiceIdRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
@@ -136,6 +143,7 @@ export interface FileRoutesByTo {
   '/support': typeof AuthenticatedSupportRoute
   '/api/coin-chat': typeof ApiCoinChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
+  '/shipping/$id': typeof ShippingIdRoute
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/invoice/$id': typeof AuthenticatedInvoiceIdRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
@@ -155,6 +163,7 @@ export interface FileRoutesById {
   '/_authenticated/support': typeof AuthenticatedSupportRoute
   '/api/coin-chat': typeof ApiCoinChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
+  '/shipping/$id': typeof ShippingIdRoute
   '/_authenticated/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/_authenticated/invoice/$id': typeof AuthenticatedInvoiceIdRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
@@ -174,6 +183,7 @@ export interface FileRouteTypes {
     | '/support'
     | '/api/coin-chat'
     | '/assistant/$threadId'
+    | '/shipping/$id'
     | '/buy/$sku'
     | '/invoice/$id'
     | '/api/public/refresh-prices'
@@ -191,6 +201,7 @@ export interface FileRouteTypes {
     | '/support'
     | '/api/coin-chat'
     | '/assistant/$threadId'
+    | '/shipping/$id'
     | '/buy/$sku'
     | '/invoice/$id'
     | '/api/public/refresh-prices'
@@ -209,6 +220,7 @@ export interface FileRouteTypes {
     | '/_authenticated/support'
     | '/api/coin-chat'
     | '/assistant/$threadId'
+    | '/shipping/$id'
     | '/_authenticated/buy/$sku'
     | '/_authenticated/invoice/$id'
     | '/api/public/refresh-prices'
@@ -223,6 +235,7 @@ export interface RootRouteChildren {
   RatesRoute: typeof RatesRoute
   ShopRoute: typeof ShopRoute
   ApiCoinChatRoute: typeof ApiCoinChatRoute
+  ShippingIdRoute: typeof ShippingIdRoute
   ApiPublicRefreshPricesRoute: typeof ApiPublicRefreshPricesRoute
 }
 
@@ -319,6 +332,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AssistantThreadIdRouteImport
       parentRoute: typeof AssistantRoute
     }
+    '/shipping/$id': {
+      id: '/shipping/$id'
+      path: '/shipping/$id'
+      fullPath: '/shipping/$id'
+      preLoaderRoute: typeof ShippingIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/buy/$sku': {
       id: '/_authenticated/buy/$sku'
       path: '/buy/$sku'
@@ -385,6 +405,7 @@ const rootRouteChildren: RootRouteChildren = {
   RatesRoute: RatesRoute,
   ShopRoute: ShopRoute,
   ApiCoinChatRoute: ApiCoinChatRoute,
+  ShippingIdRoute: ShippingIdRoute,
   ApiPublicRefreshPricesRoute: ApiPublicRefreshPricesRoute,
 }
 export const routeTree = rootRouteImport

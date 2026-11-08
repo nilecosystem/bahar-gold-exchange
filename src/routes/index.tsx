@@ -69,7 +69,7 @@ function StoreHome() {
                 {ship?.filter((r) => r.active && r.direction === dir).map((r) => (
                   <li key={r.id} className="py-2">
                     <div className="flex flex-wrap justify-between gap-2">
-                      <b>{lang === "fa" ? r.country_fa : r.country_en}</b>
+                      <Link to="/shipping/$id" params={{ id: r.id }} className="font-bold text-primary underline-offset-4 hover:underline">{lang === "fa" ? r.country_fa : r.country_en}</Link>
                       <span className="text-muted-foreground">{r.eta_min}–{r.eta_max} {t("days")} · {r.cost_toman != null ? formatMoney(Number(r.cost_toman), lang) : t("shipCostAsk")}</span>
                     </div>
                     {(lang === "fa" ? r.note_fa : r.note_en || r.note_fa) && <p className="mt-1 text-xs text-muted-foreground">{lang === "fa" ? r.note_fa : r.note_en || r.note_fa}</p>}
@@ -122,7 +122,9 @@ function StoreHome() {
                     {p.image_url && <img src={p.image_url} alt={lang === "fa" ? p.name_fa : p.name_en} className="aspect-square w-full object-cover" loading="lazy" />}
                     <div className="p-3">
                       <h3 className="text-sm font-semibold">{lang === "fa" ? p.name_fa : p.name_en}</h3>
-                      <p className="tabular mt-1 text-sm font-bold text-primary">{formatMoney(p.buy_price, lang)} {t("toman")}</p>
+                      {p.stock > 0 && Number(p.buy_price) > 0
+                        ? <p className="tabular mt-1 text-sm font-bold text-primary">{formatMoney(p.buy_price, lang)} {t("toman")}</p>
+                        : <p className="mt-1 inline-block rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">{t("catPending")}</p>}
                     </div>
                   </Link>
                 ))}
