@@ -60,3 +60,7 @@
 - [x] Stock set to 10 per product (user-confirmed)
 - [x] Checkout preview + confirm
 - [x] Placeholder images + labels verified
+- [x] Daily USD chart + product price table on /rates
+- [x] Added today's list prices for Gemini, Runway, Descript, Suno, Lovable, Replit, M365, Workspace, Dropbox, Acrobat
+- [ ] Logo — waiting for user to pick option
+- [ ] Real product photos — blocked: user uploads in admin
