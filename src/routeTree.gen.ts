@@ -16,6 +16,7 @@ import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BuildRouteImport } from './routes/build'
 import { Route as CryptoRouteImport } from './routes/crypto'
+import { Route as CryptoSellRouteImport } from './routes/crypto-sell'
 import { Route as GoldRouteImport } from './routes/gold'
 import { Route as RatesRouteImport } from './routes/rates'
 import { Route as RulesRouteImport } from './routes/rules'
@@ -65,6 +66,11 @@ const BuildRoute = BuildRouteImport.update({
 const CryptoRoute = CryptoRouteImport.update({
   id: '/crypto',
   path: '/crypto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CryptoSellRoute = CryptoSellRouteImport.update({
+  id: '/crypto-sell',
+  path: '/crypto-sell',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GoldRoute = GoldRouteImport.update({
@@ -155,6 +161,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/build': typeof BuildRoute
   '/crypto': typeof CryptoRoute
+  '/crypto-sell': typeof CryptoSellRoute
   '/gold': typeof GoldRoute
   '/rates': typeof RatesRoute
   '/rules': typeof RulesRoute
@@ -179,6 +186,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/build': typeof BuildRoute
   '/crypto': typeof CryptoRoute
+  '/crypto-sell': typeof CryptoSellRoute
   '/gold': typeof GoldRoute
   '/rates': typeof RatesRoute
   '/rules': typeof RulesRoute
@@ -205,6 +213,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/build': typeof BuildRoute
   '/crypto': typeof CryptoRoute
+  '/crypto-sell': typeof CryptoSellRoute
   '/gold': typeof GoldRoute
   '/rates': typeof RatesRoute
   '/rules': typeof RulesRoute
@@ -231,6 +240,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/build'
     | '/crypto'
+    | '/crypto-sell'
     | '/gold'
     | '/rates'
     | '/rules'
@@ -255,6 +265,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/build'
     | '/crypto'
+    | '/crypto-sell'
     | '/gold'
     | '/rates'
     | '/rules'
@@ -280,6 +291,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/build'
     | '/crypto'
+    | '/crypto-sell'
     | '/gold'
     | '/rates'
     | '/rules'
@@ -306,6 +318,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   BuildRoute: typeof BuildRoute
   CryptoRoute: typeof CryptoRoute
+  CryptoSellRoute: typeof CryptoSellRoute
   GoldRoute: typeof GoldRoute
   RatesRoute: typeof RatesRoute
   RulesRoute: typeof RulesRoute
@@ -366,6 +379,13 @@ declare module '@tanstack/react-router' {
       path: '/crypto'
       fullPath: '/crypto'
       preLoaderRoute: typeof CryptoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/crypto-sell': {
+      id: '/crypto-sell'
+      path: '/crypto-sell'
+      fullPath: '/crypto-sell'
+      preLoaderRoute: typeof CryptoSellRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gold': {
@@ -524,6 +544,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   BuildRoute: BuildRoute,
   CryptoRoute: CryptoRoute,
+  CryptoSellRoute: CryptoSellRoute,
   GoldRoute: GoldRoute,
   RatesRoute: RatesRoute,
   RulesRoute: RulesRoute,

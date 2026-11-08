@@ -134,6 +134,60 @@ export type Database = {
         }
         Relationships: []
       }
+      crypto_sells: {
+        Row: {
+          admin_note: string | null
+          bank_ref: string | null
+          coin_qty: number
+          created_at: string
+          deposit_address: string | null
+          id: string
+          network: string
+          payout_toman: number
+          price_usd: number
+          sheba: string
+          status: string
+          symbol: string
+          tx_hash: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          admin_note?: string | null
+          bank_ref?: string | null
+          coin_qty: number
+          created_at?: string
+          deposit_address?: string | null
+          id?: string
+          network: string
+          payout_toman: number
+          price_usd: number
+          sheba: string
+          status?: string
+          symbol: string
+          tx_hash?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          admin_note?: string | null
+          bank_ref?: string | null
+          coin_qty?: number
+          created_at?: string
+          deposit_address?: string | null
+          id?: string
+          network?: string
+          payout_toman?: number
+          price_usd?: number
+          sheba?: string
+          status?: string
+          symbol?: string
+          tx_hash?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       delivery_zones: {
         Row: {
           capital_max: number
@@ -918,6 +972,15 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      place_crypto_sell: {
+        Args: {
+          _network: string
+          _qty: number
+          _sheba: string
+          _symbol: string
+        }
+        Returns: string
+      }
       place_order: {
         Args: {
           _address?: string
@@ -937,6 +1000,7 @@ export type Database = {
         Args: { _id: string; _tx: string }
         Returns: undefined
       }
+      submit_sell_tx: { Args: { _id: string; _tx: string }; Returns: undefined }
       valid_card: { Args: { v: string }; Returns: boolean }
       valid_national_id: { Args: { v: string }; Returns: boolean }
     }
