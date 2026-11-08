@@ -161,6 +161,95 @@ export type Database = {
         }
         Relationships: []
       }
+      dev_requests: {
+        Row: {
+          admin_note: string | null
+          budget_usd: number | null
+          contact: string
+          created_at: string
+          details: string
+          id: string
+          network: string | null
+          quote_usd: number | null
+          service_id: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          admin_note?: string | null
+          budget_usd?: number | null
+          contact: string
+          created_at?: string
+          details: string
+          id?: string
+          network?: string | null
+          quote_usd?: number | null
+          service_id: string
+          status?: string
+          user_id?: string
+        }
+        Update: {
+          admin_note?: string | null
+          budget_usd?: number | null
+          contact?: string
+          created_at?: string
+          details?: string
+          id?: string
+          network?: string | null
+          quote_usd?: number | null
+          service_id?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dev_requests_service_id_fkey"
+            columns: ["service_id"]
+            isOneToOne: false
+            referencedRelation: "dev_services"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      dev_services: {
+        Row: {
+          active: boolean
+          description_en: string | null
+          description_fa: string | null
+          eta_days: string | null
+          id: string
+          kind: string
+          name_en: string
+          name_fa: string
+          price_from_usd: number | null
+          sort: number
+        }
+        Insert: {
+          active?: boolean
+          description_en?: string | null
+          description_fa?: string | null
+          eta_days?: string | null
+          id: string
+          kind?: string
+          name_en: string
+          name_fa: string
+          price_from_usd?: number | null
+          sort?: number
+        }
+        Update: {
+          active?: boolean
+          description_en?: string | null
+          description_fa?: string | null
+          eta_days?: string | null
+          id?: string
+          kind?: string
+          name_en?: string
+          name_fa?: string
+          price_from_usd?: number | null
+          sort?: number
+        }
+        Relationships: []
+      }
       invoices: {
         Row: {
           buyer_mobile: string | null
