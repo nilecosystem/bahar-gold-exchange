@@ -92,6 +92,13 @@
       "when": 1794171168965,
       "tag": "0012_digital_product_terms",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1794171293860,
+      "tag": "0013_ai_tools_catalog",
+      "breakpoints": true
     }
   ]
 }
