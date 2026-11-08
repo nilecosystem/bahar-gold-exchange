@@ -637,7 +637,7 @@ function PaymentsAdmin() {
             )}
             <div className="flex flex-wrap items-center gap-2 text-sm">
               <span className="text-muted-foreground">{t("minKyc")}:</span>
-              {useKycLevels().filter((x) => x.active).map((x) => <Button key={x.level} size="sm" variant={m.min_kyc_level === x.level ? "gold" : "outline"} onClick={() => patchMethod(m.id, { min_kyc_level: x.level })}>{lang === "fa" ? x.name_fa : x.name_en}</Button>)}
+              {kycLevels.map((x) => <Button key={x.level} size="sm" variant={m.min_kyc_level === x.level ? "gold" : "outline"} onClick={() => patchMethod(m.id, { min_kyc_level: x.level })}>{lang === "fa" ? x.name_fa : x.name_en}</Button>)}
             </div>
             <Textarea rows={2} placeholder={t("instructionsFa")} defaultValue={m.instructions_fa ?? ""} onBlur={(e) => e.target.value !== (m.instructions_fa ?? "") && patchMethod(m.id, { instructions_fa: e.target.value })} />
             {m.currency === "CRYPTO" && <p className="text-xs text-destructive">{t("cryptoLegal")}</p>}
