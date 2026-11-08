@@ -58,3 +58,4 @@
 - [ ] Show USD price beside toman on product cards
 - [ ] Publish site + build sitemap
 - [ ] Real stock activation — blocked: needs user's real stock counts per product
+- [ ] Checkout: bank-redirect preview + final confirmation step
