@@ -59,3 +59,4 @@
 - [ ] Publish site + build sitemap
 - [x] Stock set to 10 per product (user-confirmed)
 - [x] Checkout preview + confirm
+- [x] Placeholder images + labels verified
