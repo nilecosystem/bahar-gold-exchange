@@ -6,6 +6,7 @@ import { formatMoney, useI18n } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { categoriesQuery, useLivePrices, useUsdPrices } from "@/lib/prices";
 import { shippingQuery } from "@/components/ShippingAdmin";
+import { HomeCryptoHero, HomeNews } from "@/components/HomeCrypto";
 import heroImg from "@/assets/hero-vault.jpg";
 import { categoryGroup, groupLabels, storefrontSections } from "@/lib/storefront";
 
@@ -49,6 +50,8 @@ function StoreHome() {
         </div>
       </section>
 
+      <HomeCryptoHero />
+
       {notice && (
         <section className="mx-auto max-w-6xl px-4 pt-8">
           <div role="status" className="flex gap-3 rounded-xl border border-primary/40 bg-card/85 p-4 shadow-gold backdrop-blur">
@@ -57,6 +60,8 @@ function StoreHome() {
           </div>
         </section>
       )}
+
+      <HomeNews />
 
       <section id="shipping" className="mx-auto max-w-6xl px-4 pt-8">
         <h2 className="flex items-center gap-3 text-2xl font-bold"><Plane className="size-7 text-primary" />{t("shipTitle")}</h2>
