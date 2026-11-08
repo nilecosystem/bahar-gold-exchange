@@ -187,20 +187,69 @@ function useProfilesMap() {
   return Object.fromEntries((data ?? []).map((p) => [p.id, p]));
 }
 
-function KycAdmin() {
-  const { t } = useI18n();
+type KycLevelRow = { level: number; name_fa: string; name_en: string; description_fa: string | null; description_en: string | null; active: boolean; sort: number };
+
+function useKycLevels() {
+  const { data } = useQuery({
+    queryKey: ["kyc-levels"],
+    queryFn: async () => (await supabase.from("kyc_levels").select("*").order("sort")).data ?? [],
+  });
+  return (data ?? []) as KycLevelRow[];
+}
+
+function KycLevelsEditor() {
+  const { t, lang } = useI18n();
   const qc = useQueryClient();
+  const levels = useKycLevels();
+  const refresh = () => qc.invalidateQueries({ queryKey: ["kyc-levels"] });
+  const patch = async (level: number, p: Partial<KycLevelRow>) => {
+    const { error } = await supabase.from("kyc_levels").update(p).eq("level", level);
+    if (error) toast.error(t("genericError")); else { toast.success(t("saved")); refresh(); }
+  };
+  const add = async () => {
+    const next = Math.max(0, ...levels.map((l) => l.level)) + 1;
+    if (next > 9) return;
+    const { error } = await supabase.from("kyc_levels").insert({ level: next, name_fa: `سطح ${next}`, name_en: `Level ${next}`, sort: next });
+    if (error) toast.error(t("genericError")); else refresh();
+  };
+  return (
+    <section className={`${card} space-y-3`}>
+      <h2 className="font-bold">{t("kycLevelsTitle")}</h2>
+      <p className="text-xs text-muted-foreground">{t("kycLevelsEditHelp")}</p>
+      {levels.map((l) => (
+        <div key={l.level} className="space-y-2 border-b border-border pb-3 last:border-0">
+          <div className="flex items-center justify-between gap-2">
+            <b>{t("kycLevelNumber")} {l.level}</b>
+            <label className="flex items-center gap-2 text-sm"><Switch checked={l.active} onCheckedChange={(v) => patch(l.level, { active: v })} />{t("kycLevelActive")}</label>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-2">
+            <Input defaultValue={l.name_fa} placeholder={t("pmNameFa")} onBlur={(e) => e.target.value !== l.name_fa && patch(l.level, { name_fa: e.target.value })} />
+            <Input dir="ltr" defaultValue={l.name_en} placeholder={t("pmNameEn")} onBlur={(e) => e.target.value !== l.name_en && patch(l.level, { name_en: e.target.value })} />
+          </div>
+          <Textarea rows={2} defaultValue={(lang === "fa" ? l.description_fa : l.description_en) ?? ""} placeholder={t("descFa")} onBlur={(e) => patch(l.level, lang === "fa" ? { description_fa: e.target.value } : { description_en: e.target.value })} />
+        </div>
+      ))}
+      <Button variant="outline" size="sm" onClick={add}><Plus className="size-4" />{t("kycAddLevel")}</Button>
+    </section>
+  );
+}
+
+function KycAdmin() {
+  const { t, lang } = useI18n();
+  const qc = useQueryClient();
+  const levels = useKycLevels().filter((l) => l.active);
   const { data } = useQuery({
     queryKey: ["adm-profiles"],
     queryFn: async () => (await supabase.from("profiles").select("*").order("updated_at", { ascending: false })).data ?? [],
   });
-  const update = async (id: string, patch: { kyc_status?: "approved" | "rejected"; kyc_note?: string | null; kyc_level?: number }) => {
+  const update = async (id: string, patch: { kyc_status?: "approved" | "rejected" | "none" | "pending"; kyc_note?: string | null; kyc_level?: number }) => {
     const { error } = await supabase.from("profiles").update(patch).eq("id", id);
     if (error) toast.error(t("genericError")); else qc.invalidateQueries({ queryKey: ["adm-profiles"] });
   };
-  const list = data?.filter((p) => p.kyc_status !== "none") ?? [];
+  const list = data ?? [];
   return (
     <div className="mt-4 space-y-3">
+      <KycLevelsEditor />
       <p className="text-sm text-muted-foreground">{t("kycLevelsHelp")}</p>
       {list.length === 0 && <p className="text-muted-foreground">{t("nothing")}</p>}
       {list.map((p) => (
@@ -215,14 +264,19 @@ function KycAdmin() {
               <Button size="sm" variant="outline" onClick={() => update(p.id, { kyc_status: "rejected", kyc_note: window.prompt(t("reject")) ?? null })}>{t("reject")}</Button>
             </div>
           )}
-          {p.kyc_status === "approved" && (
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-              <span>{t("kycLevel")}:</span>
-              {[1, 2, 3].map((l) => (
-                <Button key={l} size="sm" variant={p.kyc_level === l ? "gold" : "outline"} onClick={() => update(p.id, { kyc_level: l })}>{t(`kycL${l}` as DictKey)}</Button>
-              ))}
-            </div>
-          )}
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+            <span>{t("kycLevel")}:</span>
+            {[0, ...levels.map((x) => x.level)].map((l) => (
+              <Button
+                key={l}
+                size="sm"
+                variant={p.kyc_level === l ? "gold" : "outline"}
+                onClick={() => update(p.id, l === 0 ? { kyc_level: 0, kyc_status: "none", kyc_note: null } : { kyc_level: l, kyc_status: "approved", kyc_note: null })}
+              >
+                {l === 0 ? t("kycL0" as DictKey) : (levels.find((x) => x.level === l)?.[lang === "fa" ? "name_fa" : "name_en"] ?? t(`kycL${l}` as DictKey))}
+              </Button>
+            ))}
+          </div>
         </div>
       ))}
     </div>
@@ -507,8 +561,34 @@ function PaymentsAdmin() {
   const qc = useQueryClient();
   const { data: methods } = useQuery({ queryKey: ["adm-methods"], queryFn: async () => (await supabase.from("payment_methods").select("*").order("sort")).data ?? [] });
   const { data: gws } = useQuery({ queryKey: ["adm-gateways"], queryFn: async () => (await supabase.from("payment_gateways").select("*").order("created_at")).data ?? [] });
+  const kycLevels = useKycLevels().filter((x) => x.active);
   const refresh = () => { qc.invalidateQueries({ queryKey: ["adm-methods"] }); qc.invalidateQueries({ queryKey: ["adm-gateways"] }); };
   const [g, setG] = useState({ provider: "zarinpal", title: "", merchant_id: "", api_key: "", terminal_id: "", callback_url: "" });
+  const [m, setM] = useState({ kind: "crypto", name_fa: "", name_en: "", asset: "USDT", network: "TRC20", wallet_address: "", instructions_fa: "" });
+
+  const addMethod = async () => {
+    if (!m.name_fa.trim() || !m.name_en.trim()) { toast.error(t("gwRequired")); return; }
+    if (m.kind === "crypto" && !m.wallet_address.trim()) { toast.error(t("gwRequired")); return; }
+    const { error } = await supabase.from("payment_methods").insert({
+      id: `${m.kind}-${Date.now().toString(36)}`,
+      kind: m.kind,
+      name_fa: m.name_fa.trim(),
+      name_en: m.name_en.trim(),
+      asset: m.kind === "crypto" ? m.asset : null,
+      network: m.kind === "crypto" ? m.network : null,
+      wallet_address: m.kind === "crypto" ? m.wallet_address.trim() : null,
+      instructions_fa: m.instructions_fa.trim() || null,
+      currency: m.kind === "crypto" ? "CRYPTO" : "IRR",
+      enabled: false,
+      sort: 50,
+    });
+    if (error) toast.error(t("genericError")); else { setM({ ...m, name_fa: "", name_en: "", wallet_address: "", instructions_fa: "" }); refresh(); }
+  };
+  const delMethod = async (id: string) => {
+    if (!window.confirm(t("confirmDelete"))) return;
+    const { error } = await supabase.from("payment_methods").delete().eq("id", id);
+    if (error) toast.error(t("genericError")); else refresh();
+  };
 
   const patchMethod = async (id: string, patch: { enabled?: boolean; min_kyc_level?: number; instructions_fa?: string; instructions_en?: string }) => {
     const { error } = await supabase.from("payment_methods").update(patch).eq("id", id);
@@ -540,17 +620,61 @@ function PaymentsAdmin() {
         {methods?.map((m) => (
           <div key={m.id} className="space-y-2 border-b border-border pb-3 last:border-0">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div><b>{lang === "fa" ? m.name_fa : m.name_en}</b> <Badge variant="secondary">{t(`cur_${m.currency}` as DictKey)}</Badge></div>
-              <label className="flex items-center gap-2 text-sm"><Switch checked={m.enabled} onCheckedChange={(v) => patchMethod(m.id, { enabled: v })} />{t("enabled")}</label>
+              <div>
+                <b>{lang === "fa" ? m.name_fa : m.name_en}</b>{" "}
+                <Badge variant="secondary">{t(`cur_${m.currency}` as DictKey)}</Badge>{" "}
+                <Badge variant="outline">{t(`pmKind${m.kind === "crypto" ? "Crypto" : m.kind === "card" ? "Card" : "Gateway"}` as DictKey)}</Badge>
+              </div>
+              <div className="flex items-center gap-3">
+                <label className="flex items-center gap-2 text-sm"><Switch checked={m.enabled} onCheckedChange={(v) => patchMethod(m.id, { enabled: v })} />{t("enabled")}</label>
+                <button onClick={() => delMethod(m.id)} aria-label={t("delete")}><Trash2 className="size-4 text-destructive" /></button>
+              </div>
             </div>
+            {m.wallet_address && (
+              <p className="rounded-md border border-primary/30 bg-primary/5 p-2 text-xs" dir="ltr">
+                <b>{m.asset}</b>{m.network ? ` (${m.network})` : ""}: <span className="break-all font-mono">{m.wallet_address}</span>
+              </p>
+            )}
             <div className="flex flex-wrap items-center gap-2 text-sm">
               <span className="text-muted-foreground">{t("minKyc")}:</span>
-              {[1, 2, 3].map((l) => <Button key={l} size="sm" variant={m.min_kyc_level === l ? "gold" : "outline"} onClick={() => patchMethod(m.id, { min_kyc_level: l })}>{t(`kycL${l}` as DictKey)}</Button>)}
+              {kycLevels.map((x) => <Button key={x.level} size="sm" variant={m.min_kyc_level === x.level ? "gold" : "outline"} onClick={() => patchMethod(m.id, { min_kyc_level: x.level })}>{lang === "fa" ? x.name_fa : x.name_en}</Button>)}
             </div>
             <Textarea rows={2} placeholder={t("instructionsFa")} defaultValue={m.instructions_fa ?? ""} onBlur={(e) => e.target.value !== (m.instructions_fa ?? "") && patchMethod(m.id, { instructions_fa: e.target.value })} />
             {m.currency === "CRYPTO" && <p className="text-xs text-destructive">{t("cryptoLegal")}</p>}
           </div>
         ))}
+      </section>
+
+      <section className={`${card} space-y-3`}>
+        <h2 className="font-bold">{t("pmAddMethod")}</h2>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <div className="space-y-1"><Label>{t("pmKind")}</Label>
+            <select className="w-full rounded-md border border-input bg-background p-2 text-sm" value={m.kind} onChange={(e) => setM({ ...m, kind: e.target.value })}>
+              <option value="crypto">{t("pmKindCrypto")}</option>
+              <option value="card">{t("pmKindCard")}</option>
+              <option value="gateway">{t("pmKindGateway")}</option>
+            </select>
+          </div>
+          <div className="space-y-1"><Label>{t("pmNameFa")}</Label><Input value={m.name_fa} onChange={(e) => setM({ ...m, name_fa: e.target.value })} /></div>
+          <div className="space-y-1"><Label>{t("pmNameEn")}</Label><Input dir="ltr" value={m.name_en} onChange={(e) => setM({ ...m, name_en: e.target.value })} /></div>
+          {m.kind === "crypto" && (
+            <>
+              <div className="space-y-1"><Label>{t("pmAsset")}</Label>
+                <select className="w-full rounded-md border border-input bg-background p-2 text-sm" dir="ltr" value={m.asset} onChange={(e) => setM({ ...m, asset: e.target.value })}>
+                  {["USDT", "USDC", "EURT"].map((a) => <option key={a} value={a}>{a}</option>)}
+                </select>
+              </div>
+              <div className="space-y-1"><Label>{t("pmNetwork")}</Label>
+                <select className="w-full rounded-md border border-input bg-background p-2 text-sm" dir="ltr" value={m.network} onChange={(e) => setM({ ...m, network: e.target.value })}>
+                  {["TRC20", "ERC20", "BEP20", "Polygon"].map((n) => <option key={n} value={n}>{n}</option>)}
+                </select>
+              </div>
+              <div className="space-y-1 sm:col-span-2"><Label>{t("pmWallet")}</Label><Input dir="ltr" autoComplete="off" value={m.wallet_address} onChange={(e) => setM({ ...m, wallet_address: e.target.value })} /></div>
+            </>
+          )}
+          <div className="space-y-1 sm:col-span-2"><Label>{t("instructionsFa")}</Label><Textarea rows={2} value={m.instructions_fa} onChange={(e) => setM({ ...m, instructions_fa: e.target.value })} /></div>
+        </div>
+        <Button variant="gold" onClick={addMethod}><Plus className="size-4" />{t("pmAddMethod")}</Button>
       </section>
 
       <section className={`${card} space-y-3`}>

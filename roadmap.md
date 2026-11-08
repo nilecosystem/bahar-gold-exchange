@@ -72,3 +72,14 @@
 - [ ] Welcome email to every new signup, text editable in admin panel
 - [x] Review theme and propose options for user to choose
 - [x] Place uploaded logo in header, footer, favicon and app icons
+- [ ] Replace product placeholder images with real brand images from the web
+- [ ] Redesign /app landing page to look distinct from store pages
+- [ ] Admin: manage user KYC levels (view/change/approve)
+- [ ] Admin: add payment methods incl. card-to-card and crypto wallets (USDT/USDC/EURT) shown to customer at checkout
+- [ ] Make gift card and Visa card images look like real cards
+- [ ] Check /app page and invoice against the new theme, fix mismatches
+- [ ] Admin invoice page: orders table + invoice email (email send blocked on domain)
+- [ ] Real images for Runway, Google AI Ultra, Suno, Descript (each product its own image)
+- [ ] Confirm /app page and installed app show the midnight+champagne theme
+- [x] Admin-editable KYC level definitions (kyc_levels table + editor in admin KYC tab)
+- [x] Realistic photos for physical products (banknotes, coins, bars)

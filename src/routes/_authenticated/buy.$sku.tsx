@@ -164,6 +164,23 @@ function Buy() {
                     <span className="flex-1">{lang === "fa" ? m.name_fa : m.name_en}
                       {locked && <span className="block text-xs text-muted-foreground">{t("needsLevel")} {t(`kycL${m.min_kyc_level}` as DictKey)}</span>}
                       {payment === m.id && m.instructions_fa && lang === "fa" && <span className="block text-xs text-muted-foreground">{m.instructions_fa}</span>}
+                      {payment === m.id && m.wallet_address && (
+                        <span className="mt-2 block rounded-md border border-primary/30 bg-primary/5 p-2 text-xs">
+                          <span className="mb-1 flex items-center gap-2 font-semibold text-primary">
+                            {m.asset && <span dir="ltr">{m.asset}</span>}
+                            {m.network && <span className="text-muted-foreground" dir="ltr">({m.network})</span>}
+                          </span>
+                          <span className="block break-all font-mono" dir="ltr">{m.wallet_address}</span>
+                          <span className="mt-1 block text-muted-foreground">{t("pmWalletNote")}</span>
+                          <button
+                            type="button"
+                            className="mt-1 text-primary underline"
+                            onClick={(e) => { e.preventDefault(); navigator.clipboard.writeText(m.wallet_address ?? ""); toast.success(t("copied")); }}
+                          >
+                            {t("copy")}
+                          </button>
+                        </span>
+                      )}
                     </span>
                   </label>
                 );
