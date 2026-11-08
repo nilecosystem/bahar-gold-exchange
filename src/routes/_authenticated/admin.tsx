@@ -596,6 +596,38 @@ function PaymentsAdmin() {
       </section>
 
       <section className={`${card} space-y-3`}>
+        <h2 className="font-bold">{t("pmAddMethod")}</h2>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <div className="space-y-1"><Label>{t("pmKind")}</Label>
+            <select className="w-full rounded-md border border-input bg-background p-2 text-sm" value={m.kind} onChange={(e) => setM({ ...m, kind: e.target.value })}>
+              <option value="crypto">{t("pmKindCrypto")}</option>
+              <option value="card">{t("pmKindCard")}</option>
+              <option value="gateway">{t("pmKindGateway")}</option>
+            </select>
+          </div>
+          <div className="space-y-1"><Label>{t("pmNameFa")}</Label><Input value={m.name_fa} onChange={(e) => setM({ ...m, name_fa: e.target.value })} /></div>
+          <div className="space-y-1"><Label>{t("pmNameEn")}</Label><Input dir="ltr" value={m.name_en} onChange={(e) => setM({ ...m, name_en: e.target.value })} /></div>
+          {m.kind === "crypto" && (
+            <>
+              <div className="space-y-1"><Label>{t("pmAsset")}</Label>
+                <select className="w-full rounded-md border border-input bg-background p-2 text-sm" dir="ltr" value={m.asset} onChange={(e) => setM({ ...m, asset: e.target.value })}>
+                  {["USDT", "USDC", "EURT"].map((a) => <option key={a} value={a}>{a}</option>)}
+                </select>
+              </div>
+              <div className="space-y-1"><Label>{t("pmNetwork")}</Label>
+                <select className="w-full rounded-md border border-input bg-background p-2 text-sm" dir="ltr" value={m.network} onChange={(e) => setM({ ...m, network: e.target.value })}>
+                  {["TRC20", "ERC20", "BEP20", "Polygon"].map((n) => <option key={n} value={n}>{n}</option>)}
+                </select>
+              </div>
+              <div className="space-y-1 sm:col-span-2"><Label>{t("pmWallet")}</Label><Input dir="ltr" autoComplete="off" value={m.wallet_address} onChange={(e) => setM({ ...m, wallet_address: e.target.value })} /></div>
+            </>
+          )}
+          <div className="space-y-1 sm:col-span-2"><Label>{t("instructionsFa")}</Label><Textarea rows={2} value={m.instructions_fa} onChange={(e) => setM({ ...m, instructions_fa: e.target.value })} /></div>
+        </div>
+        <Button variant="gold" onClick={addMethod}><Plus className="size-4" />{t("pmAddMethod")}</Button>
+      </section>
+
+      <section className={`${card} space-y-3`}>
         <h2 className="font-bold">{t("gateways")}</h2>
         <p className="text-xs text-muted-foreground">{t("gatewaysHelp")}</p>
         {gws?.map((x) => (
