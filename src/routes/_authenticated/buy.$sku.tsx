@@ -64,6 +64,7 @@ function Buy() {
 
   return (
     <main className="mx-auto max-w-lg px-4 py-10">
+      {p.image_url && <img src={p.image_url} alt={lang === "fa" ? p.name_fa : p.name_en} width={560} height={560} className="mb-5 aspect-square w-full rounded-xl border border-border object-cover shadow-gold" />}
       <h1 className="text-2xl font-bold">{lang === "fa" ? p.name_fa : p.name_en}</h1>
       <p className="tabular mt-2 text-3xl font-extrabold text-primary">{formatMoney(p.buy_price, lang)} <span className="text-base">{t("toman")}</span></p>
 
