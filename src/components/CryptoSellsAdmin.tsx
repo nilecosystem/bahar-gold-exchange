@@ -20,7 +20,7 @@ export function CryptoSellsAdmin() {
       <h3 className="mb-1 font-bold">{t("admSells")}</h3>
       {pending > 0 && <p className="mb-3 rounded-lg border border-primary/50 bg-primary/10 p-2 text-sm text-primary">{t("admSellsPayNow").replace("{n}", String(pending))}</p>}
       {data.length === 0 && <p className="text-sm text-muted-foreground">—</p>}
-      {data.map((r) => <SellAdminRow key={r.id} r={r} suggest={defaultWallet(wallets, r.network, r.symbol)} />)}
+      {data.map((r) => <SellAdminRow key={r.id + defaultWallet(wallets, r.network, r.symbol)} r={r} suggest={defaultWallet(wallets, r.network, r.symbol)} />)}
     </section>
   );
 }
