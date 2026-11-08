@@ -53,3 +53,4 @@
 - [ ] Publish + sitemap — blocked: publish was declined
 - [ ] Real shipping countries/costs — blocked: needs user's real carrier rates
 - [ ] Real coin/bar photos — blocked: needs user's photos
+- [x] Registered AI tool list (Runway/Descript/Suno, Cursor Premium, "Max" skipped — no price/name given)

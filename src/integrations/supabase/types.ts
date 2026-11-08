@@ -325,6 +325,7 @@ export type Database = {
         Row: {
           active: boolean
           category_id: string | null
+          delivery_method: string | null
           description_en: string | null
           description_fa: string | null
           fineness: number
@@ -335,14 +336,20 @@ export type Database = {
           name_fa: string
           premium: number
           price_usd: number | null
+          refund_en: string | null
+          refund_fa: string | null
+          restrictions_en: string | null
+          restrictions_fa: string | null
           sku: string
           sort: number
           stock: number
+          validity: string | null
           weight_g: number
         }
         Insert: {
           active?: boolean
           category_id?: string | null
+          delivery_method?: string | null
           description_en?: string | null
           description_fa?: string | null
           fineness?: number
@@ -353,14 +360,20 @@ export type Database = {
           name_fa: string
           premium?: number
           price_usd?: number | null
+          refund_en?: string | null
+          refund_fa?: string | null
+          restrictions_en?: string | null
+          restrictions_fa?: string | null
           sku: string
           sort?: number
           stock?: number
+          validity?: string | null
           weight_g: number
         }
         Update: {
           active?: boolean
           category_id?: string | null
+          delivery_method?: string | null
           description_en?: string | null
           description_fa?: string | null
           fineness?: number
@@ -371,9 +384,14 @@ export type Database = {
           name_fa?: string
           premium?: number
           price_usd?: number | null
+          refund_en?: string | null
+          refund_fa?: string | null
+          restrictions_en?: string | null
+          restrictions_fa?: string | null
           sku?: string
           sort?: number
           stock?: number
+          validity?: string | null
           weight_g?: number
         }
         Relationships: [
@@ -501,7 +519,9 @@ export type Database = {
         Row: {
           created_at: string
           id: string
+          kind: string
           message: string
+          order_id: string | null
           reply: string | null
           status: string
           subject: string
@@ -510,7 +530,9 @@ export type Database = {
         Insert: {
           created_at?: string
           id?: string
+          kind?: string
           message: string
+          order_id?: string | null
           reply?: string | null
           status?: string
           subject: string
@@ -519,7 +541,9 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
+          kind?: string
           message?: string
+          order_id?: string | null
           reply?: string | null
           status?: string
           subject?: string
