@@ -45,3 +45,5 @@
 - [x] Shop page with quantity → checkout
 - [ ] Live gateway charging — needs real merchant details entered in admin
 - [x] Split coins: new design (Emami) vs old design (Bahar Azadi)
+- [ ] Real photos + real stock for coins/bars (blocked: need user's real photos and stock counts)
+- [ ] Real photos for gift cards / AI licenses / software (blocked: need user's photos)
