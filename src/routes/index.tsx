@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Megaphone, Globe2, ArrowLeft, CreditCard, Package, Coins, Banknote, KeyRound } from "lucide-react";
+import { Megaphone, Globe2, ArrowLeft, CreditCard, Package, Coins, Banknote, KeyRound, Plane, PackageCheck } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { formatMoney, useI18n } from "@/lib/i18n";
@@ -54,6 +54,20 @@ function StoreHome() {
           </div>
         </section>
       )}
+
+      <section id="shipping" className="mx-auto max-w-6xl px-4 pt-8">
+        <h2 className="flex items-center gap-3 text-2xl font-bold"><Plane className="size-7 text-primary" />{t("shipTitle")}</h2>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          {([["shipInTitle", "shipInText", PackageCheck], ["shipOutTitle", "shipOutText", Globe2]] as const).map(([h, d, Icon]) => (
+            <div key={h} className="rounded-xl border border-border bg-card/85 p-5 backdrop-blur">
+              <Icon className="size-6 text-primary" />
+              <h3 className="mt-3 font-bold text-primary">{t(h)}</h3>
+              <p className="mt-2 text-sm leading-7 text-muted-foreground">{t(d)}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-xs text-muted-foreground">{t("shipNote")} <Link to="/support" className="text-primary underline">{t("shipAsk")}</Link></p>
+      </section>
 
       {storefrontSections.map((section) => (
         <section key={section.id} className="border-b border-border py-8">
