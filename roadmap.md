@@ -89,5 +89,5 @@
 - [x] Test account/KYC page + admin levels with real account
 - [x] Crypto page with OKX live prices + admin add/remove with contract
 - [x] Admin page to record paid physical orders with customer address + phone
-- [ ] /crypto: direct buy with crypto payment method selection
-- [ ] /build page: token/platform/software order form with prices
+- [x] /crypto: direct buy with crypto payment method selection
+- [x] /build page: token/platform/software order form with prices
