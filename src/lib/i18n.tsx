@@ -3,6 +3,12 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 export type Lang = "fa" | "en";
 
 const dict = {
+  reviewOrder: { fa: "بررسی و ادامه پرداخت", en: "Review and continue" },
+  reviewTitle: { fa: "پیش‌نمایش سفارش و انتقال به بانک", en: "Order preview & bank redirect" },
+  bankRedirectNote: { fa: "پس از تأیید، سفارش با قیمت فعلی قفل می‌شود و به درگاه بانکی فعال منتقل می‌شوید. تا اتصال درگاه واقعی، سفارش در «سفارش‌های من» با وضعیت در انتظار پرداخت ثبت می‌شود.", en: "After confirming, the price is locked and you are sent to the active bank gateway. Until a live gateway is connected, the order is saved in “My orders” as awaiting payment." },
+  manualPayNote: { fa: "پس از تأیید، سفارش با قیمت فعلی قفل و طبق دستور روش پرداخت انتخابی، پس از بررسی مدیر تأیید می‌شود.", en: "After confirming, the price is locked and the order is approved by an admin after reviewing your payment." },
+  confirmOrder: { fa: "تأیید نهایی سفارش", en: "Confirm order" },
+  back: { fa: "بازگشت", en: "Back" },
   validity: { fa: "مدت اعتبار", en: "Validity" },
   digitalDelivery: { fa: "روش تحویل دیجیتال", en: "Digital delivery method" },
   noSharedAccounts: { fa: "تحویل رمز عبور یا حساب مشترک مجاز نیست.", en: "Passwords or shared accounts must never be delivered." },

@@ -39,6 +39,7 @@ function Buy() {
   const [kyc, setKyc] = useState<{ status: string; level: number } | null>(null);
   const [busy, setBusy] = useState(false);
   const [agreed, setAgreed] = useState(false);
+  const [review, setReview] = useState(false);
   const { data: terms } = useQuery({ queryKey: ["terms", sku], queryFn: async () => (await supabase.from("products").select("price_usd, validity, delivery_method, restrictions_fa, restrictions_en, refund_fa, refund_en").eq("sku", sku).maybeSingle()).data });
   const { data: rate } = useQuery({ queryKey: ["usd-rate"], queryFn: async () => Number((await supabase.from("market").select("usd_rate").limit(1).maybeSingle()).data?.usd_rate ?? 0) });
 
@@ -176,7 +177,26 @@ function Buy() {
           </div>
           <p className="text-xs text-muted-foreground">{t("priceLockNote")}</p>
           <label className="flex items-start gap-2 text-sm"><input type="checkbox" className="mt-1 accent-primary" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} /><span>{t("agreeRules")} — <Link to="/rules" className="text-primary underline">{t("readRules")}</Link></span></label>
-          <Button variant="gold" size="lg" className="w-full" disabled={busy || !p.sales_open || !payment || !agreed} onClick={order}>{t("placeOrder")}</Button>
+          <Button variant="gold" size="lg" className="w-full" disabled={busy || !p.sales_open || !payment || !agreed} onClick={() => setReview(true)}>{t("reviewOrder")}</Button>
+          {review && (() => {
+            const m = methods?.find((x) => x.id === payment);
+            const row = (k: DictKey, v: string) => <div className="flex justify-between gap-3"><span className="text-muted-foreground">{t(k)}</span><span className="text-end">{v}</span></div>;
+            return (
+              <div role="dialog" aria-label={t("reviewTitle")} className="space-y-2 rounded-xl border border-primary/50 bg-background p-4 text-sm">
+                <p className="font-bold text-primary">{t("reviewTitle")}</p>
+                {row("product", lang === "fa" ? p.name_fa : p.name_en)}
+                {row("quantity", formatMoney(qty, lang))}
+                {row("deliveryMethod", delivery === "pickup" ? t("deliveryPickup") : `${t("deliveryPost")} · ${addr.province} ${addr.city}`)}
+                {row("payment", m ? (lang === "fa" ? m.name_fa : m.name_en) : "—")}
+                {row("total", `${formatMoney(Number(p.buy_price) * qty, lang)} ${t("toman")}`)}
+                <p className="rounded-md bg-muted p-2 text-xs">{m?.currency === "IRR" ? t("bankRedirectNote") : t("manualPayNote")}</p>
+                <div className="flex gap-2 pt-1">
+                  <Button variant="gold" className="flex-1" disabled={busy} onClick={order}>{t("confirmOrder")}</Button>
+                  <Button variant="outline" onClick={() => setReview(false)}>{t("back")}</Button>
+                </div>
+              </div>
+            );
+          })()}
         </div>
       )}
     </main>
