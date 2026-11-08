@@ -515,6 +515,27 @@ export type Database = {
         }
         Relationships: []
       }
+      site_content: {
+        Row: {
+          en: string | null
+          fa: string | null
+          key: string
+          updated_at: string
+        }
+        Insert: {
+          en?: string | null
+          fa?: string | null
+          key: string
+          updated_at?: string
+        }
+        Update: {
+          en?: string | null
+          fa?: string | null
+          key?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       tickets: {
         Row: {
           created_at: string
