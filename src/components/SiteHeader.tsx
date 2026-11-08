@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Languages } from "lucide-react";
-import emblem from "@/assets/nili-emblem.webp";
+import emblem from "@/assets/nile-logo.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import { MenuLink, useMenu } from "@/lib/menu";

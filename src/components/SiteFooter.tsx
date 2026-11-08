@@ -1,6 +1,6 @@
 import { MenuLink, useMenu } from "@/lib/menu";
 import { useI18n } from "@/lib/i18n";
-import emblem from "@/assets/nili-emblem.webp";
+import emblem from "@/assets/nile-logo.jpg.asset.json";
 
 export function SiteFooter() {
   const { t } = useI18n();
