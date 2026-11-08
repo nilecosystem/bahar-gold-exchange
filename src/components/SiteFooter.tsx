@@ -9,7 +9,7 @@ export function SiteFooter() {
     <footer className="mt-12 border-t border-primary/25 bg-card/80">
       <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 text-sm sm:grid-cols-3">
         <div className="space-y-2">
-          <div className="flex items-center gap-2 font-bold text-primary"><img src={emblem} alt="" width={28} height={28} loading="lazy" className="size-7 rounded-md" />{t("brand")}</div>
+          <div className="flex items-center gap-2 font-bold text-primary"><img src={emblem.url} alt="" width={28} height={28} loading="lazy" className="size-7 rounded-md" />{t("brand")}</div>
           <p className="text-muted-foreground">{t("footerAbout")}</p>
         </div>
         <nav className="flex flex-col gap-1">
