@@ -86,3 +86,4 @@
 - [ ] Connect real payment of each order to admin panel/invoice (needs a real gateway account)
 - [ ] Show KYC levels + payment methods short cards on /app page
 - [ ] Order tracking steps (payment → invoice → delivery)
+- [ ] Test account/KYC page + admin levels with real account
