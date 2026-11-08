@@ -31,7 +31,7 @@ export function ShipmentAdmin() {
 
 type O = { id: string; qty: number; total: number; created_at: string; status: string; province: string | null; city: string | null; address: string | null; postal_code: string | null; ship_name: string | null; ship_phone: string | null; tracking_code: string | null; shipped_at: string | null; products: { name_fa: string; name_en: string } | null };
 
-function ShipRow({ o, p }: { o: O; p?: { full_name: string | null; mobile: string | null } }) {
+function ShipRow({ o, p }: { o: O; p: { full_name: string | null; mobile: string | null } | undefined }) {
   const { t, lang } = useI18n();
   const qc = useQueryClient();
   const [f, setF] = useState({
