@@ -79,3 +79,5 @@
 - [ ] Make gift card and Visa card images look like real cards
 - [ ] Check /app page and invoice against the new theme, fix mismatches
 - [ ] Admin invoice page: orders table + invoice email (email send blocked on domain)
+- [ ] Real images for Runway, Google AI Ultra, Suno, Descript (each product its own image)
+- [ ] Confirm /app page and installed app show the midnight+champagne theme
