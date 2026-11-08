@@ -55,3 +55,6 @@
 - [ ] Real coin/bar photos — blocked: needs user's photos
 - [x] Registered AI tool list (Runway/Descript/Suno, Cursor Premium, "Max" skipped — no price/name given)
 - [x] Added ChatGPT/Claude/Perplexity/Notion plans; Cursor hidden (no resale licence). Open: daily-price items (Gemini, Runway, Descript, Suno, Lovable, Replit, M365, Workspace, Dropbox, Acrobat) need real USD prices
+- [ ] Show USD price beside toman on product cards
+- [ ] Publish site + build sitemap
+- [ ] Real stock activation — blocked: needs user's real stock counts per product

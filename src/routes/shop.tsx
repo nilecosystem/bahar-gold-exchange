@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatMoney, useI18n } from "@/lib/i18n";
-import { categoriesQuery, useLivePrices } from "@/lib/prices";
+import { categoriesQuery, useLivePrices, useUsdPrices } from "@/lib/prices";
 import { categoryGroup, groupLabels, storefrontSections } from "@/lib/storefront";
 
 export const Route = createFileRoute("/shop")({
@@ -29,6 +29,7 @@ function Shop() {
   const { t, lang } = useI18n();
   const { cat } = Route.useSearch();
   const { data, isLoading } = useLivePrices();
+  const usd = useUsdPrices();
   const { data: cats } = useQuery(categoriesQuery);
   const [qty, setQty] = useState<Record<string, number>>({});
   const open = data?.[0]?.sales_open ?? true;
@@ -77,7 +78,7 @@ function Shop() {
                     {p.image_url && <img src={p.image_url} alt="" loading="lazy" className="size-14 rounded-md object-cover" />}
                     <div className="min-w-0 flex-1">
                       <p className="font-semibold">{lang === "fa" ? p.name_fa : p.name_en}</p>
-                      <p className="tabular text-sm text-primary">{formatMoney(p.buy_price, lang)} {t("toman")}</p>
+                      <p className="tabular text-sm text-primary">{usd[p.sku] != null && <span dir="ltr">${usd[p.sku]} · </span>}{formatMoney(p.buy_price, lang)} {t("toman")}</p>
                       {!can && <p className="text-xs text-muted-foreground">{t("outOfStock")}</p>}
                     </div>
                     <div className="flex items-center gap-1">
