@@ -81,5 +81,5 @@
 - [ ] Admin invoice page: orders table + invoice email (email send blocked on domain)
 - [ ] Real images for Runway, Google AI Ultra, Suno, Descript (each product its own image)
 - [ ] Confirm /app page and installed app show the midnight+champagne theme
-- [ ] Admin-editable KYC level definitions (name, description, add/remove levels)
-- [ ] Realistic photos for physical products (USD/EUR/GBP/AED banknotes, coins, bars)
+- [x] Admin-editable KYC level definitions (kyc_levels table + editor in admin KYC tab)
+- [x] Realistic photos for physical products (banknotes, coins, bars)
