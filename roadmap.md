@@ -65,3 +65,5 @@
 - [x] Logo placed (n with arrow)
 - [ ] Real product photos — blocked: user uploads in admin
 - [x] Admin site-text editor + footer
+- [ ] Theme options for user to pick
+- [x] E2E admin text edit verified (test texts reverted)

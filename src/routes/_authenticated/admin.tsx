@@ -14,6 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DELIVERY, VALIDITY } from "@/lib/digital-terms";
 import { SiteTextAdmin } from "@/components/SiteTextAdmin";
+import { MenuAdmin } from "@/components/MenuAdmin";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsAdmin } from "@/lib/auth";
 import { formatDate, formatMoney, useI18n, type DictKey } from "@/lib/i18n";
@@ -53,7 +54,7 @@ function Admin() {
         <TabsContent value="payments"><PaymentsAdmin /></TabsContent>
         <TabsContent value="delivery"><DeliveryAdmin /></TabsContent>
         <TabsContent value="shipping"><ShippingAdmin /></TabsContent>
-        <TabsContent value="sitetext"><SiteTextAdmin /></TabsContent>
+        <TabsContent value="sitetext"><div className="space-y-6"><MenuAdmin /><SiteTextAdmin /></div></TabsContent>
         <TabsContent value="kyc"><KycAdmin /></TabsContent>
         <TabsContent value="tickets"><TicketsAdmin /></TabsContent>
       </Tabs>

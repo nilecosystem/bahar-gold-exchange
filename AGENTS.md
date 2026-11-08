@@ -45,3 +45,4 @@ use the editor.
 - International shipping destinations/ETAs/costs live in shipping_rates (public read of active rows, admin-only writes) so the home shipping section is admin-editable.
 - Digital product terms (validity, delivery_method, restrictions, refund) live on products; checkout shows them plus a USD price breakdown and requires accepting /rules.
 - UI text overrides live in site_content (admin-only writes); I18nProvider merges them over src/lib/i18n.tsx defaults so admins can edit any string.
+- Header/footer links live in menu_items (admin-editable, public read of visible rows); account/admin links stay in code because they depend on sign-in and role.

@@ -113,6 +113,13 @@
       "when": 1794172473334,
       "tag": "0015_site_content",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1794172573504,
+      "tag": "0016_menu_items",
+      "breakpoints": true
     }
   ]
 }
