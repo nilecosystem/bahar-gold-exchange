@@ -514,6 +514,31 @@ function PaymentsAdmin() {
   const { data: gws } = useQuery({ queryKey: ["adm-gateways"], queryFn: async () => (await supabase.from("payment_gateways").select("*").order("created_at")).data ?? [] });
   const refresh = () => { qc.invalidateQueries({ queryKey: ["adm-methods"] }); qc.invalidateQueries({ queryKey: ["adm-gateways"] }); };
   const [g, setG] = useState({ provider: "zarinpal", title: "", merchant_id: "", api_key: "", terminal_id: "", callback_url: "" });
+  const [m, setM] = useState({ kind: "crypto", name_fa: "", name_en: "", asset: "USDT", network: "TRC20", wallet_address: "", instructions_fa: "" });
+
+  const addMethod = async () => {
+    if (!m.name_fa.trim() || !m.name_en.trim()) { toast.error(t("gwRequired")); return; }
+    if (m.kind === "crypto" && !m.wallet_address.trim()) { toast.error(t("gwRequired")); return; }
+    const { error } = await supabase.from("payment_methods").insert({
+      id: `${m.kind}-${Date.now().toString(36)}`,
+      kind: m.kind,
+      name_fa: m.name_fa.trim(),
+      name_en: m.name_en.trim(),
+      asset: m.kind === "crypto" ? m.asset : null,
+      network: m.kind === "crypto" ? m.network : null,
+      wallet_address: m.kind === "crypto" ? m.wallet_address.trim() : null,
+      instructions_fa: m.instructions_fa.trim() || null,
+      currency: m.kind === "crypto" ? "CRYPTO" : "IRR",
+      enabled: false,
+      sort: 50,
+    });
+    if (error) toast.error(t("genericError")); else { setM({ ...m, name_fa: "", name_en: "", wallet_address: "", instructions_fa: "" }); refresh(); }
+  };
+  const delMethod = async (id: string) => {
+    if (!window.confirm(t("confirmDelete"))) return;
+    const { error } = await supabase.from("payment_methods").delete().eq("id", id);
+    if (error) toast.error(t("genericError")); else refresh();
+  };
 
   const patchMethod = async (id: string, patch: { enabled?: boolean; min_kyc_level?: number; instructions_fa?: string; instructions_en?: string }) => {
     const { error } = await supabase.from("payment_methods").update(patch).eq("id", id);
@@ -545,9 +570,21 @@ function PaymentsAdmin() {
         {methods?.map((m) => (
           <div key={m.id} className="space-y-2 border-b border-border pb-3 last:border-0">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div><b>{lang === "fa" ? m.name_fa : m.name_en}</b> <Badge variant="secondary">{t(`cur_${m.currency}` as DictKey)}</Badge></div>
-              <label className="flex items-center gap-2 text-sm"><Switch checked={m.enabled} onCheckedChange={(v) => patchMethod(m.id, { enabled: v })} />{t("enabled")}</label>
+              <div>
+                <b>{lang === "fa" ? m.name_fa : m.name_en}</b>{" "}
+                <Badge variant="secondary">{t(`cur_${m.currency}` as DictKey)}</Badge>{" "}
+                <Badge variant="outline">{t(`pmKind${m.kind === "crypto" ? "Crypto" : m.kind === "card" ? "Card" : "Gateway"}` as DictKey)}</Badge>
+              </div>
+              <div className="flex items-center gap-3">
+                <label className="flex items-center gap-2 text-sm"><Switch checked={m.enabled} onCheckedChange={(v) => patchMethod(m.id, { enabled: v })} />{t("enabled")}</label>
+                <button onClick={() => delMethod(m.id)} aria-label={t("delete")}><Trash2 className="size-4 text-destructive" /></button>
+              </div>
             </div>
+            {m.wallet_address && (
+              <p className="rounded-md border border-primary/30 bg-primary/5 p-2 text-xs" dir="ltr">
+                <b>{m.asset}</b>{m.network ? ` (${m.network})` : ""}: <span className="break-all font-mono">{m.wallet_address}</span>
+              </p>
+            )}
             <div className="flex flex-wrap items-center gap-2 text-sm">
               <span className="text-muted-foreground">{t("minKyc")}:</span>
               {[1, 2, 3].map((l) => <Button key={l} size="sm" variant={m.min_kyc_level === l ? "gold" : "outline"} onClick={() => patchMethod(m.id, { min_kyc_level: l })}>{t(`kycL${l}` as DictKey)}</Button>)}
