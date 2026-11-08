@@ -76,3 +76,5 @@
 - [ ] Redesign /app landing page to look distinct from store pages
 - [ ] Admin: manage user KYC levels (view/change/approve)
 - [ ] Admin: add payment methods incl. card-to-card and crypto wallets (USDT/USDC/EURT) shown to customer at checkout
+- [ ] Make gift card and Visa card images look like real cards
+- [ ] Check /app page and invoice against the new theme, fix mismatches
