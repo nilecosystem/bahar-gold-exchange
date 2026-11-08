@@ -82,3 +82,4 @@
 - [ ] Real images for Runway, Google AI Ultra, Suno, Descript (each product its own image)
 - [ ] Confirm /app page and installed app show the midnight+champagne theme
 - [ ] Admin-editable KYC level definitions (name, description, add/remove levels)
+- [ ] Realistic photos for physical products (USD/EUR/GBP/AED banknotes, coins, bars)
