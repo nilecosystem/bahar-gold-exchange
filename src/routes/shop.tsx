@@ -14,9 +14,9 @@ export const Route = createFileRoute("/shop")({
   },
   head: () => ({
     meta: [
-      { title: "محصولات مجازی و فیزیکی | نیلی استور" },
-      { name: "description", content: "دسته‌های گیفت کارت، لایسنس نرم‌افزار، طلا و سکه و ارز فیزیکی در نیلی استور؛ شرایط عرضه و محصولات موجود." },
-      { property: "og:title", content: "فروشگاه محصولات مجازی و فیزیکی نیلی" },
+      { title: "محصولات مجازی و فیزیکی | Nilusdt" },
+      { name: "description", content: "دسته‌های گیفت کارت، لایسنس نرم‌افزار، طلا و سکه و ارز فیزیکی در Nilusdt؛ شرایط عرضه و محصولات موجود." },
+      { property: "og:title", content: "فروشگاه محصولات مجازی و فیزیکی Nilusdt" },
       { property: "og:description", content: "گیفت کارت، نرم‌افزار، طلا و سکه و ارز فیزیکی؛ مشاهده دسته‌ها و شرایط عرضه." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
