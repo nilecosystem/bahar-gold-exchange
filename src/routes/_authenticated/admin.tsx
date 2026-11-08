@@ -1,4 +1,5 @@
 import { ShipmentAdmin } from "@/components/ShipmentAdmin";
+import { CryptoOrdersAdmin } from "@/components/CryptoOrdersAdmin";
 import { CryptoAdmin } from "@/components/CryptoAdmin";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { storePageHead } from "@/lib/page-head";
@@ -50,6 +51,7 @@ function Admin() {
           <TabsTrigger value="kyc">{t("admKyc")}</TabsTrigger>
           <TabsTrigger value="shipments">{t("admShipments")}</TabsTrigger>
           <TabsTrigger value="crypto">{t("admCrypto")}</TabsTrigger>
+          <TabsTrigger value="cryptoOrders">{t("admDev")}</TabsTrigger>
           <TabsTrigger value="tickets">{t("admTickets")}</TabsTrigger>
         </TabsList>
         <TabsContent value="orders"><OrdersAdmin /></TabsContent>
@@ -62,6 +64,7 @@ function Admin() {
         <TabsContent value="kyc"><KycAdmin /></TabsContent>
         <TabsContent value="shipments"><ShipmentAdmin /></TabsContent>
         <TabsContent value="crypto"><CryptoAdmin /></TabsContent>
+        <TabsContent value="cryptoOrders"><CryptoOrdersAdmin /></TabsContent>
         <TabsContent value="tickets"><TicketsAdmin /></TabsContent>
       </Tabs>
     </main>
