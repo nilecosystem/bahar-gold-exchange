@@ -11,6 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { errorText, formatMoney, useI18n, type DictKey } from "@/lib/i18n";
 import { BRANCHES, deliveryEstimate, useLivePrices } from "@/lib/prices";
 import { normalizeDigits } from "@/lib/validators";
+import { DEFAULT_REFUND, DELIVERY, VALIDITY, usdBreakdown, type DeliveryMethod, type Validity } from "@/lib/digital-terms";
 
 export const Route = createFileRoute("/_authenticated/buy/$sku")({
   head: () => storePageHead("خرید سکه و شمش", "انتخاب تعداد، روش تحویل و پرداخت و ثبت سفارش با قیمت فروشگاه نیلی."),
@@ -37,6 +38,9 @@ function Buy() {
   const [payment, setPayment] = useState("");
   const [kyc, setKyc] = useState<{ status: string; level: number } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [agreed, setAgreed] = useState(false);
+  const { data: terms } = useQuery({ queryKey: ["terms", sku], queryFn: async () => (await supabase.from("products").select("price_usd, validity, delivery_method, restrictions_fa, restrictions_en, refund_fa, refund_en").eq("sku", sku).maybeSingle()).data });
+  const { data: rate } = useQuery({ queryKey: ["usd-rate"], queryFn: async () => Number((await supabase.from("market").select("usd_rate").limit(1).maybeSingle()).data?.usd_rate ?? 0) });
 
   useEffect(() => {
     supabase.from("profiles").select("kyc_status, kyc_level").eq("id", user.id).single()
@@ -67,6 +71,30 @@ function Buy() {
       {p.image_url && <img src={p.image_url} alt={lang === "fa" ? p.name_fa : p.name_en} width={560} height={560} className="mb-5 aspect-square w-full rounded-xl border border-border object-cover shadow-gold" />}
       <h1 className="text-2xl font-bold">{lang === "fa" ? p.name_fa : p.name_en}</h1>
       <p className="tabular mt-2 text-3xl font-extrabold text-primary">{formatMoney(p.buy_price, lang)} <span className="text-base">{t("toman")}</span></p>
+      {terms?.price_usd != null && rate ? (() => {
+        const b = usdBreakdown(Number(terms.price_usd), rate);
+        const row = (k: DictKey, v: string) => <div className="flex justify-between gap-3"><span className="text-muted-foreground">{t(k)}</span><span className="tabular">{v}</span></div>;
+        return (
+          <div className="mt-4 space-y-1 rounded-xl border border-border bg-card/90 p-4 text-sm">
+            <p className="mb-1 font-semibold">{t("priceBreakdown")}</p>
+            {row("pbUsd", `$${terms.price_usd}`)}
+            {row("pbRate", `${formatMoney(rate, lang)} ${t("toman")}`)}
+            {row("pbBase", `${formatMoney(b.base, lang)} ${t("toman")}`)}
+            {row("pbFee", `${formatMoney(b.fee, lang)} ${t("toman")}`)}
+            {row("pbTax", t("pbTaxNone"))}
+            <div className="flex justify-between gap-3 border-t border-border pt-1 font-bold"><span>{t("pbFinal")}</span><span className="tabular">{formatMoney(p.buy_price, lang)} {t("toman")}</span></div>
+          </div>
+        );
+      })() : null}
+      {(terms?.validity || terms?.delivery_method) && (
+        <div className="mt-4 space-y-2 rounded-xl border border-primary/30 bg-card/90 p-4 text-sm">
+          <p className="font-semibold">{t("productTerms")}</p>
+          {terms.validity && <p><span className="text-muted-foreground">{t("validity")}: </span>{VALIDITY[terms.validity as Validity]?.[lang]}</p>}
+          {terms.delivery_method && <p><span className="text-muted-foreground">{t("digitalDelivery")}: </span>{DELIVERY[terms.delivery_method as DeliveryMethod]?.[lang]}</p>}
+          {(lang === "fa" ? terms.restrictions_fa : terms.restrictions_en) && <p><span className="text-muted-foreground">{t("restrictions")}: </span>{lang === "fa" ? terms.restrictions_fa : terms.restrictions_en}</p>}
+          <p><span className="text-muted-foreground">{t("refundTerms")}: </span>{(lang === "fa" ? terms.refund_fa : terms.refund_en) || DEFAULT_REFUND[lang]}</p>
+        </div>
+      )}
 
       {kyc !== null && level < 1 ? (
         <div className="mt-6 rounded-xl border border-primary/40 bg-card p-5">
@@ -147,7 +175,8 @@ function Buy() {
             <span className="tabular text-xl font-extrabold">{formatMoney(Number(p.buy_price) * qty, lang)} {t("toman")}</span>
           </div>
           <p className="text-xs text-muted-foreground">{t("priceLockNote")}</p>
-          <Button variant="gold" size="lg" className="w-full" disabled={busy || !p.sales_open || !payment} onClick={order}>{t("placeOrder")}</Button>
+          <label className="flex items-start gap-2 text-sm"><input type="checkbox" className="mt-1 accent-primary" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} /><span>{t("agreeRules")} — <Link to="/rules" className="text-primary underline">{t("readRules")}</Link></span></label>
+          <Button variant="gold" size="lg" className="w-full" disabled={busy || !p.sales_open || !payment || !agreed} onClick={order}>{t("placeOrder")}</Button>
         </div>
       )}
     </main>
