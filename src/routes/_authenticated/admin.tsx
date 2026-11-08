@@ -285,8 +285,8 @@ function MarketAdmin() {
   );
 }
 
-type ProductForm = { sku: string; name_fa: string; name_en: string; description_fa: string; description_en: string; weight_g: string; fineness: string; premium: string; stock: string; category_id: string; image_url: string };
-const emptyProduct: ProductForm = { sku: "", name_fa: "", name_en: "", description_fa: "", description_en: "", weight_g: "", fineness: "0.995", premium: "0", stock: "0", category_id: "", image_url: "" };
+type ProductForm = { sku: string; name_fa: string; name_en: string; description_fa: string; description_en: string; weight_g: string; fineness: string; premium: string; stock: string; category_id: string; image_url: string; fixed_price: string };
+const emptyProduct: ProductForm = { sku: "", name_fa: "", name_en: "", description_fa: "", description_en: "", weight_g: "", fineness: "0.995", premium: "0", stock: "0", category_id: "", image_url: "", fixed_price: "" };
 
 function CatalogAdmin() {
   const { t, lang } = useI18n();
@@ -325,13 +325,14 @@ function CatalogAdmin() {
     if (error) toast.error(t("productHasOrders")); else refresh();
   };
   const addProduct = async () => {
-    const weight = Number(form.weight_g), fin = Number(form.fineness);
-    if (!/^[a-z0-9-]{2,40}$/.test(form.sku) || !form.name_fa.trim() || !form.name_en.trim() || !(weight > 0) || !(fin > 0 && fin <= 1)) { toast.error(t("invalidProduct")); return; }
+    const fixed = form.fixed_price.trim() ? Number(form.fixed_price) : null;
+    const weight = fixed ? Number(form.weight_g) || 0 : Number(form.weight_g), fin = fixed ? Number(form.fineness) || 0 : Number(form.fineness);
+    if (!/^[a-z0-9-]{2,40}$/.test(form.sku) || !form.name_fa.trim() || !form.name_en.trim() || (fixed !== null && !(fixed > 0)) || (fixed === null && (!(weight > 0) || !(fin > 0 && fin <= 1)))) { toast.error(t("invalidProduct")); return; }
     const fields = {
       name_fa: form.name_fa.trim(), name_en: form.name_en.trim(),
       description_fa: form.description_fa || null, description_en: form.description_en || null,
       weight_g: weight, fineness: fin, premium: Number(form.premium) || 0, stock: Math.max(0, Number(form.stock) || 0),
-      category_id: form.category_id || null, image_url: form.image_url || null,
+      category_id: form.category_id || null, image_url: form.image_url || null, fixed_price: fixed,
     };
     const { error } = editing
       ? await supabase.from("products").update(fields).eq("sku", editing)
@@ -414,7 +415,7 @@ function CatalogAdmin() {
             <div className="flex gap-2">
               <Input dir="ltr" type="number" aria-label={t("premium")} placeholder={t("premium")} value={prem[p.sku] ?? String(p.premium)} onChange={(e) => setPrem({ ...prem, [p.sku]: e.target.value })} />
               <Button size="sm" variant="gold" onClick={() => patchProduct(p.sku, { premium: Number(prem[p.sku] ?? p.premium) })}>{t("save")}</Button>
-              <Button size="sm" variant="outline" onClick={() => { setEditing(p.sku); setForm({ sku: p.sku, name_fa: p.name_fa, name_en: p.name_en, description_fa: p.description_fa ?? "", description_en: p.description_en ?? "", weight_g: String(p.weight_g), fineness: String(p.fineness), premium: String(p.premium), stock: String(p.stock), category_id: p.category_id ?? "", image_url: p.image_url ?? "" }); document.getElementById("product-form")?.scrollIntoView({ behavior: "smooth" }); }}>{t("edit")}</Button>
+              <Button size="sm" variant="outline" onClick={() => { setEditing(p.sku); setForm({ sku: p.sku, name_fa: p.name_fa, name_en: p.name_en, description_fa: p.description_fa ?? "", description_en: p.description_en ?? "", weight_g: String(p.weight_g), fineness: String(p.fineness), premium: String(p.premium), stock: String(p.stock), category_id: p.category_id ?? "", image_url: p.image_url ?? "", fixed_price: p.fixed_price != null ? String(p.fixed_price) : "" }); document.getElementById("product-form")?.scrollIntoView({ behavior: "smooth" }); }}>{t("edit")}</Button>
               <Button size="icon" variant="outline" aria-label={t("delete")} onClick={() => delProduct(p.sku)}><Trash2 className="size-4 text-destructive" /></Button>
             </div>
             <p className="text-xs text-muted-foreground">{t("premium")}</p>
@@ -451,6 +452,7 @@ function CatalogAdmin() {
           <div className="space-y-1"><Label>{t("weightG")}</Label><Input dir="ltr" type="number" step="0.001" {...f("weight_g")} /></div>
           <div className="space-y-1"><Label>{t("fineness")}</Label><Input dir="ltr" type="number" step="0.001" {...f("fineness")} /></div>
           <div className="space-y-1"><Label>{t("premium")}</Label><Input dir="ltr" type="number" {...f("premium")} /></div>
+          <div className="space-y-1"><Label>{t("fixedPrice")}</Label><Input dir="ltr" type="number" {...f("fixed_price")} /><p className="text-xs text-muted-foreground">{t("fixedPriceHint")}</p></div>
           <div className="space-y-1"><Label>{t("stock")}</Label><Input dir="ltr" type="number" {...f("stock")} /></div>
           <div className="space-y-1 sm:col-span-2"><Label>{t("photo")}</Label><PhotoPicker value={form.image_url} onChange={(v) => setForm({ ...form, image_url: v })} /></div>
         </div>

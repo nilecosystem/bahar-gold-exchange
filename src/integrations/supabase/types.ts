@@ -328,6 +328,7 @@ export type Database = {
           description_en: string | null
           description_fa: string | null
           fineness: number
+          fixed_price: number | null
           image_url: string | null
           max_per_order: number
           name_en: string
@@ -344,6 +345,7 @@ export type Database = {
           description_en?: string | null
           description_fa?: string | null
           fineness?: number
+          fixed_price?: number | null
           image_url?: string | null
           max_per_order?: number
           name_en: string
@@ -360,6 +362,7 @@ export type Database = {
           description_en?: string | null
           description_fa?: string | null
           fineness?: number
+          fixed_price?: number | null
           image_url?: string | null
           max_per_order?: number
           name_en?: string
