@@ -69,7 +69,7 @@ function StoreHome() {
                 {ship?.filter((r) => r.active && r.direction === dir).map((r) => (
                   <li key={r.id} className="py-2">
                     <div className="flex flex-wrap justify-between gap-2">
-                      <b>{lang === "fa" ? r.country_fa : r.country_en}</b>
+                      <Link to="/shipping/$id" params={{ id: r.id }} className="font-bold text-primary underline-offset-4 hover:underline">{lang === "fa" ? r.country_fa : r.country_en}</Link>
                       <span className="text-muted-foreground">{r.eta_min}–{r.eta_max} {t("days")} · {r.cost_toman != null ? formatMoney(Number(r.cost_toman), lang) : t("shipCostAsk")}</span>
                     </div>
                     {(lang === "fa" ? r.note_fa : r.note_en || r.note_fa) && <p className="mt-1 text-xs text-muted-foreground">{lang === "fa" ? r.note_fa : r.note_en || r.note_fa}</p>}
