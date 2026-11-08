@@ -447,6 +447,20 @@ const dict = {
   welcomeSubject: { fa: "به NilUSDT(NUshop) خوش آمدید", en: "Welcome to NilUSDT(NUshop)" },
   welcomeBody: { fa: "حساب شما در NilUSDT(NUshop) ساخته شد. از این پس می‌توانید نرخ زندهٔ دلار و طلا را ببینید، گیفت کارت و لایسنس بخرید و سفارش‌ها و فاکتورهای خود را دنبال کنید. برای شروع وارد حساب شوید و بخش «فروشگاه» را باز کنید.", en: "Your NilUSDT(NUshop) account is ready. You can now see live USD and gold rates, buy gift cards and licences, and follow your orders and invoices. To start, sign in and open the Store section." },
   welcomeNote: { fa: "ارسال ایمیل خوشامد پس از اتصال دامنهٔ ایمیل سایت فعال می‌شود.", en: "Welcome emails start sending once the site's email domain is connected." },
+  kycL0: { fa: "بدون سطح", en: "No level" },
+  pmAddMethod: { fa: "افزودن روش پرداخت", en: "Add payment method" },
+  pmKind: { fa: "نوع روش", en: "Method type" },
+  pmKindGateway: { fa: "درگاه بانکی", en: "Bank gateway" },
+  pmKindCard: { fa: "کارت به کارت", en: "Card to card" },
+  pmKindCrypto: { fa: "کریپتو (ولت)", en: "Crypto (wallet)" },
+  pmWallet: { fa: "آدرس ولت", en: "Wallet address" },
+  pmNetwork: { fa: "شبکه", en: "Network" },
+  pmAsset: { fa: "ارز", en: "Asset" },
+  pmNameFa: { fa: "نام (فارسی)", en: "Name (Persian)" },
+  pmNameEn: { fa: "نام (انگلیسی)", en: "Name (English)" },
+  pmWalletNote: { fa: "مبلغ سفارش را به این ولت واریز کنید و رسید را در پشتیبانی بفرستید", en: "Send the order amount to this wallet and post the receipt in support" },
+  copy: { fa: "کپی", en: "Copy" },
+  copied: { fa: "کپی شد", en: "Copied" },
 } as const;
 
 export type DictKey = keyof typeof dict;

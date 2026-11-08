@@ -194,11 +194,11 @@ function KycAdmin() {
     queryKey: ["adm-profiles"],
     queryFn: async () => (await supabase.from("profiles").select("*").order("updated_at", { ascending: false })).data ?? [],
   });
-  const update = async (id: string, patch: { kyc_status?: "approved" | "rejected"; kyc_note?: string | null; kyc_level?: number }) => {
+  const update = async (id: string, patch: { kyc_status?: "approved" | "rejected" | "none" | "pending"; kyc_note?: string | null; kyc_level?: number }) => {
     const { error } = await supabase.from("profiles").update(patch).eq("id", id);
     if (error) toast.error(t("genericError")); else qc.invalidateQueries({ queryKey: ["adm-profiles"] });
   };
-  const list = data?.filter((p) => p.kyc_status !== "none") ?? [];
+  const list = data ?? [];
   return (
     <div className="mt-4 space-y-3">
       <p className="text-sm text-muted-foreground">{t("kycLevelsHelp")}</p>
@@ -215,14 +215,19 @@ function KycAdmin() {
               <Button size="sm" variant="outline" onClick={() => update(p.id, { kyc_status: "rejected", kyc_note: window.prompt(t("reject")) ?? null })}>{t("reject")}</Button>
             </div>
           )}
-          {p.kyc_status === "approved" && (
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-              <span>{t("kycLevel")}:</span>
-              {[1, 2, 3].map((l) => (
-                <Button key={l} size="sm" variant={p.kyc_level === l ? "gold" : "outline"} onClick={() => update(p.id, { kyc_level: l })}>{t(`kycL${l}` as DictKey)}</Button>
-              ))}
-            </div>
-          )}
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+            <span>{t("kycLevel")}:</span>
+            {[0, 1, 2, 3].map((l) => (
+              <Button
+                key={l}
+                size="sm"
+                variant={p.kyc_level === l ? "gold" : "outline"}
+                onClick={() => update(p.id, l === 0 ? { kyc_level: 0, kyc_status: "none", kyc_note: null } : { kyc_level: l, kyc_status: "approved", kyc_note: null })}
+              >
+                {t(`kycL${l}` as DictKey)}
+              </Button>
+            ))}
+          </div>
         </div>
       ))}
     </div>
