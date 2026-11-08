@@ -127,6 +127,13 @@
       "when": 1794175825431,
       "tag": "0017_payment_methods_crypto_kinds",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1794176254347,
+      "tag": "0018_0018_kyc_levels",
+      "breakpoints": true
     }
   ]
 }

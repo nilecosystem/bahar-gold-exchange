@@ -124,6 +124,36 @@ export type Database = {
           },
         ]
       }
+      kyc_levels: {
+        Row: {
+          active: boolean
+          description_en: string | null
+          description_fa: string | null
+          level: number
+          name_en: string
+          name_fa: string
+          sort: number
+        }
+        Insert: {
+          active?: boolean
+          description_en?: string | null
+          description_fa?: string | null
+          level: number
+          name_en: string
+          name_fa: string
+          sort?: number
+        }
+        Update: {
+          active?: boolean
+          description_en?: string | null
+          description_fa?: string | null
+          level?: number
+          name_en?: string
+          name_fa?: string
+          sort?: number
+        }
+        Relationships: []
+      }
       market: {
         Row: {
           announcement_en: string | null
