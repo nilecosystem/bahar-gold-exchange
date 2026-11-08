@@ -317,37 +317,49 @@ export type Database = {
       }
       payment_methods: {
         Row: {
+          asset: string | null
           currency: string
           enabled: boolean
           id: string
           instructions_en: string | null
           instructions_fa: string | null
+          kind: string
           min_kyc_level: number
           name_en: string
           name_fa: string
+          network: string | null
           sort: number
+          wallet_address: string | null
         }
         Insert: {
+          asset?: string | null
           currency?: string
           enabled?: boolean
           id: string
           instructions_en?: string | null
           instructions_fa?: string | null
+          kind?: string
           min_kyc_level?: number
           name_en: string
           name_fa: string
+          network?: string | null
           sort?: number
+          wallet_address?: string | null
         }
         Update: {
+          asset?: string | null
           currency?: string
           enabled?: boolean
           id?: string
           instructions_en?: string | null
           instructions_fa?: string | null
+          kind?: string
           min_kyc_level?: number
           name_en?: string
           name_fa?: string
+          network?: string | null
           sort?: number
+          wallet_address?: string | null
         }
         Relationships: []
       }
