@@ -11,9 +11,9 @@ import { useI18n } from "@/lib/i18n";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "ورود و ثبت‌نام | Nilusdt" },
+      { title: "ورود و ثبت‌نام | NileUSDT" },
       { name: "description", content: "ورود یا ساخت حساب برای خرید سکه بهار آزادی." },
-      { property: "og:title", content: "ورود و ثبت‌نام | Nilusdt" },
+      { property: "og:title", content: "ورود و ثبت‌نام | NileUSDT" },
       { property: "og:description", content: "ورود یا ساخت حساب برای خرید سکه بهار آزادی." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
