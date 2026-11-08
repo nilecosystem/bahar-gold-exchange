@@ -53,3 +53,4 @@
 - [ ] Publish + sitemap — blocked: publish was declined
 - [ ] Real shipping countries/costs — blocked: needs user's real carrier rates
 - [ ] Real coin/bar photos — blocked: needs user's photos
+- [ ] Register user's AI tool list (Midjourney, Canva, Adobe, Figma, ElevenLabs, Copilot, Cursor…) with USD prices, stock 0 until real supplier
