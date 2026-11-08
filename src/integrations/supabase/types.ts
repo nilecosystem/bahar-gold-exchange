@@ -172,6 +172,36 @@ export type Database = {
         }
         Relationships: []
       }
+      menu_items: {
+        Row: {
+          href: string
+          id: string
+          label_en: string
+          label_fa: string
+          location: string
+          sort: number
+          visible: boolean
+        }
+        Insert: {
+          href: string
+          id?: string
+          label_en: string
+          label_fa: string
+          location?: string
+          sort?: number
+          visible?: boolean
+        }
+        Update: {
+          href?: string
+          id?: string
+          label_en?: string
+          label_fa?: string
+          location?: string
+          sort?: number
+          visible?: boolean
+        }
+        Relationships: []
+      }
       orders: {
         Row: {
           address: string | null
