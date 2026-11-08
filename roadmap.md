@@ -83,7 +83,7 @@
 - [ ] Confirm /app page and installed app show the midnight+champagne theme
 - [x] Admin-editable KYC level definitions (kyc_levels table + editor in admin KYC tab)
 - [x] Realistic photos for physical products (banknotes, coins, bars)
-- [ ] Connect real payment of each order to admin panel/invoice (needs a real gateway account)
-- [ ] Show KYC levels + payment methods short cards on /app page
-- [ ] Order tracking steps (payment → invoice → delivery)
-- [ ] Test account/KYC page + admin levels with real account
+- [ ] Real Zarinpal payment wired; needs admin to enter real merchant ID to go live
+- [x] Show KYC levels + payment methods short cards on /app page
+- [x] Order tracking steps (payment → invoice → delivery)
+- [x] Test account/KYC page + admin levels with real account
