@@ -91,3 +91,6 @@
 - [x] Admin page to record paid physical orders with customer address + phone
 - [x] /crypto: direct buy with crypto payment method selection
 - [x] /build page: token/platform/software order form with prices
+- [ ] Admin: crypto buy order stepper (payment, tx, send)
+- [ ] Email domain + invoice/welcome emails (needs user domain)
+- [x] Dev service prices editable in admin

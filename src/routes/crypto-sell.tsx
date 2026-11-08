@@ -55,12 +55,12 @@ function SellPage() {
         {!user ? (<div className="text-sm"><p>{t("cbSignIn")}</p><Button className="mt-2" asChild><Link to="/auth">{t("signIn")}</Link></Button></div>) : (
           <div className="grid gap-3">
             <div className="grid gap-3 sm:grid-cols-3">
-              <div><Label>{t("cryptoCoin")}</Label><Input dir="ltr" list="sell-coins" value={f.symbol} onChange={(e) => setF({ ...f, symbol: e.target.value })} />
+              <div><Label htmlFor="cs-coin">{t("cryptoCoin")}</Label><Input id="cs-coin" dir="ltr" list="sell-coins" value={f.symbol} onChange={(e) => setF({ ...f, symbol: e.target.value })} />
                 <datalist id="sell-coins">{coins.map((c) => <option key={c.symbol} value={c.symbol} />)}</datalist></div>
-              <div><Label>{t("bdNetwork")}</Label><Input dir="ltr" value={f.network} onChange={(e) => setF({ ...f, network: e.target.value })} placeholder="TRC20 / BEP20 / ERC20" /></div>
-              <div><Label>{t("csQty")}</Label><Input dir="ltr" type="number" value={f.qty} onChange={(e) => setF({ ...f, qty: e.target.value })} /></div>
+              <div><Label htmlFor="cs-net">{t("bdNetwork")}</Label><Input id="cs-net" dir="ltr" value={f.network} onChange={(e) => setF({ ...f, network: e.target.value })} placeholder="TRC20 / BEP20 / ERC20" /></div>
+              <div><Label htmlFor="cs-qty">{t("csQty")}</Label><Input id="cs-qty" dir="ltr" type="number" value={f.qty} onChange={(e) => setF({ ...f, qty: e.target.value })} /></div>
             </div>
-            <div><Label>{t("csSheba")}</Label><Input dir="ltr" value={f.sheba} onChange={(e) => setF({ ...f, sheba: e.target.value })} placeholder="IR000000000000000000000000" /></div>
+            <div><Label htmlFor="cs-sheba">{t("csSheba")}</Label><Input id="cs-sheba" dir="ltr" value={f.sheba} onChange={(e) => setF({ ...f, sheba: e.target.value })} placeholder="IR000000000000000000000000" /></div>
             {price > 0 && est > 0 && <p className="text-sm">{t("csEst")}: <b className="text-primary">{formatMoney(est, lang)}</b> <span className="text-xs text-muted-foreground" dir="ltr">(${price})</span></p>}
             <Button disabled={busy || !f.qty || !f.sheba} onClick={submit}>{t("csSubmit")}</Button>
           </div>
@@ -97,8 +97,8 @@ function SellRow({ s }: { s: Sell }) {
           <p>{t("csDepositTo")}</p>
           <div className="mt-1 flex items-center gap-2"><code className="break-all text-xs" dir="ltr">{s.deposit_address}</code>
             <Button size="icon" variant="ghost" onClick={() => { navigator.clipboard.writeText(s.deposit_address ?? ""); toast.success(t("copied")); }}><Copy className="size-4" /></Button></div>
-          <Label className="mt-3 block">{t("cbTx")}</Label>
-          <div className="mt-1 flex gap-2"><Input dir="ltr" value={tx} onChange={(e) => setTx(e.target.value)} /><Button disabled={tx.trim().length < 10} onClick={send}>{t("cbSendTx")}</Button></div>
+          <Label htmlFor={`tx-${s.id}`} className="mt-3 block">{t("cbTx")}</Label>
+          <div className="mt-1 flex gap-2"><Input id={`tx-${s.id}`} dir="ltr" value={tx} onChange={(e) => setTx(e.target.value)} /><Button disabled={tx.trim().length < 10} onClick={send}>{t("cbSendTx")}</Button></div>
         </div>
       )}
       {s.tx_hash && <p className="mt-1 break-all text-xs text-muted-foreground" dir="ltr">TX: {s.tx_hash}</p>}
