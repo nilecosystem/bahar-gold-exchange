@@ -92,6 +92,48 @@ export type Database = {
         }
         Relationships: []
       }
+      crypto_orders: {
+        Row: {
+          amount_usd: number
+          coin_qty: number
+          created_at: string
+          id: string
+          method_id: string
+          price_usd: number
+          receive_wallet: string
+          status: string
+          symbol: string
+          tx_hash: string | null
+          user_id: string
+        }
+        Insert: {
+          amount_usd: number
+          coin_qty: number
+          created_at?: string
+          id?: string
+          method_id: string
+          price_usd: number
+          receive_wallet: string
+          status?: string
+          symbol: string
+          tx_hash?: string | null
+          user_id: string
+        }
+        Update: {
+          amount_usd?: number
+          coin_qty?: number
+          created_at?: string
+          id?: string
+          method_id?: string
+          price_usd?: number
+          receive_wallet?: string
+          status?: string
+          symbol?: string
+          tx_hash?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       delivery_zones: {
         Row: {
           capital_max: number
@@ -115,6 +157,95 @@ export type Database = {
           other_max?: number
           other_min?: number
           province?: string
+          sort?: number
+        }
+        Relationships: []
+      }
+      dev_requests: {
+        Row: {
+          admin_note: string | null
+          budget_usd: number | null
+          contact: string
+          created_at: string
+          details: string
+          id: string
+          network: string | null
+          quote_usd: number | null
+          service_id: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          admin_note?: string | null
+          budget_usd?: number | null
+          contact: string
+          created_at?: string
+          details: string
+          id?: string
+          network?: string | null
+          quote_usd?: number | null
+          service_id: string
+          status?: string
+          user_id?: string
+        }
+        Update: {
+          admin_note?: string | null
+          budget_usd?: number | null
+          contact?: string
+          created_at?: string
+          details?: string
+          id?: string
+          network?: string | null
+          quote_usd?: number | null
+          service_id?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dev_requests_service_id_fkey"
+            columns: ["service_id"]
+            isOneToOne: false
+            referencedRelation: "dev_services"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      dev_services: {
+        Row: {
+          active: boolean
+          description_en: string | null
+          description_fa: string | null
+          eta_days: string | null
+          id: string
+          kind: string
+          name_en: string
+          name_fa: string
+          price_from_usd: number | null
+          sort: number
+        }
+        Insert: {
+          active?: boolean
+          description_en?: string | null
+          description_fa?: string | null
+          eta_days?: string | null
+          id: string
+          kind?: string
+          name_en: string
+          name_fa: string
+          price_from_usd?: number | null
+          sort?: number
+        }
+        Update: {
+          active?: boolean
+          description_en?: string | null
+          description_fa?: string | null
+          eta_days?: string | null
+          id?: string
+          kind?: string
+          name_en?: string
+          name_fa?: string
+          price_from_usd?: number | null
           sort?: number
         }
         Relationships: []
@@ -760,6 +891,33 @@ export type Database = {
         Returns: boolean
       }
       issue_invoice: { Args: { _order: string }; Returns: string }
+      place_crypto_order: {
+        Args: {
+          _amount_usd: number
+          _method_id: string
+          _receive_wallet: string
+          _symbol: string
+        }
+        Returns: {
+          amount_usd: number
+          coin_qty: number
+          created_at: string
+          id: string
+          method_id: string
+          price_usd: number
+          receive_wallet: string
+          status: string
+          symbol: string
+          tx_hash: string | null
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "crypto_orders"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       place_order: {
         Args: {
           _address?: string
@@ -774,6 +932,10 @@ export type Database = {
           _sku: string
         }
         Returns: string
+      }
+      submit_crypto_tx: {
+        Args: { _id: string; _tx: string }
+        Returns: undefined
       }
       valid_card: { Args: { v: string }; Returns: boolean }
       valid_national_id: { Args: { v: string }; Returns: boolean }

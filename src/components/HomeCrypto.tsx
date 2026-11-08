@@ -12,10 +12,10 @@ export function HomeCryptoHero() {
     queryKey: ["crypto-top"], refetchInterval: 60_000,
     queryFn: async () => (await supabase.from("crypto_assets").select("symbol,price_usd,open24h").eq("enabled", true).not("price_usd", "is", null).order("sort").limit(6)).data ?? [],
   });
-  const cards: { icon: typeof Bitcoin; h: Parameters<typeof t>[0]; d: Parameters<typeof t>[0]; to: "/crypto" | "/support" }[] = [
+  const cards: { icon: typeof Bitcoin; h: Parameters<typeof t>[0]; d: Parameters<typeof t>[0]; to: "/crypto" | "/support" | "/build" }[] = [
     { icon: Bitcoin, h: "cryptoCardCoins", d: "cryptoCardCoinsD", to: "/crypto" as const },
-    { icon: Boxes, h: "cryptoCardToken", d: "cryptoCardTokenD", to: "/support" as const },
-    { icon: Code2, h: "cryptoCardPlatform", d: "cryptoCardPlatformD", to: "/support" as const },
+    { icon: Boxes, h: "cryptoCardToken", d: "cryptoCardTokenD", to: "/build" as const },
+    { icon: Code2, h: "cryptoCardPlatform", d: "cryptoCardPlatformD", to: "/build" as const },
     { icon: KeyRound, h: "cryptoCardLicense", d: "cryptoCardLicenseD", to: "/support" as const },
   ];
   return (

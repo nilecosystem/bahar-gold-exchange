@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AppRouteImport } from './routes/app'
 import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BuildRouteImport } from './routes/build'
 import { Route as CryptoRouteImport } from './routes/crypto'
 import { Route as GoldRouteImport } from './routes/gold'
 import { Route as RatesRouteImport } from './routes/rates'
@@ -54,6 +55,11 @@ const AssistantRoute = AssistantRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuildRoute = BuildRouteImport.update({
+  id: '/build',
+  path: '/build',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CryptoRoute = CryptoRouteImport.update({
@@ -147,6 +153,7 @@ export interface FileRoutesByFullPath {
   '/app': typeof AppRoute
   '/assistant': typeof AssistantRouteWithChildren
   '/auth': typeof AuthRoute
+  '/build': typeof BuildRoute
   '/crypto': typeof CryptoRoute
   '/gold': typeof GoldRoute
   '/rates': typeof RatesRoute
@@ -170,6 +177,7 @@ export interface FileRoutesByTo {
   '/app': typeof AppRoute
   '/assistant': typeof AssistantRouteWithChildren
   '/auth': typeof AuthRoute
+  '/build': typeof BuildRoute
   '/crypto': typeof CryptoRoute
   '/gold': typeof GoldRoute
   '/rates': typeof RatesRoute
@@ -195,6 +203,7 @@ export interface FileRoutesById {
   '/app': typeof AppRoute
   '/assistant': typeof AssistantRouteWithChildren
   '/auth': typeof AuthRoute
+  '/build': typeof BuildRoute
   '/crypto': typeof CryptoRoute
   '/gold': typeof GoldRoute
   '/rates': typeof RatesRoute
@@ -220,6 +229,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/assistant'
     | '/auth'
+    | '/build'
     | '/crypto'
     | '/gold'
     | '/rates'
@@ -243,6 +253,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/assistant'
     | '/auth'
+    | '/build'
     | '/crypto'
     | '/gold'
     | '/rates'
@@ -267,6 +278,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/assistant'
     | '/auth'
+    | '/build'
     | '/crypto'
     | '/gold'
     | '/rates'
@@ -292,6 +304,7 @@ export interface RootRouteChildren {
   AppRoute: typeof AppRoute
   AssistantRoute: typeof AssistantRouteWithChildren
   AuthRoute: typeof AuthRoute
+  BuildRoute: typeof BuildRoute
   CryptoRoute: typeof CryptoRoute
   GoldRoute: typeof GoldRoute
   RatesRoute: typeof RatesRoute
@@ -339,6 +352,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/build': {
+      id: '/build'
+      path: '/build'
+      fullPath: '/build'
+      preLoaderRoute: typeof BuildRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/crypto': {
@@ -502,6 +522,7 @@ const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRoute,
   AssistantRoute: AssistantRouteWithChildren,
   AuthRoute: AuthRoute,
+  BuildRoute: BuildRoute,
   CryptoRoute: CryptoRoute,
   GoldRoute: GoldRoute,
   RatesRoute: RatesRoute,

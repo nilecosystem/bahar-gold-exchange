@@ -155,6 +155,20 @@
       "when": 1794177084555,
       "tag": "0021_order_shipment_details",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1794177615700,
+      "tag": "0022_crypto_orders",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1794177648873,
+      "tag": "0023_dev_services",
+      "breakpoints": true
     }
   ]
 }

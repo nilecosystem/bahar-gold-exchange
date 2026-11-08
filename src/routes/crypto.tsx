@@ -1,8 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { CryptoBuyDialog } from "@/components/CryptoBuyDialog";
 import { supabase } from "@/integrations/supabase/client";
 import { formatMoney, useI18n } from "@/lib/i18n";
 
@@ -53,7 +54,7 @@ function CryptoPage() {
                   <td className="tabular p-3" dir="ltr">${usd(p)}</td>
                   <td className="tabular p-3">{rate ? formatMoney(Math.round(p * r), lang) : "…"}</td>
                   <td className={`tabular p-3 ${ch >= 0 ? "text-primary" : "text-destructive"}`} dir="ltr">{ch >= 0 ? "+" : ""}{ch.toFixed(2)}%</td>
-                  <td className="p-3"><Button asChild size="sm" variant="gold"><Link to="/support">{t("cryptoBuy")}</Link></Button></td>
+                  <td className="p-3"><CryptoBuyDialog symbol={c.symbol} priceUsd={p} rate={rate ?? 0} /></td>
                 </tr>
               );
             })}
