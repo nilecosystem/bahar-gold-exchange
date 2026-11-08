@@ -428,6 +428,30 @@ export type Database = {
         }
         Relationships: []
       }
+      rate_history: {
+        Row: {
+          gold_usd_oz: number | null
+          id: number
+          recorded_at: string
+          source: string | null
+          usd_rate: number
+        }
+        Insert: {
+          gold_usd_oz?: number | null
+          id?: number
+          recorded_at?: string
+          source?: string | null
+          usd_rate: number
+        }
+        Update: {
+          gold_usd_oz?: number | null
+          id?: number
+          recorded_at?: string
+          source?: string | null
+          usd_rate?: number
+        }
+        Relationships: []
+      }
       tickets: {
         Row: {
           created_at: string
