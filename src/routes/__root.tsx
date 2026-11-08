@@ -141,7 +141,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <I18nProvider>
-        <div className="min-h-screen bg-background">
+        <div className="min-h-screen">
           <SiteHeader />
           <Outlet />
           <SiteFooter />
