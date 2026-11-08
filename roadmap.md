@@ -90,3 +90,4 @@
 - [x] Crypto page with OKX live prices + admin add/remove with contract
 - [x] Admin page to record paid physical orders with customer address + phone
 - [ ] /crypto: direct buy with crypto payment method selection
+- [ ] /build page: token/platform/software order form with prices
