@@ -27,6 +27,7 @@ import { Route as AssistantThreadIdRouteImport } from './routes/assistant.$threa
 import { Route as ShippingIdRouteImport } from './routes/shipping.$id'
 import { Route as AuthenticatedBuySkuRouteImport } from './routes/_authenticated/buy.$sku'
 import { Route as AuthenticatedInvoiceIdRouteImport } from './routes/_authenticated/invoice.$id'
+import { Route as ApiPublicRefreshCryptoRouteImport } from './routes/api/public/refresh-crypto'
 import { Route as ApiPublicRefreshPricesRouteImport } from './routes/api/public/refresh-prices'
 import { Route as ApiPublicPayZarinpalRouteImport } from './routes/api/public/pay/zarinpal'
 
@@ -119,6 +120,11 @@ const AuthenticatedInvoiceIdRoute = AuthenticatedInvoiceIdRouteImport.update({
   path: '/invoice/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiPublicRefreshCryptoRoute = ApiPublicRefreshCryptoRouteImport.update({
+  id: '/api/public/refresh-crypto',
+  path: '/api/public/refresh-crypto',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicRefreshPricesRoute = ApiPublicRefreshPricesRouteImport.update({
   id: '/api/public/refresh-prices',
   path: '/api/public/refresh-prices',
@@ -148,6 +154,7 @@ export interface FileRoutesByFullPath {
   '/shipping/$id': typeof ShippingIdRoute
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/invoice/$id': typeof AuthenticatedInvoiceIdRoute
+  '/api/public/refresh-crypto': typeof ApiPublicRefreshCryptoRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
   '/api/public/pay/zarinpal': typeof ApiPublicPayZarinpalRoute
 }
@@ -169,6 +176,7 @@ export interface FileRoutesByTo {
   '/shipping/$id': typeof ShippingIdRoute
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/invoice/$id': typeof AuthenticatedInvoiceIdRoute
+  '/api/public/refresh-crypto': typeof ApiPublicRefreshCryptoRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
   '/api/public/pay/zarinpal': typeof ApiPublicPayZarinpalRoute
 }
@@ -192,6 +200,7 @@ export interface FileRoutesById {
   '/shipping/$id': typeof ShippingIdRoute
   '/_authenticated/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/_authenticated/invoice/$id': typeof AuthenticatedInvoiceIdRoute
+  '/api/public/refresh-crypto': typeof ApiPublicRefreshCryptoRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
   '/api/public/pay/zarinpal': typeof ApiPublicPayZarinpalRoute
 }
@@ -215,6 +224,7 @@ export interface FileRouteTypes {
     | '/shipping/$id'
     | '/buy/$sku'
     | '/invoice/$id'
+    | '/api/public/refresh-crypto'
     | '/api/public/refresh-prices'
     | '/api/public/pay/zarinpal'
   fileRoutesByTo: FileRoutesByTo
@@ -236,6 +246,7 @@ export interface FileRouteTypes {
     | '/shipping/$id'
     | '/buy/$sku'
     | '/invoice/$id'
+    | '/api/public/refresh-crypto'
     | '/api/public/refresh-prices'
     | '/api/public/pay/zarinpal'
   id:
@@ -258,6 +269,7 @@ export interface FileRouteTypes {
     | '/shipping/$id'
     | '/_authenticated/buy/$sku'
     | '/_authenticated/invoice/$id'
+    | '/api/public/refresh-crypto'
     | '/api/public/refresh-prices'
     | '/api/public/pay/zarinpal'
   fileRoutesById: FileRoutesById
@@ -274,6 +286,7 @@ export interface RootRouteChildren {
   ShopRoute: typeof ShopRoute
   ApiCoinChatRoute: typeof ApiCoinChatRoute
   ShippingIdRoute: typeof ShippingIdRoute
+  ApiPublicRefreshCryptoRoute: typeof ApiPublicRefreshCryptoRoute
   ApiPublicRefreshPricesRoute: typeof ApiPublicRefreshPricesRoute
   ApiPublicPayZarinpalRoute: typeof ApiPublicPayZarinpalRoute
 }
@@ -406,6 +419,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInvoiceIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/refresh-crypto': {
+      id: '/api/public/refresh-crypto'
+      path: '/api/public/refresh-crypto'
+      fullPath: '/api/public/refresh-crypto'
+      preLoaderRoute: typeof ApiPublicRefreshCryptoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/refresh-prices': {
       id: '/api/public/refresh-prices'
       path: '/api/public/refresh-prices'
@@ -468,6 +488,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShopRoute: ShopRoute,
   ApiCoinChatRoute: ApiCoinChatRoute,
   ShippingIdRoute: ShippingIdRoute,
+  ApiPublicRefreshCryptoRoute: ApiPublicRefreshCryptoRoute,
   ApiPublicRefreshPricesRoute: ApiPublicRefreshPricesRoute,
   ApiPublicPayZarinpalRoute: ApiPublicPayZarinpalRoute,
 }
