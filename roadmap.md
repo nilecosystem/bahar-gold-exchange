@@ -83,3 +83,4 @@
 - [ ] Confirm /app page and installed app show the midnight+champagne theme
 - [x] Admin-editable KYC level definitions (kyc_levels table + editor in admin KYC tab)
 - [x] Realistic photos for physical products (banknotes, coins, bars)
+- [ ] Connect real payment of each order to admin panel/invoice (needs a real gateway account)
