@@ -47,9 +47,9 @@
 - [x] Split coins: new design (Emami) vs old design (Bahar Azadi)
 - [ ] Real photos + real stock for coins/bars (blocked: need user's real photos and stock counts)
 - [ ] Real photos for gift cards / AI licenses / software (blocked: need user's photos)
-- [ ] Per-country shipping detail page linked from shipping section
+- [x] Per-country shipping detail page linked from shipping section
 - [ ] Currency (USD/AED/GBP/EUR) real products — blocked: needs real stock/photos/licence from user
-- [ ] Test purchase + invoice + order page, then delete
-- [ ] Publish + sitemap
+- [x] Test purchase + invoice + order page, then delete
+- [ ] Publish + sitemap — blocked: publish was declined
 - [ ] Real shipping countries/costs — blocked: needs user's real carrier rates
 - [ ] Real coin/bar photos — blocked: needs user's photos
