@@ -72,3 +72,5 @@
 - [ ] Welcome email to every new signup, text editable in admin panel
 - [x] Review theme and propose options for user to choose
 - [x] Place uploaded logo in header, footer, favicon and app icons
+- [ ] Replace product placeholder images with real brand images from the web
+- [ ] Redesign /app landing page to look distinct from store pages
