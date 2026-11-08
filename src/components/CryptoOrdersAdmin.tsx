@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
+import { CryptoSellsAdmin } from "@/components/CryptoSellsAdmin";
 import { useI18n } from "@/lib/i18n";
 
 export function CryptoOrdersAdmin() {
@@ -18,6 +19,7 @@ export function CryptoOrdersAdmin() {
 
   return (
     <div className="space-y-8">
+      <CryptoSellsAdmin />
       <section>
         <h3 className="mb-3 font-bold">{t("admCryptoOrders")}</h3>
         {orders.length === 0 && <p className="text-sm text-muted-foreground">—</p>}
