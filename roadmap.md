@@ -94,5 +94,5 @@
 - [x] Admin: crypto buy order stepper (payment, tx, send)
 - [ ] Email domain + invoice/welcome emails (needs user domain)
 - [x] Dev service prices editable in admin
-- [ ] Real crypto payment method with user's wallet (waiting on wallet address/network)
+- [x] Real crypto payment methods with user wallets
 - [x] /invest: staking/farming/LP v3/v2 plans (OKX staking seeded inactive), admin CRUD, requests
