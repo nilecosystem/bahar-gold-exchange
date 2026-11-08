@@ -53,3 +53,10 @@ export function deliveryEstimate(
   if (!zone) return null;
   return capital ? { min: zone.capital_min, max: zone.capital_max } : { min: zone.other_min, max: zone.other_max };
 }
+
+/** sku → official USD price, for showing dollar prices beside toman. */
+export const usdPricesQuery = queryOptions({
+  queryKey: ["usd-prices"],
+  queryFn: async () => Object.fromEntries(((await supabase.from("products").select("sku, price_usd").not("price_usd", "is", null)).data ?? []).map((r) => [r.sku, Number(r.price_usd)])) as Record<string, number>,
+});
+export const useUsdPrices = () => useQuery(usdPricesQuery).data ?? {};
