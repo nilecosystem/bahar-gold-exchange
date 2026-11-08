@@ -291,9 +291,13 @@ export type Database = {
           postal_code: string | null
           province: string | null
           qty: number
+          ship_name: string | null
+          ship_phone: string | null
+          shipped_at: string | null
           sku: string
           status: Database["public"]["Enums"]["order_status"]
           total: number
+          tracking_code: string | null
           unit_price: number
           user_id: string
         }
@@ -316,9 +320,13 @@ export type Database = {
           postal_code?: string | null
           province?: string | null
           qty: number
+          ship_name?: string | null
+          ship_phone?: string | null
+          shipped_at?: string | null
           sku: string
           status?: Database["public"]["Enums"]["order_status"]
           total: number
+          tracking_code?: string | null
           unit_price: number
           user_id: string
         }
@@ -341,9 +349,13 @@ export type Database = {
           postal_code?: string | null
           province?: string | null
           qty?: number
+          ship_name?: string | null
+          ship_phone?: string | null
+          shipped_at?: string | null
           sku?: string
           status?: Database["public"]["Enums"]["order_status"]
           total?: number
+          tracking_code?: string | null
           unit_price?: number
           user_id?: string
         }
