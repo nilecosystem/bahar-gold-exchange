@@ -62,6 +62,7 @@ function Orders() {
                 ? `${t("deliveryPost")} · ${o.province} – ${o.city} · ${t("eta")}: ${formatMoney(o.eta_min, lang)}–${formatMoney(o.eta_max, lang)} ${t("days")}`
                 : b ? (lang === "fa" ? b.fa : b.en) : o.branch} · {formatDate(o.created_at, lang)}</p>
               {o.invoices?.id && <Link to="/invoice/$id" params={{ id: o.invoices.id }} className="mt-2 inline-block text-sm text-primary underline">{t("viewInvoice")}</Link>}
+              {o.tracking_code && <p className="mt-2 text-xs">{t("trackingCode")}: <b dir="ltr">{o.tracking_code}</b></p>}
               <Track status={o.status} invoiced={!!o.invoices?.id} />
               {o.paid_amount != null && <p className="mt-2 text-xs text-muted-foreground">{t("paidAmount")}: <b className="text-foreground">{formatMoney(o.paid_amount, lang)} {t("toman")}</b>{o.pay_ref && <> · {t("payRef")}: <span dir="ltr">{o.pay_ref}</span></>}</p>}
               {o.status === "pending_payment" && (
