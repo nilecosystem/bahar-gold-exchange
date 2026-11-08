@@ -74,3 +74,5 @@
 - [x] Place uploaded logo in header, footer, favicon and app icons
 - [ ] Replace product placeholder images with real brand images from the web
 - [ ] Redesign /app landing page to look distinct from store pages
+- [ ] Admin: manage user KYC levels (view/change/approve)
+- [ ] Admin: add payment methods incl. card-to-card and crypto wallets (USDT/USDC/EURT) shown to customer at checkout
