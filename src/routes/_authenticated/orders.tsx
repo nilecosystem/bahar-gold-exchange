@@ -7,7 +7,7 @@ import { formatDate, formatMoney, useI18n, type DictKey } from "@/lib/i18n";
 import { BRANCHES } from "@/lib/prices";
 
 export const Route = createFileRoute("/_authenticated/orders")({
-  head: () => storePageHead("سفارش‌های من", "پیگیری سفارش سکه، وضعیت پرداخت و تحویل حضوری در Nilusdt."),
+  head: () => storePageHead("سفارش‌های من", "پیگیری سفارش سکه، وضعیت پرداخت و تحویل حضوری در NileUSDT."),
   component: Orders,
 });
 

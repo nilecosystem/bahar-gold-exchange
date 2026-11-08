@@ -4,12 +4,12 @@ import { CoinChat } from "@/components/CoinChat";
 export const Route = createFileRoute("/assistant/$threadId")({
   head: () => ({
     meta: [
-      { title: "گفت‌وگو با دستیار سکه | Nilusdt" },
+      { title: "گفت‌وگو با دستیار سکه | NileUSDT" },
       {
         name: "description",
-        content: "پاسخ روشن به پرسش‌های خرید سکه و روش تحویل فروشگاه Nilusdt.",
+        content: "پاسخ روشن به پرسش‌های خرید سکه و روش تحویل فروشگاه NileUSDT.",
       },
-      { property: "og:title", content: "گفت‌وگو با دستیار Nilusdt" },
+      { property: "og:title", content: "گفت‌وگو با دستیار NileUSDT" },
       {
         property: "og:description",
         content: "پرسش درباره سکه‌ها و تحویل حضوری با دستیار فروشگاه.",
