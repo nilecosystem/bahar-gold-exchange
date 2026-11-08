@@ -4,8 +4,8 @@ export type NewsItem = { title: string; link: string; source: string; date: stri
 
 const FEEDS: Record<NewsItem["topic"], { fa: string; en: string }> = {
   crypto: { fa: "بیت کوین", en: "crypto bitcoin market" },
-  gold: { fa: "قیمت طلا", en: "gold price market" },
-  fx: { fa: "قیمت دلار", en: "forex dollar euro market" },
+  gold: { fa: "قیمت طلا", en: "gold price" },
+  fx: { fa: "قیمت دلار", en: "dollar euro forex" },
 };
 
 let cache: { at: number; key: string; items: NewsItem[] } | null = null;
@@ -33,7 +33,7 @@ export const getMarketNews = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     if (cache && cache.key === data.lang && Date.now() - cache.at < 30 * 60_000) return cache.items;
     try {
-      const all = await Promise.all((["crypto", "gold", "fx"] as const).map((t) => fetchTopic(t, data.lang).catch(() => [])));
+      const all = await Promise.all((["crypto", "gold", "fx"] as const).map((t) => fetchTopic(t, "en").catch(() => [])));
       const items = all.flat();
       if (items.length) cache = { at: Date.now(), key: data.lang, items };
       return items;
