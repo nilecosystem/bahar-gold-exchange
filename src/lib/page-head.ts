@@ -1,9 +1,9 @@
 export function storePageHead(title: string, description: string) {
   return {
     meta: [
-      { title: `${title} | NileUSDT` },
+      { title: `${title} | NilUSDT` },
       { name: "description", content: description },
-      { property: "og:title", content: `${title} | NileUSDT` },
+      { property: "og:title", content: `${title} | NilUSDT` },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

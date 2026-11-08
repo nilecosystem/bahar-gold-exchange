@@ -11,7 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { formatDate, useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/_authenticated/support")({
-  head: () => storePageHead("پشتیبانی", "ارسال درخواست و پیگیری پاسخ پشتیبانی فروشگاه NileUSDT."),
+  head: () => storePageHead("پشتیبانی", "ارسال درخواست و پیگیری پاسخ پشتیبانی فروشگاه NilUSDT."),
   component: Support,
 });
 

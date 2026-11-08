@@ -6,9 +6,9 @@ import { useI18n } from "@/lib/i18n";
 export const Route = createFileRoute("/assistant")({
   head: () => ({
     meta: [
-      { title: "دستیار سکه و تحویل | NileUSDT" },
+      { title: "دستیار سکه و تحویل | NilUSDT" },
       { name: "description", content: "پرسش درباره سکه‌های بهار آزادی، احراز هویت و تحویل حضوری." },
-      { property: "og:title", content: "دستیار NileUSDT" },
+      { property: "og:title", content: "دستیار NilUSDT" },
       {
         property: "og:description",
         content: "پاسخ به پرسش‌های سکه و تحویل بر اساس اطلاعات فروشگاه.",
