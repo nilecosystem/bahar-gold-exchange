@@ -1,8 +1,16 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { supabase } from "@/integrations/supabase/client";
 
 export type Lang = "fa" | "en";
 
 const dict = {
+  footerAbout: { fa: "نیلی استور؛ اولین فروشگاه عرضه جنس‌های خارجی در ایران و ارسال محصولات ایرانی به سراسر دنیا.", en: "Nili Store — bringing foreign goods to Iran and Iranian products to the world." },
+  footerContact: { fa: "پشتیبانی: از بخش «پشتیبانی» در حساب کاربری", en: "Support: use the Support section in your account" },
+  footerCopyright: { fa: "© نیلی استور. همه حقوق محفوظ است.", en: "© Nili Store. All rights reserved." },
+  admSiteText: { fa: "متن‌های سایت", en: "Site texts" },
+  siteTextHint: { fa: "هر متنی از هدر، فوتر، منو و صفحات را جست‌وجو و تغییر دهید. خالی گذاشتن یعنی استفاده از متن پیش‌فرض.", en: "Search and change any text in the header, footer, menu and pages. Leave empty to use the default." },
+  search: { fa: "جست‌وجو", en: "Search" },
+  reset: { fa: "پیش‌فرض", en: "Reset" },
   ratesDaily: { fa: "نمودار روزانه نرخ دلار به تومان", en: "Daily USD to toman chart" },
   ratesProducts: { fa: "قیمت محصولات با نرخ فعلی", en: "Product prices at the current rate" },
   reviewOrder: { fa: "بررسی و ادامه پرداخت", en: "Review and continue" },
@@ -378,6 +386,7 @@ const dict = {
 } as const;
 
 export type DictKey = keyof typeof dict;
+export const defaultTexts = dict as Record<DictKey, { fa: string; en: string }>;
 export const hasKey = (k: string): k is DictKey => k in dict;
 
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: DictKey) => string };
@@ -397,7 +406,14 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     setLangState(l);
     window.localStorage.setItem("lang", l);
   };
-  const t = (k: DictKey) => dict[k][lang];
+  const [over, setOver] = useState<Record<string, { fa: string | null; en: string | null }>>({});
+  useEffect(() => {
+    const load = () => supabase.from("site_content").select("key, fa, en").then(({ data }) => setOver(Object.fromEntries((data ?? []).map((r) => [r.key, r]))));
+    load();
+    window.addEventListener("site-content-changed", load);
+    return () => window.removeEventListener("site-content-changed", load);
+  }, []);
+  const t = (k: DictKey) => over[k]?.[lang] || dict[k][lang];
   return <I18nContext.Provider value={{ lang, setLang, t }}>{children}</I18nContext.Provider>;
 }
 

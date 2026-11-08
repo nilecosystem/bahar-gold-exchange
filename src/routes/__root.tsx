@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { I18nProvider } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -142,6 +143,7 @@ function RootComponent() {
         <div className="min-h-screen bg-background">
           <SiteHeader />
           <Outlet />
+          <SiteFooter />
         </div>
         <Toaster richColors position="top-center" />
       </I18nProvider>
