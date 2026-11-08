@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { useI18n } from "@/lib/i18n";
+import { KycLadder } from "@/components/KycLadder";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -25,6 +26,9 @@ export const Route = createFileRoute("/auth")({
 function AuthPage() {
   const { t } = useI18n();
   const navigate = useNavigate();
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => { if (data.session) navigate({ to: "/account" }); });
+  }, [navigate]);
   const [mode, setMode] = useState<"in" | "up">("in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -39,7 +43,7 @@ function AuthPage() {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       setBusy(false);
       if (error) { toast.error(error.message); return; }
-      navigate({ to: "/" });
+      navigate({ to: "/account" });
     } else {
       const { data, error } = await supabase.auth.signUp({
         email,
@@ -54,10 +58,10 @@ function AuthPage() {
   };
 
   const google = async () => {
-    const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
+    const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: `${window.location.origin}/auth` });
     if (r.error) { toast.error(String(r.error.message ?? r.error)); return; }
     if (r.redirected) return;
-    navigate({ to: "/" });
+    navigate({ to: "/account" });
   };
 
   return (
@@ -83,6 +87,7 @@ function AuthPage() {
           <button type="button" className="mt-4 w-full text-sm text-primary" onClick={() => setMode(mode === "in" ? "up" : "in")}>
             {mode === "in" ? t("noAccount") : t("haveAccount")}
           </button>
+          {mode === "up" && <div className="mt-6 space-y-2"><p className="text-xs text-muted-foreground">{t("levelsOnSignup")}</p><KycLadder /></div>}
         </>
       )}
     </main>

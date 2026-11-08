@@ -141,6 +141,10 @@ const dict = {
   nationalId: { fa: "کد ملی", en: "National ID" },
   cardNumber: { fa: "شماره کارت بانکی", en: "Bank card number" },
   submitKyc: { fa: "ارسال برای بررسی", en: "Submit for review" },
+  levelReached: { fa: "✓ دریافت شده", en: "✓ Reached" },
+  levelNext: { fa: "مرحلهٔ بعدی شما", en: "Your next step" },
+  levelsOnSignup: { fa: "پس از ثبت‌نام، از سطح پایه شروع می‌کنید و با تکمیل مدارک به سطوح بالاتر می‌رسید:", en: "After signing up you start at the base level and move up by completing documents:" },
+  yourLevelNow: { fa: "سطح فعلی شما", en: "Your current level" },
   kycTitle: { fa: "احراز هویت", en: "Identity check" },
   kycHelp: {
     fa: "برای خرید باید هویت شما تأیید شود. شماره موبایل و کارت بانکی باید به نام خود شما باشد.",
