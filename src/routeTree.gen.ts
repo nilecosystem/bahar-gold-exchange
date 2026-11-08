@@ -28,6 +28,7 @@ import { Route as ShippingIdRouteImport } from './routes/shipping.$id'
 import { Route as AuthenticatedBuySkuRouteImport } from './routes/_authenticated/buy.$sku'
 import { Route as AuthenticatedInvoiceIdRouteImport } from './routes/_authenticated/invoice.$id'
 import { Route as ApiPublicRefreshPricesRouteImport } from './routes/api/public/refresh-prices'
+import { Route as ApiPublicPayZarinpalRouteImport } from './routes/api/public/pay/zarinpal'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -123,6 +124,11 @@ const ApiPublicRefreshPricesRoute = ApiPublicRefreshPricesRouteImport.update({
   path: '/api/public/refresh-prices',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPayZarinpalRoute = ApiPublicPayZarinpalRouteImport.update({
+  id: '/api/public/pay/zarinpal',
+  path: '/api/public/pay/zarinpal',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -143,6 +149,7 @@ export interface FileRoutesByFullPath {
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/invoice/$id': typeof AuthenticatedInvoiceIdRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
+  '/api/public/pay/zarinpal': typeof ApiPublicPayZarinpalRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -163,6 +170,7 @@ export interface FileRoutesByTo {
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/invoice/$id': typeof AuthenticatedInvoiceIdRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
+  '/api/public/pay/zarinpal': typeof ApiPublicPayZarinpalRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -185,6 +193,7 @@ export interface FileRoutesById {
   '/_authenticated/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/_authenticated/invoice/$id': typeof AuthenticatedInvoiceIdRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
+  '/api/public/pay/zarinpal': typeof ApiPublicPayZarinpalRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -207,6 +216,7 @@ export interface FileRouteTypes {
     | '/buy/$sku'
     | '/invoice/$id'
     | '/api/public/refresh-prices'
+    | '/api/public/pay/zarinpal'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -227,6 +237,7 @@ export interface FileRouteTypes {
     | '/buy/$sku'
     | '/invoice/$id'
     | '/api/public/refresh-prices'
+    | '/api/public/pay/zarinpal'
   id:
     | '__root__'
     | '/'
@@ -248,6 +259,7 @@ export interface FileRouteTypes {
     | '/_authenticated/buy/$sku'
     | '/_authenticated/invoice/$id'
     | '/api/public/refresh-prices'
+    | '/api/public/pay/zarinpal'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -263,6 +275,7 @@ export interface RootRouteChildren {
   ApiCoinChatRoute: typeof ApiCoinChatRoute
   ShippingIdRoute: typeof ShippingIdRoute
   ApiPublicRefreshPricesRoute: typeof ApiPublicRefreshPricesRoute
+  ApiPublicPayZarinpalRoute: typeof ApiPublicPayZarinpalRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -400,6 +413,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicRefreshPricesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/pay/zarinpal': {
+      id: '/api/public/pay/zarinpal'
+      path: '/api/public/pay/zarinpal'
+      fullPath: '/api/public/pay/zarinpal'
+      preLoaderRoute: typeof ApiPublicPayZarinpalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -449,6 +469,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCoinChatRoute: ApiCoinChatRoute,
   ShippingIdRoute: ShippingIdRoute,
   ApiPublicRefreshPricesRoute: ApiPublicRefreshPricesRoute,
+  ApiPublicPayZarinpalRoute: ApiPublicPayZarinpalRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
