@@ -3,6 +3,7 @@ import { Languages } from "lucide-react";
 import emblem from "@/assets/nili-emblem.webp";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
+import { MenuLink, useMenu } from "@/lib/menu";
 import { useIsAdmin, useUser } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -11,6 +12,7 @@ export function SiteHeader() {
   const { user } = useUser();
   const isAdmin = useIsAdmin(user?.id);
   const navigate = useNavigate();
+  const menu = useMenu("header");
   const linkCls = "rounded-md px-2 py-1 text-sm text-muted-foreground hover:text-foreground";
   const active = { className: "rounded-md px-2 py-1 text-sm text-primary font-semibold" };
 
@@ -22,12 +24,7 @@ export function SiteHeader() {
           <span>{t("brand")}</span>
         </Link>
         <nav className="hidden flex-1 items-center gap-1 md:flex">
-          <Link to="/" className={linkCls} activeProps={active} activeOptions={{ exact: true }}>{t("navPrices")}</Link>
-          <Link to="/gold" className={linkCls} activeProps={active}>{t("navGold")}</Link>
-          <Link to="/shop" className={linkCls} activeProps={active}>{t("navShop")}</Link>
-          <Link to="/rates" className={linkCls} activeProps={active}>{t("navRates")}</Link>
-          <Link to="/rules" className={linkCls} activeProps={active}>{t("navRules")}</Link>
-          <Link to="/assistant" className={linkCls} activeProps={active}>{t("assistant")}</Link>
+          {menu.map((m) => <MenuLink key={m.id} item={m} className={linkCls} activeClassName={active.className} />)}
           {user && (
             <>
               <Link to="/orders" className={linkCls} activeProps={active}>{t("navOrders")}</Link>
@@ -51,11 +48,7 @@ export function SiteHeader() {
         </div>
       </div>
       <nav className="flex gap-1 overflow-x-auto border-t border-border px-3 py-2 md:hidden">
-          <Link to="/" className={linkCls} activeProps={active} activeOptions={{ exact: true }}>{t("navPrices")}</Link>
-          <Link to="/gold" className={linkCls} activeProps={active}>{t("navGold")}</Link>
-          <Link to="/shop" className={linkCls} activeProps={active}>{t("navShop")}</Link>
-          <Link to="/rates" className={linkCls} activeProps={active}>{t("navRates")}</Link>
-          <Link to="/rules" className={linkCls} activeProps={active}>{t("navRules")}</Link>
+          {menu.map((m) => <MenuLink key={m.id} item={m} className={linkCls} activeClassName={active.className} />)}
           {user && (<>
           <Link to="/orders" className={linkCls} activeProps={active}>{t("navOrders")}</Link>
           <Link to="/account" className={linkCls} activeProps={active}>{t("navAccount")}</Link>

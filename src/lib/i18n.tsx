@@ -4,6 +4,13 @@ import { supabase } from "@/integrations/supabase/client";
 export type Lang = "fa" | "en";
 
 const dict = {
+  admMenu: { fa: "منوهای سایت", en: "Site menus" },
+  menuHint: { fa: "پیوندهای منوی بالا و فوتر را اضافه، حذف، مرتب یا پنهان کنید. مسیر داخلی مثل /shop یا آدرس کامل https://", en: "Add, remove, reorder or hide header and footer links. Use an internal path like /shop or a full https:// URL." },
+  menuHeader: { fa: "منوی بالا", en: "Header menu" },
+  menuFooter: { fa: "منوی فوتر", en: "Footer menu" },
+  menuLink: { fa: "مسیر یا آدرس", en: "Path or URL" },
+  menuAdd: { fa: "افزودن پیوند", en: "Add link" },
+  invalidMenu: { fa: "عنوان و مسیر معتبر (/... یا https://...) وارد کنید", en: "Enter labels and a valid path (/... or https://...)" },
   footerAbout: { fa: "نیلی استور؛ اولین فروشگاه عرضه جنس‌های خارجی در ایران و ارسال محصولات ایرانی به سراسر دنیا.", en: "Nili Store — bringing foreign goods to Iran and Iranian products to the world." },
   footerContact: { fa: "پشتیبانی: از بخش «پشتیبانی» در حساب کاربری", en: "Support: use the Support section in your account" },
   footerCopyright: { fa: "© نیلی استور. همه حقوق محفوظ است.", en: "© Nili Store. All rights reserved." },
