@@ -132,6 +132,8 @@ const dict = {
   salesOpen: { fa: "فروش باز است", en: "Sales open" },
   save: { fa: "ذخیره", en: "Save" },
   premium: { fa: "اجرت ضرب (تومان)", en: "Minting premium (Toman)" },
+  priceUsd: { fa: "قیمت دلاری رسمی (USD)", en: "Official USD price" },
+  priceUsdHint: { fa: "قیمت تومانی = قیمت دلاری × (نرخ دلار + ۲۰٬۰۰۰ تومان)", en: "Toman price = USD price × (USD rate + 20,000 toman)" },
   fixedPrice: { fa: "قیمت ثابت (تومان)", en: "Fixed price (Toman)" },
   fixedPriceHint: { fa: "برای محصولات مجازی؛ اگر پر شود وزن و عیار لازم نیست", en: "For digital products; when set, weight and fineness are not needed" },
   approve: { fa: "تأیید", en: "Approve" },

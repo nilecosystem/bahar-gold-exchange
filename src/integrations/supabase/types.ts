@@ -334,6 +334,7 @@ export type Database = {
           name_en: string
           name_fa: string
           premium: number
+          price_usd: number | null
           sku: string
           sort: number
           stock: number
@@ -351,6 +352,7 @@ export type Database = {
           name_en: string
           name_fa: string
           premium?: number
+          price_usd?: number | null
           sku: string
           sort?: number
           stock?: number
@@ -368,6 +370,7 @@ export type Database = {
           name_en?: string
           name_fa?: string
           premium?: number
+          price_usd?: number | null
           sku?: string
           sort?: number
           stock?: number

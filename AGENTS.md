@@ -40,3 +40,4 @@ use the editor.
 - Payment gateway credentials live in `payment_gateways` with admin-only RLS; payment eligibility (enabled method + KYC level) is enforced inside `place_order()`.
 - Invoices are created only via the admin-only `issue_invoice()` function for paid orders; numbering comes from a DB sequence.
 - Non-gold products use `products.fixed_price` (toman); `current_prices()` returns it instead of the gold formula, so pricing stays database-owned.
+- USD-priced products: toman = price_usd × (usd_rate + 20000), computed in current_prices().
