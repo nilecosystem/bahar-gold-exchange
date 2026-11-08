@@ -17,6 +17,7 @@ import { useIsAdmin } from "@/lib/auth";
 import { formatDate, formatMoney, useI18n, type DictKey } from "@/lib/i18n";
 import { draftListing } from "@/lib/listing.functions";
 import { InstallApp } from "@/components/InstallApp";
+import { ShippingAdmin } from "@/components/ShippingAdmin";
 import { categoryGroup, groupLabels, storefrontGroups, type StorefrontGroup } from "@/lib/storefront";
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -39,6 +40,7 @@ function Admin() {
           <TabsTrigger value="market">{t("admMarket")}</TabsTrigger>
           <TabsTrigger value="payments">{t("admPayments")}</TabsTrigger>
           <TabsTrigger value="delivery">{t("admDelivery")}</TabsTrigger>
+          <TabsTrigger value="shipping">{t("admShipping")}</TabsTrigger>
           <TabsTrigger value="kyc">{t("admKyc")}</TabsTrigger>
           <TabsTrigger value="tickets">{t("admTickets")}</TabsTrigger>
         </TabsList>
@@ -47,6 +49,7 @@ function Admin() {
         <TabsContent value="market"><AnnouncementAdmin /><MarketAdmin /></TabsContent>
         <TabsContent value="payments"><PaymentsAdmin /></TabsContent>
         <TabsContent value="delivery"><DeliveryAdmin /></TabsContent>
+        <TabsContent value="shipping"><ShippingAdmin /></TabsContent>
         <TabsContent value="kyc"><KycAdmin /></TabsContent>
         <TabsContent value="tickets"><TicketsAdmin /></TabsContent>
       </Tabs>
