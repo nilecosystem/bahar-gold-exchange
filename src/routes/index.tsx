@@ -122,7 +122,9 @@ function StoreHome() {
                     {p.image_url && <img src={p.image_url} alt={lang === "fa" ? p.name_fa : p.name_en} className="aspect-square w-full object-cover" loading="lazy" />}
                     <div className="p-3">
                       <h3 className="text-sm font-semibold">{lang === "fa" ? p.name_fa : p.name_en}</h3>
-                      <p className="tabular mt-1 text-sm font-bold text-primary">{formatMoney(p.buy_price, lang)} {t("toman")}</p>
+                      {p.stock > 0 && Number(p.buy_price) > 0
+                        ? <p className="tabular mt-1 text-sm font-bold text-primary">{formatMoney(p.buy_price, lang)} {t("toman")}</p>
+                        : <p className="mt-1 inline-block rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">{t("catPending")}</p>}
                     </div>
                   </Link>
                 ))}
