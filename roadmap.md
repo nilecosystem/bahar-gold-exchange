@@ -62,5 +62,6 @@
 - [x] Placeholder images + labels verified
 - [x] Daily USD chart + product price table on /rates
 - [x] Added today's list prices for Gemini, Runway, Descript, Suno, Lovable, Replit, M365, Workspace, Dropbox, Acrobat
-- [ ] Logo — waiting for user to pick option
+- [x] Logo placed (n with arrow)
 - [ ] Real product photos — blocked: user uploads in admin
+- [x] Admin site-text editor + footer

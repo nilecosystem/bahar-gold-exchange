@@ -1,0 +1,72 @@
+import { useEffect, useMemo, useState } from "react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { supabase } from "@/integrations/supabase/client";
+import { defaultTexts, useI18n, type DictKey } from "@/lib/i18n";
+
+type Row = { fa: string; en: string };
+
+export function SiteTextAdmin() {
+  const { t } = useI18n();
+  const [q, setQ] = useState("footer");
+  const [saved, setSaved] = useState<Record<string, Row>>({});
+  const [draft, setDraft] = useState<Record<string, Row>>({});
+
+  const load = async () => {
+    const { data } = await supabase.from("site_content").select("key, fa, en");
+    setSaved(Object.fromEntries((data ?? []).map((r) => [r.key, { fa: r.fa ?? "", en: r.en ?? "" }])));
+  };
+  useEffect(() => { load(); }, []);
+
+  const keys = useMemo(() => {
+    const s = q.trim().toLowerCase();
+    return (Object.keys(defaultTexts) as DictKey[]).filter((k) => {
+      if (!s) return true;
+      const d = defaultTexts[k];
+      return k.toLowerCase().includes(s) || d.fa.includes(q.trim()) || d.en.toLowerCase().includes(s) || saved[k]?.fa.includes(q.trim());
+    }).slice(0, 40);
+  }, [q, saved]);
+
+  const val = (k: DictKey) => draft[k] ?? saved[k] ?? { fa: "", en: "" };
+  const set = (k: DictKey, patch: Partial<Row>) => setDraft({ ...draft, [k]: { ...val(k), ...patch } });
+  const changed = () => window.dispatchEvent(new Event("site-content-changed"));
+
+  const save = async (k: DictKey) => {
+    const v = val(k);
+    const { error } = await supabase.from("site_content").upsert({ key: k, fa: v.fa.trim() || null, en: v.en.trim() || null, updated_at: new Date().toISOString() });
+    if (error) { toast.error(t("genericError")); return; }
+    toast.success(t("saved")); await load(); changed();
+    const { [k]: _, ...rest } = draft; setDraft(rest);
+  };
+  const reset = async (k: DictKey) => {
+    const { error } = await supabase.from("site_content").delete().eq("key", k);
+    if (error) { toast.error(t("genericError")); return; }
+    const { [k]: _, ...rest } = draft; setDraft(rest);
+    await load(); changed();
+  };
+
+  return (
+    <section className="space-y-4 rounded-xl border border-border bg-card p-5">
+      <h2 className="text-lg font-semibold">{t("admSiteText")}</h2>
+      <p className="text-sm text-muted-foreground">{t("siteTextHint")}</p>
+      <Input placeholder={t("search")} value={q} onChange={(e) => setQ(e.target.value)} />
+      <div className="space-y-3">
+        {keys.map((k) => (
+          <div key={k} className="space-y-2 rounded-lg border border-border p-3">
+            <p className="text-xs text-muted-foreground">{defaultTexts[k].fa} · <span dir="ltr">{defaultTexts[k].en}</span>{saved[k] && <span className="ms-2 rounded bg-primary/15 px-1 text-primary">✓</span>}</p>
+            <div className="grid gap-2 sm:grid-cols-2">
+              <Textarea rows={2} placeholder={defaultTexts[k].fa} value={val(k).fa} onChange={(e) => set(k, { fa: e.target.value })} />
+              <Textarea rows={2} dir="ltr" placeholder={defaultTexts[k].en} value={val(k).en} onChange={(e) => set(k, { en: e.target.value })} />
+            </div>
+            <div className="flex gap-2">
+              <Button size="sm" variant="gold" onClick={() => save(k)}>{t("save")}</Button>
+              {saved[k] && <Button size="sm" variant="outline" onClick={() => reset(k)}>{t("reset")}</Button>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

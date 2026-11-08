@@ -13,6 +13,7 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DELIVERY, VALIDITY } from "@/lib/digital-terms";
+import { SiteTextAdmin } from "@/components/SiteTextAdmin";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsAdmin } from "@/lib/auth";
 import { formatDate, formatMoney, useI18n, type DictKey } from "@/lib/i18n";
@@ -37,6 +38,7 @@ function Admin() {
       <Tabs defaultValue="orders">
         <TabsList className="flex h-auto flex-wrap">
           <TabsTrigger value="orders">{t("admOrders")}</TabsTrigger>
+          <TabsTrigger value="sitetext">{t("admSiteText")}</TabsTrigger>
           <TabsTrigger value="catalog">{t("admProducts")}</TabsTrigger>
           <TabsTrigger value="market">{t("admMarket")}</TabsTrigger>
           <TabsTrigger value="payments">{t("admPayments")}</TabsTrigger>
@@ -51,6 +53,7 @@ function Admin() {
         <TabsContent value="payments"><PaymentsAdmin /></TabsContent>
         <TabsContent value="delivery"><DeliveryAdmin /></TabsContent>
         <TabsContent value="shipping"><ShippingAdmin /></TabsContent>
+        <TabsContent value="sitetext"><SiteTextAdmin /></TabsContent>
         <TabsContent value="kyc"><KycAdmin /></TabsContent>
         <TabsContent value="tickets"><TicketsAdmin /></TabsContent>
       </Tabs>

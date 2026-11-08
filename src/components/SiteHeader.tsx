@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Coins, Languages } from "lucide-react";
+import { Languages } from "lucide-react";
+import emblem from "@/assets/nili-emblem.webp";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import { useIsAdmin, useUser } from "@/lib/auth";
@@ -17,7 +18,7 @@ export function SiteHeader() {
     <header className="site-header sticky top-0 z-40 border-b border-primary/25 bg-background/80 shadow-gold backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
         <Link to="/" className="flex items-center gap-2 font-bold text-primary">
-          <Coins className="size-6" />
+          <img src={emblem} alt="" width={32} height={32} className="size-8 rounded-lg" />
           <span>{t("brand")}</span>
         </Link>
         <nav className="hidden flex-1 items-center gap-1 md:flex">
