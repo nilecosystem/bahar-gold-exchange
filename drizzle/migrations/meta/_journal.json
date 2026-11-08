@@ -71,6 +71,13 @@
       "when": 1794167326411,
       "tag": "0009_usd_priced_products",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1794167589182,
+      "tag": "0010_usd_rate_history",
+      "breakpoints": true
     }
   ]
 }
