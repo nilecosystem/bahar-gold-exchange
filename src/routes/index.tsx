@@ -12,9 +12,9 @@ import { categoryGroup, groupLabels, storefrontSections } from "@/lib/storefront
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "نیلی استور | Nili Store" },
+      { title: "Nilusdt | Nilusdt" },
       { name: "description", content: "اولین فروشگاه با قابلیت عرضه جنس‌های خارجی در ایران و ارائه محصولات ایرانی به اقصی نقاط دنیا." },
-      { property: "og:title", content: "نیلی استور | Nili Store" },
+      { property: "og:title", content: "Nilusdt | Nilusdt" },
       { property: "og:description", content: "عرضه جنس‌های خارجی در ایران و محصولات ایرانی به سراسر دنیا." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

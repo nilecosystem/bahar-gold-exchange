@@ -67,4 +67,4 @@
 - [x] Admin site-text editor + footer
 - [x] Theme chosen: keep navy+gold
 - [x] E2E admin text edit verified (test texts reverted)
-- [ ] Rename brand Nili → Nilusdt
+- [x] Brand renamed to Nilusdt (invoice numbers keep NILI- prefix)

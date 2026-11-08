@@ -4,7 +4,7 @@ import { useI18n } from "@/lib/i18n";
 import { DELIVERY, VALIDITY } from "@/lib/digital-terms";
 
 export const Route = createFileRoute("/rules")({
-  head: () => storePageHead("قوانین فروش محصولات دیجیتال", "شرایط خرید، مدت اعتبار، روش تحویل، بازگشت وجه، اصالت و شفافیت قیمت در نیلی استور."),
+  head: () => storePageHead("قوانین فروش محصولات دیجیتال", "شرایط خرید، مدت اعتبار، روش تحویل، بازگشت وجه، اصالت و شفافیت قیمت در Nilusdt."),
   component: Rules,
 });
 
@@ -39,7 +39,7 @@ function Rules() {
   const secs = lang === "fa" ? fa : en;
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="mb-6 text-2xl font-bold text-primary">{lang === "fa" ? "قوانین فروش محصولات دیجیتال NILE STORE" : "NILE STORE digital product sales rules"}</h1>
+      <h1 className="mb-6 text-2xl font-bold text-primary">{lang === "fa" ? "قوانین فروش محصولات دیجیتال NILUSDT" : "NILUSDT digital product sales rules"}</h1>
       <div className="space-y-4">
         {secs.map((s) => (
           <section key={s.title} className="rounded-xl border border-border bg-card/90 p-5">

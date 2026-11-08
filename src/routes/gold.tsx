@@ -10,7 +10,7 @@ import { categoriesQuery, useLivePrices } from "@/lib/prices";
 export const Route = createFileRoute("/gold")({
   head: () => ({
     meta: [
-      { title: "قیمت لحظه‌ای سکه بهار آزادی | Nili" },
+      { title: "قیمت لحظه‌ای سکه بهار آزادی | Nilusdt" },
       { name: "description", content: "قیمت زنده خرید و بازخرید سکه تمام، نیم، ربع و گرمی بهار آزادی و خرید امن آنلاین." },
       { property: "og:title", content: "قیمت لحظه‌ای سکه بهار آزادی" },
       { property: "og:description", content: "قیمت زنده سکه بهار آزادی و خرید امن با تحویل حضوری در شعبه." },

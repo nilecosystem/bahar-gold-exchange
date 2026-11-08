@@ -1,7 +1,7 @@
 {
  "id": "/admin?app=nili-admin",
- "name": "مدیریت نیلی | Nili Admin",
- "short_name": "مدیر نیلی",
+ "name": "مدیریت Nilusdt | Nilusdt Admin",
+ "short_name": "مدیر Nilusdt",
  "start_url": "/admin",
  "scope": "/",
  "display": "standalone",
