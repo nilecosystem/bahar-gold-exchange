@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { KycLadder } from "@/components/KycLadder";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { errorText, useI18n, type DictKey } from "@/lib/i18n";
@@ -58,8 +59,7 @@ function Account() {
         <Badge variant={status === "approved" ? "default" : "secondary"}>{t(`kyc_${status}` as DictKey)}</Badge>
       </div>
       <p className="mb-2 text-sm text-muted-foreground">{t("kycHelp")}</p>
-      {status === "approved" && <p className="mb-2 text-sm font-semibold text-primary">{t("kycLevel")}: {t(`kycL${Math.max(1, level)}` as DictKey)}</p>}
-      <p className="mb-6 text-xs text-muted-foreground">{t("kycLevelsHelp")}</p>
+      <div className="mb-6 space-y-2"><p className="text-sm font-semibold">{t("yourLevelNow")}: {level}</p><KycLadder current={level} /></div>
       {note && status === "rejected" && <p className="mb-4 rounded-md border border-destructive p-3 text-sm">{note}</p>}
       <form onSubmit={submit} className="space-y-4 rounded-xl border border-border bg-card p-5">
         <div className="space-y-1"><Label htmlFor="fn">{t("fullName")}</Label><Input id="fn" value={f.full_name} onChange={set("full_name")} /></div>
