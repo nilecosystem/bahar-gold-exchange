@@ -29,6 +29,7 @@ export function CryptoOrdersAdmin() {
             <p className="text-xs text-muted-foreground" dir="ltr">{o.method_id} · {new Date(o.created_at).toLocaleString()}</p>
             <p className="break-all text-xs" dir="ltr">→ {o.receive_wallet}</p>
             {o.tx_hash && <p className="break-all text-xs" dir="ltr">TX: {o.tx_hash}</p>}
+            <BuySteps status={o.status} />
             <div className="mt-2 flex flex-wrap gap-2">
               {["paid", "sent", "cancelled"].map((s) => <Button key={s} size="sm" variant="outline" onClick={() => setOrder(o.id, s)}>{t(`coSt_${s}` as never)}</Button>)}
             </div>
@@ -79,5 +80,20 @@ function ServiceRow({ s, onDone }: { s: { id: string; name_fa: string; price_fro
       <Button size="sm" onClick={() => save()}>{t("save" as never)}</Button>
       <Button size="sm" variant="outline" onClick={() => save(!s.active)}>{s.active ? t("hide" as never) : t("show" as never)}</Button>
     </div>
+  );
+}
+
+const BUY_STEPS = ["pending_payment", "awaiting_review", "paid", "sent"] as const;
+function BuySteps({ status }: { status: string }) {
+  const { t } = useI18n();
+  if (status === "cancelled") return null;
+  const idx = BUY_STEPS.indexOf(status as (typeof BUY_STEPS)[number]);
+  const labels = ["coStep_order", "coStep_tx", "coStep_paid", "coStep_sent"] as const;
+  return (
+    <ol className="mt-3 grid grid-cols-4 gap-1 text-[11px]">
+      {labels.map((l, i) => (
+        <li key={l} className={`rounded border px-1 py-1 text-center ${i <= idx ? "border-primary bg-primary/15 text-primary" : "border-border text-muted-foreground"}`}>{i + 1}. {t(l)}</li>
+      ))}
+    </ol>
   );
 }
