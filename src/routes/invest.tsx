@@ -23,7 +23,7 @@ export const Route = createFileRoute("/invest")({
   component: InvestPage,
 });
 
-export const INVEST_KINDS = ["staking", "farming", "lp_v3", "lp_v2"] as const;
+const INVEST_KINDS = ["staking", "farming", "lp_v3", "lp_v2"] as const;
 
 function InvestPage() {
   const { t } = useI18n();
