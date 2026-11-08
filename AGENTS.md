@@ -43,3 +43,4 @@ use the editor.
 - USD-priced products: toman = price_usd × (usd_rate + 20000), computed in current_prices().
 - Every change to market.usd_rate/gold_usd_oz is logged to rate_history by a DB trigger; /rates reads it publicly.
 - International shipping destinations/ETAs/costs live in shipping_rates (public read of active rows, admin-only writes) so the home shipping section is admin-editable.
+- Digital product terms (validity, delivery_method, restrictions, refund) live on products; checkout shows them plus a USD price breakdown and requires accepting /rules.
