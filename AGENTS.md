@@ -39,3 +39,4 @@ use the editor.
 - Live reference rates are pulled by the throttled public route `/api/public/refresh-prices` (pinged by visitors, ≤1 fetch/5 min, live mode only) and stored on `market` (incl. `board` snapshot); no cron needed.
 - Payment gateway credentials live in `payment_gateways` with admin-only RLS; payment eligibility (enabled method + KYC level) is enforced inside `place_order()`.
 - Invoices are created only via the admin-only `issue_invoice()` function for paid orders; numbering comes from a DB sequence.
+- Non-gold products use `products.fixed_price` (toman); `current_prices()` returns it instead of the gold formula, so pricing stays database-owned.
