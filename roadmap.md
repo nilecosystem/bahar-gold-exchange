@@ -68,3 +68,6 @@
 - [x] Theme chosen: keep navy+gold
 - [x] E2E admin text edit verified (test texts reverted)
 - [x] Brand renamed to Nilusdt (invoice numbers keep NILI- prefix)
+- [ ] NUshop app intro + install-guide page (/app)
+- [ ] Welcome email to every new signup, text editable in admin panel
+- [ ] Review theme and propose options for user to choose
