@@ -169,6 +169,13 @@
       "when": 1794177648873,
       "tag": "0023_dev_services",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1794177903135,
+      "tag": "0024_crypto_sells",
+      "breakpoints": true
     }
   ]
 }
