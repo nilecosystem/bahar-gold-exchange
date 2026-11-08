@@ -47,7 +47,7 @@ export function SiteHeader() {
           )}
         </div>
       </div>
-      <nav className="flex gap-1 overflow-x-auto border-t border-border px-3 py-2 md:hidden">
+      <nav className="flex flex-wrap items-center gap-x-1 gap-y-1 border-t border-border px-3 py-2 md:hidden">
           {menu.map((m) => <MenuLink key={m.id} item={m} className={linkCls} activeClassName={active.className} />)}
           {user && (<>
           <Link to="/orders" className={linkCls} activeProps={active}>{t("navOrders")}</Link>
