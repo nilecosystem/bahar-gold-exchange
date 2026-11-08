@@ -40,11 +40,11 @@ function BuildPage() {
   const name = (id: string) => { const s = services.find((x) => x.id === id); return s ? (lang === "fa" ? s.name_fa : s.name_en) : id; };
 
   const submit = async () => {
-    if (f.details.trim().length < 10 || f.contact.trim().length < 5) return toast.error(t("bdInvalid"));
+    if (f.details.trim().length < 10 || f.contact.trim().length < 5) return void toast.error(t("bdInvalid"));
     setBusy(true);
     const { error } = await supabase.from("dev_requests").insert({ service_id: sel, details: f.details.trim().slice(0, 4000), network: f.network.trim().slice(0, 100) || null, budget_usd: Number(f.budget) || null, contact: f.contact.trim().slice(0, 200) });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) return void toast.error(error.message);
     toast.success(t("bdSent")); setF({ details: "", network: "", budget: "", contact: "" }); setSel("");
     qc.invalidateQueries({ queryKey: ["dev-requests"] });
   };

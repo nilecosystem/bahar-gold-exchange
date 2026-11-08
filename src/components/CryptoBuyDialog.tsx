@@ -34,7 +34,7 @@ export function CryptoBuyDialog({ symbol, priceUsd, rate }: { symbol: string; pr
     setBusy(true);
     const { data, error } = await supabase.rpc("place_crypto_order", { _symbol: symbol, _amount_usd: amt, _method_id: method, _receive_wallet: wallet });
     setBusy(false);
-    if (error) return toast.error(t(`cbErr_${error.message}` as never) || error.message);
+    if (error) return void toast.error(t(`cbErr_${error.message}` as never) || error.message);
     setOrder(data as unknown as Order);
   };
   const sendTx = async () => {
@@ -42,7 +42,7 @@ export function CryptoBuyDialog({ symbol, priceUsd, rate }: { symbol: string; pr
     setBusy(true);
     const { error } = await supabase.rpc("submit_crypto_tx", { _id: order.id, _tx: tx });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) return void toast.error(error.message);
     toast.success(t("cbTxSent"));
     setOpen(false); setOrder(null); setTx("");
   };
