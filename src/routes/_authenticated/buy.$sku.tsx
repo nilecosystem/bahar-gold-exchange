@@ -14,7 +14,7 @@ import { normalizeDigits } from "@/lib/validators";
 import { DEFAULT_REFUND, DELIVERY, VALIDITY, usdBreakdown, type DeliveryMethod, type Validity } from "@/lib/digital-terms";
 
 export const Route = createFileRoute("/_authenticated/buy/$sku")({
-  head: () => storePageHead("خرید سکه و شمش", "انتخاب تعداد، روش تحویل و پرداخت و ثبت سفارش با قیمت فروشگاه NileUSDT."),
+  head: () => storePageHead("خرید سکه و شمش", "انتخاب تعداد، روش تحویل و پرداخت و ثبت سفارش با قیمت فروشگاه NilUSDT(NUshop)."),
   validateSearch: (s: Record<string, unknown>): { qty?: number } => (Number(s["qty"]) > 0 ? { qty: Math.floor(Number(s["qty"])) } : {}),
   component: Buy,
 });

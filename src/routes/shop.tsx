@@ -14,9 +14,9 @@ export const Route = createFileRoute("/shop")({
   },
   head: () => ({
     meta: [
-      { title: "محصولات مجازی و فیزیکی | NileUSDT" },
-      { name: "description", content: "دسته‌های گیفت کارت، لایسنس نرم‌افزار، طلا و سکه و ارز فیزیکی در NileUSDT؛ شرایط عرضه و محصولات موجود." },
-      { property: "og:title", content: "فروشگاه محصولات مجازی و فیزیکی NileUSDT" },
+      { title: "محصولات مجازی و فیزیکی | NilUSDT(NUshop)" },
+      { name: "description", content: "دسته‌های گیفت کارت، لایسنس نرم‌افزار، طلا و سکه و ارز فیزیکی در NilUSDT(NUshop)؛ شرایط عرضه و محصولات موجود." },
+      { property: "og:title", content: "فروشگاه محصولات مجازی و فیزیکی NilUSDT(NUshop)" },
       { property: "og:description", content: "گیفت کارت، نرم‌افزار، طلا و سکه و ارز فیزیکی؛ مشاهده دسته‌ها و شرایط عرضه." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

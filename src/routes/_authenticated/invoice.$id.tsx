@@ -7,7 +7,7 @@ import { storePageHead } from "@/lib/page-head";
 import { formatDate, formatMoney, useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/_authenticated/invoice/$id")({
-  head: () => storePageHead("فاکتور رسمی", "فاکتور رسمی سفارش در NileUSDT."),
+  head: () => storePageHead("فاکتور رسمی", "فاکتور رسمی سفارش در NilUSDT(NUshop)."),
   component: Invoice,
 });
 

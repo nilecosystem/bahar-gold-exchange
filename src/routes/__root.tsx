@@ -84,12 +84,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "NileUSDT (NU shop) | Your Digital Value Store" },
+      { title: "NilUSDT(NUshop) | Your Digital Value Store" },
       { name: "description", content: "خرید امن سکه بهار آزادی با قیمت لحظه‌ای" },
       { property: "og:type", content: "website" },
       { name: "theme-color", content: "#0b1222" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-title", content: "NU shop" },
+      { name: "apple-mobile-web-app-title", content: "NUshop" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
