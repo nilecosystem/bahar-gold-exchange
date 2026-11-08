@@ -134,6 +134,13 @@
       "when": 1794176254347,
       "tag": "0018_0018_kyc_levels",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1794176797998,
+      "tag": "0019_order_online_payment",
+      "breakpoints": true
     }
   ]
 }

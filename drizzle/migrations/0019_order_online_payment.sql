@@ -1,0 +1,1 @@
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS pay_authority text, ADD COLUMN IF NOT EXISTS pay_ref text, ADD COLUMN IF NOT EXISTS paid_amount numeric, ADD COLUMN IF NOT EXISTS paid_at timestamptz;

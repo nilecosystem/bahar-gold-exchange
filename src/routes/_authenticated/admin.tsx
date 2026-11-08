@@ -152,7 +152,7 @@ function OrdersAdmin() {
             <Badge variant="secondary">{t(`st_${o.status}` as DictKey)}</Badge>
           </div>
           <p className="mt-1 text-sm">{users[o.user_id]?.full_name ?? users[o.user_id]?.email} · <span dir="ltr">{users[o.user_id]?.mobile}</span></p>
-          <p className="tabular text-sm text-primary">{formatMoney(o.total, lang)} {t("toman")} · {formatDate(o.created_at, lang)}</p>
+          <p className="tabular text-sm text-primary">{formatMoney(o.total, lang)} {t("toman")} · {formatDate(o.created_at, lang)}{o.paid_amount != null && <> · {t("paidAmount")}: {formatMoney(o.paid_amount, lang)}{o.pay_ref && ` (${o.pay_ref})`}</>}</p>
           <p className="text-sm text-muted-foreground">
             {o.delivery_method === "post"
               ? `${t("deliveryPost")}: ${o.province} – ${o.city} – ${o.address} (${o.postal_code}) · ${formatMoney(o.eta_min, lang)}–${formatMoney(o.eta_max, lang)} ${t("days")}`

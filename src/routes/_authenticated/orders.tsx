@@ -1,6 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { storePageHead } from "@/lib/page-head";
 import { useQuery } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+import { useServerFn } from "@tanstack/react-start";
+import { Button } from "@/components/ui/button";
+import { startPayment } from "@/lib/payment.functions";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { formatDate, formatMoney, useI18n, type DictKey } from "@/lib/i18n";
@@ -16,8 +21,27 @@ function Orders() {
   const { user } = Route.useRouteContext();
   const { data } = useQuery({
     queryKey: ["my-orders", user.id],
+    refetchOnMount: "always",
     queryFn: async () => (await supabase.from("orders").select("*, products(name_fa,name_en), invoices(id)").eq("user_id", user.id).order("created_at", { ascending: false })).data ?? [],
   });
+
+  const pay = useServerFn(startPayment);
+  const [busy, setBusy] = useState<string | null>(null);
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search).get("pay");
+    if (p === "ok") toast.success(t("payOk"));
+    if (p === "failed") toast.error(t("payFailed"));
+  }, [t]);
+  const goPay = async (id: string) => {
+    setBusy(id);
+    try {
+      const r = await pay({ data: { orderId: id, origin: window.location.origin } });
+      window.location.href = r.url;
+    } catch (e) {
+      setBusy(null);
+      toast.error(String((e as Error).message).includes("no_gateway") ? t("payNoGateway") : t("payFailed"));
+    }
+  };
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-10">
@@ -38,7 +62,14 @@ function Orders() {
                 ? `${t("deliveryPost")} · ${o.province} – ${o.city} · ${t("eta")}: ${formatMoney(o.eta_min, lang)}–${formatMoney(o.eta_max, lang)} ${t("days")}`
                 : b ? (lang === "fa" ? b.fa : b.en) : o.branch} · {formatDate(o.created_at, lang)}</p>
               {o.invoices?.id && <Link to="/invoice/$id" params={{ id: o.invoices.id }} className="mt-2 inline-block text-sm text-primary underline">{t("viewInvoice")}</Link>}
-              {o.status === "pending_payment" && <p className="mt-3 text-xs text-muted-foreground">{t("paymentNote")}</p>}
+              <Track status={o.status} invoiced={!!o.invoices?.id} />
+              {o.paid_amount != null && <p className="mt-2 text-xs text-muted-foreground">{t("paidAmount")}: <b className="text-foreground">{formatMoney(o.paid_amount, lang)} {t("toman")}</b>{o.pay_ref && <> · {t("payRef")}: <span dir="ltr">{o.pay_ref}</span></>}</p>}
+              {o.status === "pending_payment" && (
+                <div className="mt-3 space-y-2">
+                  <Button variant="gold" className="w-full" disabled={busy === o.id} onClick={() => goPay(o.id)}>{t("payOnline")}</Button>
+                  <p className="text-xs text-muted-foreground">{t("paymentNote")}</p>
+                </div>
+              )}
               {showCode && (
                 <div className="mt-4 rounded-lg border border-primary/50 p-4 text-center">
                   <p className="text-xs text-muted-foreground">{t("pickupCode")}</p>
@@ -51,5 +82,28 @@ function Orders() {
         })}
       </div>
     </main>
+  );
+}
+
+function Track({ status, invoiced }: { status: string; invoiced: boolean }) {
+  const { t } = useI18n();
+  if (status === "cancelled") return null;
+  const paid = status !== "pending_payment";
+  const steps: [DictKey, boolean][] = [
+    ["trackOrdered", true],
+    ["trackPaid", paid],
+    ["trackInvoice", invoiced],
+    ["trackReady", status === "ready" || status === "handed_over"],
+    ["trackDone", status === "handed_over"],
+  ];
+  return (
+    <ol className="mt-4 flex items-start justify-between gap-1">
+      {steps.map(([k, done], i) => (
+        <li key={k} className="flex flex-1 flex-col items-center text-center">
+          <span className={`flex h-7 w-7 items-center justify-center rounded-full border text-xs font-bold ${done ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground"}`}>{done ? "✓" : i + 1}</span>
+          <span className={`mt-1 text-[10px] leading-tight ${done ? "text-foreground" : "text-muted-foreground"}`}>{t(k)}</span>
+        </li>
+      ))}
+    </ol>
   );
 }
