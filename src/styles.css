@@ -129,7 +129,7 @@
 @media print {
   :root {
     --background: oklch(1 0 0); --foreground: oklch(0.2 0.02 255); --card: oklch(1 0 0); --card-foreground: oklch(0.2 0.02 255);
-    --muted-foreground: oklch(0.45 0.02 255); --border: oklch(0.85 0.01 255); --primary: oklch(0.55 0.12 75);
+    --muted-foreground: oklch(0.45 0.02 255); --border: oklch(0.85 0.01 255); --primary: oklch(0.55 0.08 80);
   }
   body { background: none; }
   .site-header { display: none; }
