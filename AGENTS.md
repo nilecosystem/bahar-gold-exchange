@@ -44,3 +44,4 @@ use the editor.
 - Every change to market.usd_rate/gold_usd_oz is logged to rate_history by a DB trigger; /rates reads it publicly.
 - International shipping destinations/ETAs/costs live in shipping_rates (public read of active rows, admin-only writes) so the home shipping section is admin-editable.
 - Digital product terms (validity, delivery_method, restrictions, refund) live on products; checkout shows them plus a USD price breakdown and requires accepting /rules.
+- UI text overrides live in site_content (admin-only writes); I18nProvider merges them over src/lib/i18n.tsx defaults so admins can edit any string.

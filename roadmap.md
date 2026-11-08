@@ -64,4 +64,4 @@
 - [x] Added today's list prices for Gemini, Runway, Descript, Suno, Lovable, Replit, M365, Workspace, Dropbox, Acrobat
 - [x] Logo placed (n with arrow)
 - [ ] Real product photos — blocked: user uploads in admin
-- [ ] Admin editor for header/footer/all site texts
+- [x] Admin site-text editor + footer
