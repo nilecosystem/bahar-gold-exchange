@@ -308,6 +308,7 @@ export type Database = {
         Row: {
           active: boolean
           apy_pct: number | null
+          apy_updated_at: string | null
           asset: string
           created_at: string
           id: string
@@ -324,6 +325,7 @@ export type Database = {
         Insert: {
           active?: boolean
           apy_pct?: number | null
+          apy_updated_at?: string | null
           asset: string
           created_at?: string
           id?: string
@@ -340,6 +342,7 @@ export type Database = {
         Update: {
           active?: boolean
           apy_pct?: number | null
+          apy_updated_at?: string | null
           asset?: string
           created_at?: string
           id?: string

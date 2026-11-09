@@ -1,0 +1,1 @@
+ALTER TABLE public.invest_plans ADD COLUMN IF NOT EXISTS apy_updated_at timestamptz;
