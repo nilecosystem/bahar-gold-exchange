@@ -49,13 +49,32 @@ export function InvestAdmin() {
         <h3 className="mb-2 font-bold">{t("ivRequests")}</h3>
         {reqs.length === 0 && <p className="text-sm text-muted-foreground">—</p>}
         {reqs.map((r) => (
-          <div key={r.id} className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border p-2 text-sm">
-            <span>{r.invest_plans?.name_fa} · <span dir="ltr">{Number(r.amount)} {r.invest_plans?.asset}</span> · <span className="text-primary">{t(`ivSt_${r.status}` as never)}</span></span>
-            <span className="flex gap-1">{["active", "done", "rejected"].map((s) => <Button key={s} size="sm" variant="outline" onClick={() => setReq(r.id, s)}>{t(`ivSt_${s}` as never)}</Button>)}</span>
+          <div key={r.id} className="mb-2 rounded-lg border border-border p-2 text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span>{r.invest_plans?.name_fa} · <span dir="ltr">{Number(r.amount)} {r.invest_plans?.asset}</span> · <span className="text-primary">{t(`ivSt_${r.status}` as never)}</span></span>
+              <span className="flex gap-1">{["active", "done", "rejected"].map((s) => <Button key={s} size="sm" variant="outline" onClick={() => setReq(r.id, s)}>{t(`ivSt_${s}` as never)}</Button>)}</span>
+            </div>
+            <InvestSteps status={r.status} />
           </div>
         ))}
       </section>
     </div>
+  );
+}
+
+const INVEST_STEPS = ["new", "active", "done"] as const;
+function InvestSteps({ status }: { status: string }) {
+  const { t } = useI18n();
+  if (status === "rejected")
+    return <p className="mt-2 rounded border border-destructive bg-destructive/10 px-2 py-1 text-center text-[11px] text-destructive">{t("ivSt_rejected")}</p>;
+  const idx = Math.max(0, INVEST_STEPS.indexOf(status as (typeof INVEST_STEPS)[number]));
+  const labels = ["ivSt_new", "ivSt_active", "ivSt_done"] as const;
+  return (
+    <ol className="mt-2 grid grid-cols-3 gap-1 text-[11px]">
+      {labels.map((l, i) => (
+        <li key={l} className={`rounded border px-1 py-1 text-center ${i <= idx ? "border-primary bg-primary/15 text-primary" : "border-border text-muted-foreground"}`}>{i + 1}. {t(l)}</li>
+      ))}
+    </ol>
   );
 }
 

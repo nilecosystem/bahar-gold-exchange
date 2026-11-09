@@ -96,3 +96,10 @@
 - [x] Dev service prices editable in admin
 - [x] Real crypto payment methods with user wallets
 - [x] /invest: staking/farming/LP v3/v2 plans (OKX staking seeded inactive), admin CRUD, requests
+- [ ] Admin: invest request stepper (activated / settled / rejected)
+- [ ] Invest plans with real platform data; enable farming + liquidity sections
+- [ ] Newsletter signup button + daily crypto/gold news emails (marketing email — app email refuses bulk; needs dedicated service)
+- [ ] Real-money crypto sell order test (blocked: needs real customer deposit/TX; can only simulate end-to-end)
+- [ ] Support chat answering from help docs + order data, with human handoff when unsure
+- [ ] SEO/AI-search review: fix findings, report realistic ranking opportunities
+- [ ] Connect Shopify store (catalog, cart, checkout, orders) — waiting on user: new vs existing store
