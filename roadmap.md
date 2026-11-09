@@ -102,3 +102,4 @@
 - [ ] Real-money crypto sell order test (blocked: needs real customer deposit/TX; can only simulate end-to-end)
 - [ ] Support chat answering from help docs + order data, with human handoff when unsure
 - [ ] SEO/AI-search review: fix findings, report realistic ranking opportunities
+- [ ] Connect Shopify store (catalog, cart, checkout, orders) — waiting on user: new vs existing store
