@@ -101,3 +101,4 @@
 - [ ] Newsletter signup button + daily crypto/gold news emails (marketing email — app email refuses bulk; needs dedicated service)
 - [ ] Real-money crypto sell order test (blocked: needs real customer deposit/TX; can only simulate end-to-end)
 - [ ] Support chat answering from help docs + order data, with human handoff when unsure
+- [ ] SEO/AI-search review: fix findings, report realistic ranking opportunities
