@@ -6,6 +6,7 @@ import { useI18n } from "@/lib/i18n";
 import { MenuLink, useMenu } from "@/lib/menu";
 import { useIsAdmin, useUser } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
+import { CartDrawer } from "@/components/CartDrawer";
 
 export function SiteHeader() {
   const { t, lang, setLang } = useI18n();
@@ -35,6 +36,7 @@ export function SiteHeader() {
           )}
         </nav>
         <div className="ms-auto flex items-center gap-2">
+          <CartDrawer />
           <Button variant="ghost" size="sm" onClick={() => setLang(lang === "fa" ? "en" : "fa")} aria-label="Language">
             <Languages /> {lang === "fa" ? "EN" : "فا"}
           </Button>
