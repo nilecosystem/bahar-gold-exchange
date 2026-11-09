@@ -62,6 +62,22 @@ export function InvestAdmin() {
   );
 }
 
+const INVEST_STEPS = ["new", "active", "done"] as const;
+function InvestSteps({ status }: { status: string }) {
+  const { t } = useI18n();
+  if (status === "rejected")
+    return <p className="mt-2 rounded border border-destructive bg-destructive/10 px-2 py-1 text-center text-[11px] text-destructive">{t("ivSt_rejected")}</p>;
+  const idx = Math.max(0, INVEST_STEPS.indexOf(status as (typeof INVEST_STEPS)[number]));
+  const labels = ["ivSt_new", "ivSt_active", "ivSt_done"] as const;
+  return (
+    <ol className="mt-2 grid grid-cols-3 gap-1 text-[11px]">
+      {labels.map((l, i) => (
+        <li key={l} className={`rounded border px-1 py-1 text-center ${i <= idx ? "border-primary bg-primary/15 text-primary" : "border-border text-muted-foreground"}`}>{i + 1}. {t(l)}</li>
+      ))}
+    </ol>
+  );
+}
+
 function PlanRow({ p, onDone }: { p: Plan; onDone: () => void }) {
   const { t } = useI18n();
   const [apy, setApy] = useState(p.apy_pct?.toString() ?? "");
