@@ -32,8 +32,8 @@ function StorePage() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="mb-1 text-2xl font-bold text-primary">{t("storeTitle")}</h1>
-      <p className="mb-6 text-sm text-muted-foreground">{t("storeSub")}</p>
+      <h1 className="mb-1 text-2xl font-bold text-primary">{t("shopifyTitle")}</h1>
+      <p className="mb-6 text-sm text-muted-foreground">{t("shopifySub")}</p>
       {isLoading && (
         <div className="flex justify-center py-16">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
