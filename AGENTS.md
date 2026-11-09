@@ -48,3 +48,4 @@ use the editor.
 - Header/footer links live in menu_items (admin-editable, public read of visible rows); account/admin links stay in code because they depend on sign-in and role.
 - Crypto prices come from OKX spot USDT tickers via the throttled public route `/api/public/refresh-crypto` (≤1 fetch/min) into `crypto_assets`; first run seeds all OKX pairs, afterwards only admin-listed symbols are priced.
 - Online card payment uses Zarinpal: `startPayment` server fn creates the request; `/api/public/pay/zarinpal` verifies with the gateway (and the stored authority) before marking the order paid and recording paid_amount.
+- OKX staking plan APYs refresh via throttled public route `/api/public/refresh-invest` (≤1 fetch/6h, pinged from /invest and admin) from OKX's public Simple Earn rate summary; no cron needed.
