@@ -49,9 +49,12 @@ export function InvestAdmin() {
         <h3 className="mb-2 font-bold">{t("ivRequests")}</h3>
         {reqs.length === 0 && <p className="text-sm text-muted-foreground">—</p>}
         {reqs.map((r) => (
-          <div key={r.id} className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border p-2 text-sm">
-            <span>{r.invest_plans?.name_fa} · <span dir="ltr">{Number(r.amount)} {r.invest_plans?.asset}</span> · <span className="text-primary">{t(`ivSt_${r.status}` as never)}</span></span>
-            <span className="flex gap-1">{["active", "done", "rejected"].map((s) => <Button key={s} size="sm" variant="outline" onClick={() => setReq(r.id, s)}>{t(`ivSt_${s}` as never)}</Button>)}</span>
+          <div key={r.id} className="mb-2 rounded-lg border border-border p-2 text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span>{r.invest_plans?.name_fa} · <span dir="ltr">{Number(r.amount)} {r.invest_plans?.asset}</span> · <span className="text-primary">{t(`ivSt_${r.status}` as never)}</span></span>
+              <span className="flex gap-1">{["active", "done", "rejected"].map((s) => <Button key={s} size="sm" variant="outline" onClick={() => setReq(r.id, s)}>{t(`ivSt_${s}` as never)}</Button>)}</span>
+            </div>
+            <InvestSteps status={r.status} />
           </div>
         ))}
       </section>
