@@ -183,6 +183,13 @@
       "when": 1794178356907,
       "tag": "0025_invest_plans",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1794182770268,
+      "tag": "0026_invest_apy_updated_at",
+      "breakpoints": true
     }
   ]
 }

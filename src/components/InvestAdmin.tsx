@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,6 +12,7 @@ type Plan = { id: string; kind: string; asset: string; name_fa: string; name_en:
 export function InvestAdmin() {
   const { t } = useI18n();
   const qc = useQueryClient();
+  useEffect(() => { fetch("/api/public/refresh-invest", { method: "POST" }).catch(() => {}); }, []);
   const [kind, setKind] = useState<string>("staking");
   const [q, setQ] = useState("");
   const [n, setN] = useState({ asset: "", name_fa: "", name_en: "", apy: "", lock: "0", min: "", platform: "" });
