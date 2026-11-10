@@ -584,8 +584,8 @@ function PaymentsAdmin() {
   const addMethod = async () => {
     if (!m.name_fa.trim() || !m.name_en.trim()) { toast.error(t("gwRequired")); return; }
     if (m.kind === "crypto" && !m.wallet_address.trim()) { toast.error(t("gwRequired")); return; }
-    if(m.kind==='crypto'&&!validNetworkAsset(m.asset,m.network)) return toast.error(t('networkAssetInvalid'));
-    if(m.kind==='card'&&(!/^\d{16}$/.test(m.recipient_card.replace(/\s/g,''))||!m.recipient_name.trim())) return toast.error(t('networkAssetInvalid'));
+    if(m.kind==='crypto'&&!validNetworkAsset(m.asset,m.network)) {toast.error(t('networkAssetInvalid'));return;}
+    if(m.kind==='card'&&(!/^\d{16}$/.test(m.recipient_card.replace(/\s/g,''))||!m.recipient_name.trim())) {toast.error(t('networkAssetInvalid'));return;}
     const { error } = await supabase.from("payment_methods").insert({
       id: `${m.kind}-${Date.now().toString(36)}`,
       kind: m.kind,

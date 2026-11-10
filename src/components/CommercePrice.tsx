@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { MessageCircle } from 'lucide-react';
 
 type Quote = { units_per_usd: number; quoted_at: string };
-export function CommercePrice({ usd, toman }: { usd?: number | null; toman?: number }) {
+export function CommercePrice({ usd, toman }: { usd?: number | null | undefined; toman?: number | undefined }) {
   const settings = useCommerce();
   const { t, lang } = useI18n();
   const { data: quotes = {} } = useQuery({ queryKey: ['display-quotes'], queryFn: async () => {

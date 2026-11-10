@@ -14,7 +14,7 @@ export function CommerceSettingsAdmin() {
  return <section className="space-y-3 border-b border-border pb-6"><h2 className="font-bold">{t('displayPrices')}</h2>
  <label className="flex items-center gap-2"><Checkbox checked={settings.usd_only} onCheckedChange={v=>save({usd_only:v===true})}/>{t('usdOnly')}</label>
  <div className="flex flex-wrap gap-4">{DISPLAY_CURRENCIES.map(c=><label key={c} className="flex items-center gap-2"><Checkbox disabled={settings.usd_only} checked={settings.currencies.includes(c)} onCheckedChange={v=>save({currencies:v===true?[...settings.currencies,c]:settings.currencies.filter(x=>x!==c)})}/>{c}</label>)}</div>
- <label className="block space-y-2">{t('consultUrl')}<Input value={url??settings.whatsapp_url} dir="ltr" onChange={e=>setUrl(e.target.value)}/></label><Button onClick={()=>{const v=url??settings.whatsapp_url;if(!validConsultationUrl(v))return toast.error(t('networkAssetInvalid'));save({whatsapp_url:v});}}>{t('save')}</Button>
+ <label className="block space-y-2">{t('consultUrl')}<Input value={url??settings.whatsapp_url} dir="ltr" onChange={e=>setUrl(e.target.value)}/></label><Button onClick={()=>{const v=url??settings.whatsapp_url;if(!validConsultationUrl(v)){toast.error(t('networkAssetInvalid'));return;}save({whatsapp_url:v});}}>{t('save')}</Button>
  <p className="text-sm text-muted-foreground">{t('providerAdvice')}</p><div className="flex gap-3"><Button variant="outline" asChild><a href="https://stripe.com/global" target="_blank" rel="noopener noreferrer">Stripe</a></Button><Button variant="outline" asChild><a href="https://nowpayments.io" target="_blank" rel="noopener noreferrer">NOWPayments</a></Button></div>
  </section>;
 }
