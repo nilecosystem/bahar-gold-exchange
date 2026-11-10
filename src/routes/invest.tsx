@@ -64,7 +64,7 @@ function PlanCard({ p }: { p: Plan }) {
   const qc = useQueryClient();
   const [amt, setAmt] = useState("");
   const [busy, setBusy] = useState(false);
-  const {data:asset}=useQuery({queryKey:['plan-asset-price',p.asset],queryFn:async()=>(await supabase.from('crypto_assets').select('price_usd').eq('symbol',p.asset).maybeSingle()).data});
+  const {data:rate}=useQuery({queryKey:['usd-rate'],queryFn:async()=>Number((await supabase.from('market').select('usd_rate').eq('id',1).single()).data?.usd_rate??0)});
   const submit = async () => {
     const a = Number(amt);
     if (!(a > 0) || (p.min_amount && a < Number(p.min_amount))) return void toast.error(t("ivBadAmt"));
@@ -79,7 +79,7 @@ function PlanCard({ p }: { p: Plan }) {
       <div className="flex items-center justify-between"><b>{lang === "fa" ? p.name_fa : p.name_en}</b>{p.apy_pct != null && <span className="font-bold text-primary" dir="ltr">{Number(p.apy_pct)}% APY</span>}</div>
       <p className="mt-1 text-xs text-muted-foreground">{p.lock_days > 0 ? `${t("ivLock")}: ${p.lock_days} ${t("days")}` : t("ivFlexible")}{p.platform ? ` · ${p.platform}` : ""}{p.min_amount ? ` · min ${p.min_amount} ${p.asset}` : ""}</p>
       <p className="mt-3 whitespace-pre-line text-sm leading-6 text-muted-foreground">{(lang === "fa" ? p.note_fa : p.note_en) || t(`ivDefault_${p.kind}` as DictKey)}</p>
-      <CommercePrice usd={asset?.price_usd?Number(asset.price_usd)*Number(amt||p.min_amount||0):null}/><Consultation investment/>
+      <CommercePrice assetSymbol={p.asset} assetUnits={Number(amt||p.min_amount||0)} usdRate={rate}/><Consultation investment/>
       {user ? (
         <div className="mt-3 flex gap-2"><Input dir="ltr" type="number" placeholder={p.asset} value={amt} onChange={(e) => setAmt(e.target.value)} /><Button disabled={busy} onClick={submit}>{t("ivJoin")}</Button></div>
       ) : <Button className="mt-3 w-full" variant="outline" asChild><Link to="/auth">{t("signIn")}</Link></Button>}
