@@ -105,3 +105,4 @@
 - [x] Invest plans with real platform data (Aave/Curve/Uniswap/Lido via DefiLlama); farming + liquidity active
 - [x] Admin invest request stepper (new → active → done / rejected)
 - [ ] Shopify connection — asked user: replace store or run alongside (conflicts with DB-owned pricing/KYC/crypto)
+- [x] Shopify: all 109 products migrated (gold computed from live spot), physical gold deactivated on our site, site default language switched to English
