@@ -12,6 +12,7 @@ import { errorText, formatMoney, useI18n, type DictKey } from "@/lib/i18n";
 import { BRANCHES, deliveryEstimate, useLivePrices } from "@/lib/prices";
 import { normalizeDigits } from "@/lib/validators";
 import { DEFAULT_REFUND, DELIVERY, VALIDITY, usdBreakdown, type DeliveryMethod, type Validity } from "@/lib/digital-terms";
+import { CommercePrice, Consultation } from '@/components/CommercePrice';
 
 export const Route = createFileRoute("/_authenticated/buy/$sku")({
   head: () => storePageHead("خرید سکه و شمش", "انتخاب تعداد، روش تحویل و پرداخت و ثبت سفارش با قیمت فروشگاه NileEcosystem.com."),
@@ -71,7 +72,7 @@ function Buy() {
     <main className="mx-auto max-w-lg px-4 py-10">
       {p.image_url && <img src={p.image_url} alt={lang === "fa" ? p.name_fa : p.name_en} width={560} height={560} className="mb-5 aspect-square w-full rounded-xl border border-border object-cover shadow-gold" />}
       <h1 className="text-2xl font-bold">{lang === "fa" ? p.name_fa : p.name_en}</h1>
-      <p className="tabular mt-2 text-3xl font-extrabold text-primary">{formatMoney(p.buy_price, lang)} <span className="text-base">{t("toman")}</span></p>
+      <CommercePrice usd={terms?.price_usd} toman={Number(p.buy_price)}/><Consultation/>
       {terms?.price_usd != null && rate ? (() => {
         const b = usdBreakdown(Number(terms.price_usd), rate);
         const row = (k: DictKey, v: string) => <div className="flex justify-between gap-3"><span className="text-muted-foreground">{t(k)}</span><span className="tabular">{v}</span></div>;
@@ -164,6 +165,8 @@ function Buy() {
                     <span className="flex-1">{lang === "fa" ? m.name_fa : m.name_en}
                       {locked && <span className="block text-xs text-muted-foreground">{t("needsLevel")} {t(`kycL${m.min_kyc_level}` as DictKey)}</span>}
                       {payment === m.id && m.instructions_fa && lang === "fa" && <span className="block text-xs text-muted-foreground">{m.instructions_fa}</span>}
+                      {payment===m.id&&lang==='en'&&m.instructions_en&&<span className="block text-xs text-muted-foreground">{m.instructions_en}</span>}
+                      {payment===m.id&&m.recipient_card&&<span className="block break-all text-xs" dir="ltr">{m.recipient_card} · {m.recipient_name}</span>}
                       {payment === m.id && m.wallet_address && (
                         <span className="mt-2 block rounded-md border border-primary/30 bg-primary/5 p-2 text-xs">
                           <span className="mb-1 flex items-center gap-2 font-semibold text-primary">

@@ -1,0 +1,13 @@
+import { describe, expect, it } from 'vitest';
+import { visibleCurrencies, equivalent, canActivate, validNetworkAsset } from './commerce-rules';
+describe('commerce rules', () => {
+  it('one USD-only checkbox hides every other unit', () => { expect(visibleCurrencies(true, ['USD','IRR','BTC','GBP'])).toEqual(['USD']); });
+  it('restores previous selections without deleting prices', () => { expect(visibleCurrencies(false, ['USD','IRR'])).toEqual(['USD','IRR']); });
+  it('rial is ten times toman', () => { expect(equivalent(10, 100000 * 10)).toBe(10000000); });
+  it('never fabricates a missing quote', () => { expect(equivalent(10, 0)).toBeNull(); });
+  it('verified payment alone cannot activate a plan', () => { expect(canActivate('verified', '', true)).toBe(false); });
+  it('execution requires verified payment', () => { expect(canActivate('unpaid', 'OKX-123', true)).toBe(false); });
+  it('disabled plan cannot activate', () => { expect(canActivate('verified', 'OKX-123', false)).toBe(false); });
+  it('USDT accepts exactly the requested three networks', () => { for (const n of ['TRC20','BEP20','ERC20']) expect(validNetworkAsset('USDT',n)).toBe(true); expect(validNetworkAsset('USDT','Bitcoin')).toBe(false); });
+  it('Bitcoin is not implicitly an ERC20 token', () => { expect(validNetworkAsset('BTC','ERC20')).toBe(false); });
+});

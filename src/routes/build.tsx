@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { useUser } from "@/lib/auth";
 import { formatMoney, useI18n } from "@/lib/i18n";
+import { CommercePrice, Consultation } from '@/components/CommercePrice';
 
 export const Route = createFileRoute("/build")({
   head: () => ({
@@ -55,13 +56,13 @@ function BuildPage() {
       <p className="mt-2 text-sm leading-7 text-muted-foreground">{t("bdSub")}</p>
       <div className="mt-6 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
         {services.map((s) => { const Icon = icons[s.kind as keyof typeof icons] ?? Code2; return (
-          <button key={s.id} type="button" onClick={() => setSel(s.id)} className={`rounded-xl border bg-card/85 p-4 text-start backdrop-blur ${sel === s.id ? "border-primary" : "border-border"}`}>
+          <div key={s.id} className={`rounded-xl border bg-card/85 p-4 text-start backdrop-blur ${sel === s.id ? "border-primary" : "border-border"}`}>
             <Icon className="size-7 text-primary" />
             <p className="mt-2 font-bold">{lang === "fa" ? s.name_fa : s.name_en}</p>
             <p className="mt-1 text-sm text-muted-foreground">{lang === "fa" ? s.description_fa : s.description_en}</p>
-            {s.price_from_usd != null && <p className="mt-3 text-sm font-bold text-primary">{t("bdFrom")} <span dir="ltr">${Number(s.price_from_usd).toLocaleString("en-US")}</span>{rate > 0 && <span className="block text-xs font-normal text-muted-foreground">≈ {formatMoney(Math.round(Number(s.price_from_usd) * (rate + 20000)), lang)}</span>}</p>}
+            {s.price_from_usd != null && <CommercePrice usd={Number(s.price_from_usd)} toman={rate>0?Math.round(Number(s.price_from_usd)*(rate+20000)):undefined}/>}
             {s.eta_days && <p className="text-xs text-muted-foreground">{t("bdEta")}: {s.eta_days} {t("days" as never)}</p>}
-          </button>
+          <Button className="mt-3" variant="outline" onClick={()=>setSel(s.id)}>{t('bdSubmit')}</Button><Consultation/></div>
         ); })}
       </div>
 

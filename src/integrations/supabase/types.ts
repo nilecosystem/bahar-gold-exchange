@@ -53,6 +53,57 @@ export type Database = {
         }
         Relationships: []
       }
+      commerce_audit: {
+        Row: {
+          actor: string | null
+          changes: Json
+          created_at: string
+          entity: string
+          entity_id: string
+          id: string
+        }
+        Insert: {
+          actor?: string | null
+          changes: Json
+          created_at?: string
+          entity: string
+          entity_id: string
+          id?: string
+        }
+        Update: {
+          actor?: string | null
+          changes?: Json
+          created_at?: string
+          entity?: string
+          entity_id?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      commerce_settings: {
+        Row: {
+          currencies: string[]
+          id: number
+          updated_at: string
+          usd_only: boolean
+          whatsapp_url: string
+        }
+        Insert: {
+          currencies?: string[]
+          id?: number
+          updated_at?: string
+          usd_only?: boolean
+          whatsapp_url?: string
+        }
+        Update: {
+          currencies?: string[]
+          id?: number
+          updated_at?: string
+          usd_only?: boolean
+          whatsapp_url?: string
+        }
+        Relationships: []
+      }
       crypto_assets: {
         Row: {
           chain: string | null
@@ -185,6 +236,27 @@ export type Database = {
           tx_hash?: string | null
           updated_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      currency_quotes: {
+        Row: {
+          quoted_at: string
+          source: string
+          symbol: string
+          units_per_usd: number
+        }
+        Insert: {
+          quoted_at: string
+          source: string
+          symbol: string
+          units_per_usd: number
+        }
+        Update: {
+          quoted_at?: string
+          source?: string
+          symbol?: string
+          units_per_usd?: number
         }
         Relationships: []
       }
@@ -364,7 +436,15 @@ export type Database = {
           amount: number
           contact: string | null
           created_at: string
+          execution_reference: string | null
           id: string
+          paid_amount: number | null
+          paid_asset: string | null
+          paid_at: string | null
+          paid_network: string | null
+          payment_method_id: string | null
+          payment_reference: string | null
+          payment_status: string
           plan_id: string
           status: string
           user_id: string
@@ -374,7 +454,15 @@ export type Database = {
           amount: number
           contact?: string | null
           created_at?: string
+          execution_reference?: string | null
           id?: string
+          paid_amount?: number | null
+          paid_asset?: string | null
+          paid_at?: string | null
+          paid_network?: string | null
+          payment_method_id?: string | null
+          payment_reference?: string | null
+          payment_status?: string
           plan_id: string
           status?: string
           user_id?: string
@@ -384,12 +472,27 @@ export type Database = {
           amount?: number
           contact?: string | null
           created_at?: string
+          execution_reference?: string | null
           id?: string
+          paid_amount?: number | null
+          paid_asset?: string | null
+          paid_at?: string | null
+          paid_network?: string | null
+          payment_method_id?: string | null
+          payment_reference?: string | null
+          payment_status?: string
           plan_id?: string
           status?: string
           user_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "invest_requests_payment_method_id_fkey"
+            columns: ["payment_method_id"]
+            isOneToOne: false
+            referencedRelation: "payment_methods"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "invest_requests_plan_id_fkey"
             columns: ["plan_id"]
@@ -699,11 +802,14 @@ export type Database = {
           id: string
           instructions_en: string | null
           instructions_fa: string | null
+          invest_enabled: boolean
           kind: string
           min_kyc_level: number
           name_en: string
           name_fa: string
           network: string | null
+          recipient_card: string | null
+          recipient_name: string | null
           sort: number
           wallet_address: string | null
         }
@@ -714,11 +820,14 @@ export type Database = {
           id: string
           instructions_en?: string | null
           instructions_fa?: string | null
+          invest_enabled?: boolean
           kind?: string
           min_kyc_level?: number
           name_en: string
           name_fa: string
           network?: string | null
+          recipient_card?: string | null
+          recipient_name?: string | null
           sort?: number
           wallet_address?: string | null
         }
@@ -729,11 +838,14 @@ export type Database = {
           id?: string
           instructions_en?: string | null
           instructions_fa?: string | null
+          invest_enabled?: boolean
           kind?: string
           min_kyc_level?: number
           name_en?: string
           name_fa?: string
           network?: string | null
+          recipient_card?: string | null
+          recipient_name?: string | null
           sort?: number
           wallet_address?: string | null
         }

@@ -51,3 +51,6 @@ use the editor.
 - OKX staking plan APYs refresh via throttled public route `/api/public/refresh-invest` (≤1 fetch/6h, pinged from /invest and admin) from OKX's public Simple Earn rate summary; no cron needed.
 - Ecosystem informational/legal pages use a validated `/ecosystem/$page` registry and bilingual site_content overrides; footer attachments and channel URLs use menu_items.footer_group so existing admin-only RLS protects edits without fabricated documents.
 - Investment detail editing uses existing invest_plans fields with draft validation; displayed descriptions fall back to type-specific risk explanations, and investment requests must not be represented as a connected payment or custody service.
+- Commerce display settings are public-read/admin-write; the USD-only flag hides equivalents without changing checkout amounts or historical prices.
+- Investment activation is guarded in PostgreSQL by verified receipt, an active plan and an actual execution reference; the Payments tab records manual verification, not automatic custody or execution.
+- Currency display quotes use USD fiat references and an independent USDT/USD quote before converting OKX USDT spot tickers; missing quotes remain unavailable, never assumed pegged.

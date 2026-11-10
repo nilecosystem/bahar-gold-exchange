@@ -1,4 +1,7 @@
 import { ShipmentAdmin } from "@/components/ShipmentAdmin";
+import { CommerceSettingsAdmin } from '@/components/CommerceSettingsAdmin';
+import { InvestmentPaymentsAdmin } from '@/components/InvestmentPaymentsAdmin';
+import { validNetworkAsset } from '@/lib/commerce-rules';
 import { CryptoOrdersAdmin } from "@/components/CryptoOrdersAdmin";
 import { InvestAdmin } from "@/components/InvestAdmin";
 import { CryptoAdmin } from "@/components/CryptoAdmin";
@@ -576,11 +579,13 @@ function PaymentsAdmin() {
   const kycLevels = useKycLevels().filter((x) => x.active);
   const refresh = () => { qc.invalidateQueries({ queryKey: ["adm-methods"] }); qc.invalidateQueries({ queryKey: ["adm-gateways"] }); };
   const [g, setG] = useState({ provider: "zarinpal", title: "", merchant_id: "", api_key: "", terminal_id: "", callback_url: "" });
-  const [m, setM] = useState({ kind: "crypto", name_fa: "", name_en: "", asset: "USDT", network: "TRC20", wallet_address: "", instructions_fa: "" });
+  const [m, setM] = useState({ kind: "crypto", name_fa: "", name_en: "", asset: "USDT", network: "TRC20", wallet_address: "", instructions_fa: "", instructions_en: "", recipient_card: "", recipient_name: "" });
 
   const addMethod = async () => {
     if (!m.name_fa.trim() || !m.name_en.trim()) { toast.error(t("gwRequired")); return; }
     if (m.kind === "crypto" && !m.wallet_address.trim()) { toast.error(t("gwRequired")); return; }
+    if(m.kind==='crypto'&&!validNetworkAsset(m.asset,m.network)) {toast.error(t('networkAssetInvalid'));return;}
+    if(m.kind==='card'&&(!/^\d{16}$/.test(m.recipient_card.replace(/\s/g,''))||!m.recipient_name.trim())) {toast.error(t('networkAssetInvalid'));return;}
     const { error } = await supabase.from("payment_methods").insert({
       id: `${m.kind}-${Date.now().toString(36)}`,
       kind: m.kind,
@@ -590,6 +595,9 @@ function PaymentsAdmin() {
       network: m.kind === "crypto" ? m.network : null,
       wallet_address: m.kind === "crypto" ? m.wallet_address.trim() : null,
       instructions_fa: m.instructions_fa.trim() || null,
+      instructions_en: m.instructions_en.trim() || null,
+      recipient_card: m.kind==='card'?m.recipient_card.replace(/\s/g,''):null,
+      recipient_name: m.kind==='card'?m.recipient_name.trim():null,
       currency: m.kind === "crypto" ? "CRYPTO" : "IRR",
       enabled: false,
       sort: 50,
@@ -602,7 +610,7 @@ function PaymentsAdmin() {
     if (error) toast.error(t("genericError")); else refresh();
   };
 
-  const patchMethod = async (id: string, patch: { enabled?: boolean; min_kyc_level?: number; instructions_fa?: string; instructions_en?: string }) => {
+  const patchMethod = async (id: string, patch: { enabled?: boolean; invest_enabled?: boolean; min_kyc_level?: number; instructions_fa?: string; instructions_en?: string; wallet_address?:string; recipient_card?:string; recipient_name?:string }) => {
     const { error } = await supabase.from("payment_methods").update(patch).eq("id", id);
     if (error) toast.error(t("genericError")); else refresh();
   };
@@ -621,6 +629,7 @@ function PaymentsAdmin() {
 
   return (
     <div className="mt-4 space-y-6">
+      <CommerceSettingsAdmin/><InvestmentPaymentsAdmin/>
       <section className={`${card} space-y-3`}>
         <div className="rounded-lg border border-primary/30 bg-primary/5 p-3 text-xs leading-6 text-muted-foreground">
           <p className="mb-1 font-bold text-primary">{t("guideTitle")}</p>
@@ -652,6 +661,10 @@ function PaymentsAdmin() {
               {kycLevels.map((x) => <Button key={x.level} size="sm" variant={m.min_kyc_level === x.level ? "gold" : "outline"} onClick={() => patchMethod(m.id, { min_kyc_level: x.level })}>{lang === "fa" ? x.name_fa : x.name_en}</Button>)}
             </div>
             <Textarea rows={2} placeholder={t("instructionsFa")} defaultValue={m.instructions_fa ?? ""} onBlur={(e) => e.target.value !== (m.instructions_fa ?? "") && patchMethod(m.id, { instructions_fa: e.target.value })} />
+            <Textarea rows={2} placeholder={t('instructionsEn')} defaultValue={m.instructions_en??''} onBlur={e=>patchMethod(m.id,{instructions_en:e.target.value})}/>
+            {m.kind==='card'&&<><Input aria-label={t('recipientCard')} defaultValue={m.recipient_card??''} onBlur={e=>patchMethod(m.id,{recipient_card:e.target.value})}/><Input aria-label={t('recipientName')} defaultValue={m.recipient_name??''} onBlur={e=>patchMethod(m.id,{recipient_name:e.target.value})}/></>}
+            {m.kind==='crypto'&&<Input aria-label={t('pmWallet')} dir="ltr" defaultValue={m.wallet_address??''} onBlur={e=>patchMethod(m.id,{wallet_address:e.target.value})}/>}
+            <label className="flex items-center gap-2 text-sm"><Switch checked={m.invest_enabled} onCheckedChange={v=>patchMethod(m.id,{invest_enabled:v})}/>{t('investPayment')}</label>
             {m.currency === "CRYPTO" && <p className="text-xs text-destructive">{t("cryptoLegal")}</p>}
           </div>
         ))}
@@ -673,18 +686,20 @@ function PaymentsAdmin() {
             <>
               <div className="space-y-1"><Label>{t("pmAsset")}</Label>
                 <select className="w-full rounded-md border border-input bg-background p-2 text-sm" dir="ltr" value={m.asset} onChange={(e) => setM({ ...m, asset: e.target.value })}>
-                  {["USDT", "USDC", "EURT"].map((a) => <option key={a} value={a}>{a}</option>)}
+                  {["USDT", "USDC", "EURT", "BTC", "TRX", "XRP", "ETH", "BNB", "SOL"].map((a) => <option key={a} value={a}>{a}</option>)}
                 </select>
               </div>
               <div className="space-y-1"><Label>{t("pmNetwork")}</Label>
                 <select className="w-full rounded-md border border-input bg-background p-2 text-sm" dir="ltr" value={m.network} onChange={(e) => setM({ ...m, network: e.target.value })}>
-                  {["TRC20", "ERC20", "BEP20", "Polygon"].map((n) => <option key={n} value={n}>{n}</option>)}
+                  {["TRC20", "ERC20", "BEP20", "Polygon", "Bitcoin", "XRP", "Solana"].map((n) => <option key={n} value={n}>{n}</option>)}
                 </select>
               </div>
               <div className="space-y-1 sm:col-span-2"><Label>{t("pmWallet")}</Label><Input dir="ltr" autoComplete="off" value={m.wallet_address} onChange={(e) => setM({ ...m, wallet_address: e.target.value })} /></div>
             </>
           )}
           <div className="space-y-1 sm:col-span-2"><Label>{t("instructionsFa")}</Label><Textarea rows={2} value={m.instructions_fa} onChange={(e) => setM({ ...m, instructions_fa: e.target.value })} /></div>
+          <div className="space-y-1 sm:col-span-2"><Label>{t('instructionsEn')}</Label><Textarea value={m.instructions_en} onChange={e=>setM({...m,instructions_en:e.target.value})}/></div>
+          {m.kind==='card'&&<><label>{t('recipientCard')}<Input dir="ltr" value={m.recipient_card} onChange={e=>setM({...m,recipient_card:e.target.value})}/></label><label>{t('recipientName')}<Input value={m.recipient_name} onChange={e=>setM({...m,recipient_name:e.target.value})}/></label></>}
         </div>
         <Button variant="gold" onClick={addMethod}><Plus className="size-4" />{t("pmAddMethod")}</Button>
       </section>
