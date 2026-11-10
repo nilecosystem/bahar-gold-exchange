@@ -56,3 +56,4 @@ use the editor.
 - Investment activation is guarded in PostgreSQL by verified receipt, an active plan and an actual execution reference; the Payments tab records manual verification, not automatic custody or execution.
 - Customer investment deposit reports use an owner-scoped RPC with separate unverified receipt fields; they never write paid amounts or execution state, preventing self-activation.
 - Currency display quotes use USD fiat references and an independent USDT/USD quote before converting OKX USDT spot tickers; missing quotes remain unavailable, never assumed pegged.
+- All `entities` imports are aliased in vite.config.ts to the single hoisted v6 ESM build (incl. legacy `entities/lib/*` paths), because the publish build does not keep nested copies of this package.
