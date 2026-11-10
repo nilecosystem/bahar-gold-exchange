@@ -3,7 +3,7 @@ import { useRouter, useRouterState } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/lib/i18n";
 
-export type MenuItem = { id: string; location: string; label_fa: string; label_en: string; href: string; sort: number; visible: boolean };
+export type MenuItem = { id: string; location: string; footer_group: string; label_fa: string; label_en: string; href: string; sort: number; visible: boolean };
 
 export const useMenu = (location: "header" | "footer") =>
   useQuery({
