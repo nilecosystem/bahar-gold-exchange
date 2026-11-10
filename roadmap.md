@@ -1,4 +1,8 @@
 # Roadmap
+- [ ] Dedicated admin document-link publishing controls and accurate document availability
+- [ ] Investment deposit submission pending admin receipt/execution confirmation
+- [ ] Investment deposit email — blocked: sender domain not configured
+- [ ] Stripe live activation — blocked: authorized merchant onboarding and integration required
 - [x] Admin payment setup: Iranian recipient card and holder, international provider recommendations only, explicit crypto asset/network configuration
 - [x] Product/service/investment WhatsApp consultation links; public/mobile browser verified
 - [x] Admin currency display controls and USD/USDT display quotes; missing/stale quotes unavailable; checkout prices unchanged
