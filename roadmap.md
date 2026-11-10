@@ -102,3 +102,6 @@
 - [ ] Real-money crypto sell order test (blocked: needs real customer deposit/TX; can only simulate end-to-end)
 - [ ] Support chat answering from help docs + order data, with human handoff when unsure
 - [ ] SEO/AI-search review: fix findings, report realistic ranking opportunities
+- [x] Invest plans with real platform data (Aave/Curve/Uniswap/Lido via DefiLlama); farming + liquidity active
+- [x] Admin invest request stepper (new → active → done / rejected)
+- [ ] Shopify connection — asked user: replace store or run alongside (conflicts with DB-owned pricing/KYC/crypto)
