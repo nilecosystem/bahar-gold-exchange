@@ -18,3 +18,10 @@ export function validNetworkAsset(asset: string, network: string) {
 export function validConsultationUrl(value: string) {
   try { const u = new URL(value); return u.protocol === 'https:' && u.hostname === 'wa.me'; } catch { return false; }
 }
+/** Which investor email (if any) a stored request state should trigger. */
+export function investEmailStage(status: string, paymentStatus: string): 'active' | 'rejected' | 'verified' | null {
+  if (status === 'active') return 'active';
+  if (status === 'rejected' || paymentStatus === 'rejected') return 'rejected';
+  if (paymentStatus === 'verified') return 'verified';
+  return null;
+}

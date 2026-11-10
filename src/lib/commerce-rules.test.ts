@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { visibleCurrencies, equivalent, canActivate, validNetworkAsset, canSubmitDeposit } from './commerce-rules';
+import { visibleCurrencies, equivalent, canActivate, validNetworkAsset, canSubmitDeposit, investEmailStage } from './commerce-rules';
 describe('commerce rules', () => {
   it('one USD-only checkbox hides every other unit', () => { expect(visibleCurrencies(true, ['USD','IRR','BTC','GBP'])).toEqual(['USD']); });
   it('restores previous selections without deleting prices', () => { expect(visibleCurrencies(false, ['USD','IRR'])).toEqual(['USD','IRR']); });
@@ -15,4 +15,10 @@ describe('commerce rules', () => {
   it('an active investment cannot accept customer deposit edits', () => { expect(canSubmitDeposit('active', 'awaiting')).toBe(false); });
   it('USDT accepts exactly the requested three networks', () => { for (const n of ['TRC20','BEP20','ERC20']) expect(validNetworkAsset('USDT',n)).toBe(true); expect(validNetworkAsset('USDT','Bitcoin')).toBe(false); });
   it('Bitcoin is not implicitly an ERC20 token', () => { expect(validNetworkAsset('BTC','ERC20')).toBe(false); });
+});
+describe('investEmailStage', () => {
+  it('emails activation only when the plan is active', () => expect(investEmailStage('active', 'verified')).toBe('active'));
+  it('emails receipt confirmation once payment is verified', () => expect(investEmailStage('new', 'verified')).toBe('verified'));
+  it('emails a rejection', () => expect(investEmailStage('rejected', 'rejected')).toBe('rejected'));
+  it('sends no status email while awaiting review', () => expect(investEmailStage('new', 'awaiting')).toBeNull());
 });

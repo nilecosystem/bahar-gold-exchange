@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { canActivate } from '@/lib/commerce-rules';
 import { toast } from 'sonner';
+import { notifyInvestPaymentUpdate } from '@/lib/invest-email.functions';
 import type { Database } from '@/integrations/supabase/types';
 type Request = Database['public']['Tables']['invest_requests']['Row'];
 export function InvestmentPaymentsAdmin() {
@@ -19,7 +20,12 @@ function PaymentRow({request:r}:{request:Request}) {
  const save=async(payment_status:string,status=r.status)=>{
    if(!window.confirm(t('confirmOrder')))return;
    const {error}=await supabase.from('invest_requests').update({...draft,payment_method_id:draft.payment_method_id||null,paid_amount:draft.paid_amount?Number(draft.paid_amount):null,payment_status,status,paid_at:payment_status==='verified'?(r.paid_at??new Date().toISOString()):null}).eq('id',r.id);
-   if(error)toast.error(error.message);else{toast.success(t('saved'));qc.invalidateQueries({queryKey:['adm-invest-req']});qc.invalidateQueries({queryKey:['my-invest']});}
+   if(error)return void toast.error(error.message);
+   toast.success(t('saved'));qc.invalidateQueries({queryKey:['adm-invest-req']});qc.invalidateQueries({queryKey:['my-invest']});
+   if(payment_status==='verified'||payment_status==='rejected'||status==='active'){
+     try{const res=await notifyInvestPaymentUpdate({data:{id:r.id,origin:window.location.origin}});toast[res.emailed?'success':'warning'](t(res.emailed?'investEmailSent':'investEmailNotSent'));}
+     catch{toast.warning(t('investEmailNotSent'));}
+   }
  };
  return <details className="rounded-lg border border-border p-3"><summary className="cursor-pointer text-sm font-semibold">{lang==='fa'?plan?.name_fa:plan?.name_en} · {r.id.slice(0,8)} · {r.payment_status} · {t(`ivSt_${r.status}` as never)}</summary><div className="mt-3 grid gap-3 sm:grid-cols-2">
  {r.deposit_reference&&<div className="sm:col-span-2 space-y-1 border-b border-border pb-3"><b>{t('depositReported')}</b><p className="break-all" dir="ltr">{r.deposit_amount} · {r.deposit_reference}</p><p>{r.deposit_submitted_at?new Date(r.deposit_submitted_at).toLocaleString(lang):''}</p></div>}

@@ -3,7 +3,8 @@
 - [ ] Reference-site visual theme review — waiting for the user’s link
 - [x] Dedicated admin document-link publishing controls and accurate document availability
 - [x] Investment deposit submission pending admin receipt/execution confirmation; rule tests passed; authenticated E2E blocked by missing own-account session
-- [ ] Investment deposit email — blocked: DNS verification pending; notification trigger not implemented
+- [x] Investor emails: deposit-report confirmation and receipt verified / activated / rejected updates (real send untested — needs a signed-in customer)
+- [ ] Shopify order invoices — sent by Shopify itself; owner sets sender email/domain in Shopify Settings → Notifications
 - [ ] Stripe live activation — blocked: authorized merchant onboarding and integration required
 - [x] Admin payment setup: Iranian recipient card and holder, international provider recommendations only, explicit crypto asset/network configuration
 - [x] Product/service/investment WhatsApp consultation links; public/mobile browser verified

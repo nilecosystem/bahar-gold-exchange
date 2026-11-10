@@ -10,6 +10,7 @@ import { useUser } from "@/lib/auth";
 import { useI18n, type DictKey } from "@/lib/i18n";
 import { CommercePrice, Consultation } from '@/components/CommercePrice';
 import { canSubmitDeposit } from '@/lib/commerce-rules';
+import { submitInvestDeposit } from '@/lib/invest-email.functions';
 import type { Database } from '@/integrations/supabase/types';
 
 export const Route = createFileRoute("/invest")({
@@ -103,9 +104,11 @@ function InvestmentDeposit({ request: r }: { request: Database['public']['Tables
  const submit=async()=>{
    if(!Number.isFinite(Number(amount))||Number(amount)<=0||!reference.trim()||reference.length>200)return void toast.error(t('gwRequired'));
    setBusy(true);
-   const {error}=await supabase.rpc('submit_invest_deposit',{_id:r.id,_method:method,_amount:Number(amount),_reference:reference.trim()});
-   setBusy(false);if(error)return void toast.error(error.message);
-   toast.success(t('depositPending'));setReference('');qc.invalidateQueries({queryKey:['my-invest']});qc.invalidateQueries({queryKey:['adm-invest-req']});
+   let res: { emailed: boolean } | undefined;
+   try{res=await submitInvestDeposit({data:{id:r.id,method,amount:Number(amount),reference:reference.trim(),origin:window.location.origin}});}
+   catch(e){setBusy(false);return void toast.error(e instanceof Error?e.message:String(e));}
+   setBusy(false);
+   toast.success(t('depositPending'));if(res?.emailed)toast.success(t('depositEmailSent'));setReference('');qc.invalidateQueries({queryKey:['my-invest']});qc.invalidateQueries({queryKey:['adm-invest-req']});
  };
  return <div className="mt-4 space-y-3 max-w-xl">
    <p className="text-xs leading-6 text-muted-foreground">{t('depositNotice')}</p>
@@ -117,6 +120,6 @@ function InvestmentDeposit({ request: r }: { request: Database['public']['Tables
     <Button disabled={busy||!method} onClick={submit}>{t('depositSubmit')}</Button>
    </>}
    {r.deposit_reference&&<p className="break-all text-xs" dir="ltr">{r.deposit_amount} · {r.deposit_reference}</p>}
-   <p className="text-xs text-muted-foreground">{t('depositEmailUnavailable')}</p>
+   <p className="text-xs text-muted-foreground">{t('depositEmailInfo')}</p>
  </div>;
 }
