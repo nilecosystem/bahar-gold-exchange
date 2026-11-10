@@ -18,11 +18,16 @@ export default defineConfig({
       },
     }],
     resolve: {
-      alias: {
-        "entities/lib/decode.js": fileURLToPath(new URL("./node_modules/entities/lib/decode.js", import.meta.url)),
-        "entities/lib/encode.js": fileURLToPath(new URL("./node_modules/entities/lib/encode.js", import.meta.url)),
-        entities: fileURLToPath(new URL("./node_modules/entities", import.meta.url)),
-      },
+      // Route every `entities` import (old v4 `lib/*` paths and v6 subpaths) to the single
+      // hoisted v6 ESM build, so the build never depends on nested node_modules copies.
+      alias: [
+        { find: /^entities\/lib\/decode(\.js)?$/, replacement: fileURLToPath(new URL("./node_modules/entities/dist/esm/decode.js", import.meta.url)) },
+        { find: /^entities\/lib\/encode(\.js)?$/, replacement: fileURLToPath(new URL("./node_modules/entities/dist/esm/encode.js", import.meta.url)) },
+        { find: /^entities\/lib\/escape(\.js)?$/, replacement: fileURLToPath(new URL("./node_modules/entities/dist/esm/escape.js", import.meta.url)) },
+        { find: /^entities\/decode$/, replacement: fileURLToPath(new URL("./node_modules/entities/dist/esm/decode.js", import.meta.url)) },
+        { find: /^entities\/escape$/, replacement: fileURLToPath(new URL("./node_modules/entities/dist/esm/escape.js", import.meta.url)) },
+        { find: /^entities$/, replacement: fileURLToPath(new URL("./node_modules/entities/dist/esm/index.js", import.meta.url)) },
+      ],
     },
   },
   tanstackStart: {
