@@ -9,6 +9,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useUser } from "@/lib/auth";
 import { useI18n, type DictKey } from "@/lib/i18n";
 import { CommercePrice, Consultation } from '@/components/CommercePrice';
+import { canSubmitDeposit } from '@/lib/commerce-rules';
+import type { Database } from '@/integrations/supabase/types';
 
 export const Route = createFileRoute("/invest")({
   head: () => ({
@@ -50,7 +52,7 @@ function InvestPage() {
         })}
       </Tabs>
       <p className="mt-6 text-sm leading-7 text-muted-foreground">{t("payInvestInfo")}</p>
-      {mine.map(r=><div key={r.id} className="mt-3 border-b border-border py-3 text-sm"><b>{r.invest_plans?.name_en}</b><p>{t(`ivSt_${r.status}` as DictKey)} · {r.payment_status}</p><InvestmentInstructions methodId={r.payment_method_id}/></div>)}
+      {mine.map(r=><div key={r.id} className="mt-3 border-b border-border py-3 text-sm"><b>{r.invest_plans?.name_en}</b><p>{t(`ivSt_${r.status}` as DictKey)} · {r.payment_status === 'awaiting' ? t('depositPending') : r.payment_status}</p><InvestmentInstructions methodId={r.payment_method_id}/><InvestmentDeposit request={r}/></div>)}
       <p className="mt-6 text-xs leading-6 text-muted-foreground">{t("ivRisk")}</p>
     </main>
   );
@@ -91,4 +93,30 @@ function InvestmentInstructions({methodId}:{methodId:string|null}) {
  const {lang}=useI18n();const {data:m}=useQuery({queryKey:['invest-method',methodId],enabled:!!methodId,queryFn:async()=>{if(!methodId)return null;return (await supabase.from('payment_methods').select('*').eq('id',methodId).maybeSingle()).data;}});
  if(!m||!m.enabled||!m.invest_enabled)return null;
  return <div className="mt-2 text-muted-foreground"><p>{lang==='fa'?m.instructions_fa:m.instructions_en}</p><p className="break-all" dir="ltr">{m.wallet_address?`${m.asset} · ${m.network} · ${m.wallet_address}`:`${m.recipient_card??''} · ${m.recipient_name??''}`}</p></div>;
+}
+
+function InvestmentDeposit({ request: r }: { request: Database['public']['Tables']['invest_requests']['Row'] }) {
+ const {t,lang}=useI18n(); const qc=useQueryClient();
+ const [method,setMethod]=useState(r.payment_method_id??''); const [amount,setAmount]=useState(''); const [reference,setReference]=useState(''); const [busy,setBusy]=useState(false);
+ const {data:methods=[]}=useQuery({queryKey:['customer-invest-methods'],queryFn:async()=>{const {data,error}=await supabase.from('payment_methods').select('*').eq('enabled',true).eq('invest_enabled',true).in('kind',['crypto','card']).order('sort');if(error)throw error;return data??[];}});
+ if(!canSubmitDeposit(r.status,r.payment_status))return null;
+ const submit=async()=>{
+   if(!Number.isFinite(Number(amount))||Number(amount)<=0||!reference.trim()||reference.length>200)return void toast.error(t('gwRequired'));
+   setBusy(true);
+   const {error}=await supabase.rpc('submit_invest_deposit',{_id:r.id,_method:method,_amount:Number(amount),_reference:reference.trim()});
+   setBusy(false);if(error)return void toast.error(error.message);
+   toast.success(t('depositPending'));setReference('');qc.invalidateQueries({queryKey:['my-invest']});qc.invalidateQueries({queryKey:['adm-invest-req']});
+ };
+ return <div className="mt-4 space-y-3 max-w-xl">
+   <p className="text-xs leading-6 text-muted-foreground">{t('depositNotice')}</p>
+   {methods.length===0?<p>{t('depositNoMethod')}</p>:<>
+    <select aria-label={t('paymentMethods')} value={method} onChange={e=>setMethod(e.target.value)} className="w-full rounded-md border border-input bg-background p-2"><option value="">{t('choosePayment')}</option>{methods.map(m=><option key={m.id} value={m.id}>{lang==='fa'?m.name_fa:m.name_en} · {m.asset??m.currency} {m.network??''}</option>)}</select>
+    {method!==r.payment_method_id&&<InvestmentInstructions methodId={method}/>}
+    <label className="block space-y-1">{t('depositAmount')}<Input type="number" min="0" step="any" value={amount} onChange={e=>setAmount(e.target.value)}/></label>
+    <label className="block space-y-1">{t('depositReference')}<Input dir="ltr" maxLength={200} value={reference} onChange={e=>setReference(e.target.value)}/></label>
+    <Button disabled={busy||!method} onClick={submit}>{t('depositSubmit')}</Button>
+   </>}
+   {r.deposit_reference&&<p className="break-all text-xs" dir="ltr">{r.deposit_amount} · {r.deposit_reference}</p>}
+   <p className="text-xs text-muted-foreground">{t('depositEmailUnavailable')}</p>
+ </div>;
 }
