@@ -699,7 +699,7 @@ function PaymentsAdmin() {
           )}
           <div className="space-y-1 sm:col-span-2"><Label>{t("instructionsFa")}</Label><Textarea rows={2} value={m.instructions_fa} onChange={(e) => setM({ ...m, instructions_fa: e.target.value })} /></div>
           <div className="space-y-1 sm:col-span-2"><Label>{t('instructionsEn')}</Label><Textarea value={m.instructions_en} onChange={e=>setM({...m,instructions_en:e.target.value})}/></div>
-          {m.kind==='card'&&<><label>{t('recipientCard')}<Input dir="ltr" value={m.recipient_card} onChange={e=>setM({...m,recipient_card:e.target.value})}/></label><label>{t('recipientName')}<Input value={m.recipient_name} onChange={e=>setM({...m,recipient_name:e.target.value})}/></label>}
+          {m.kind==='card'&&<><label>{t('recipientCard')}<Input dir="ltr" value={m.recipient_card} onChange={e=>setM({...m,recipient_card:e.target.value})}/></label><label>{t('recipientName')}<Input value={m.recipient_name} onChange={e=>setM({...m,recipient_name:e.target.value})}/></label></>}
         </div>
         <Button variant="gold" onClick={addMethod}><Plus className="size-4" />{t("pmAddMethod")}</Button>
       </section>

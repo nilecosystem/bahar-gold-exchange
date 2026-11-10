@@ -26,8 +26,8 @@ export const Route = createFileRoute('/api/public/display-quotes')({ server: { h
     if(!res.ok) throw new Error(`USDT reference [${res.status}]: ${await res.text()}`);
     const body=await res.json() as {data:{amount:string}}; const rate=Number(body.data.amount);
     if(!(rate>0)) throw new Error('Invalid USDT/USD quote');
-    const now=new Date().toISOString(); quotes.USDT={units_per_usd:1/rate,quoted_at:now};
-    for(const c of crypto??[]) if(c.symbol!=='USDT'&&Number(c.price_usd)>0) quotes[c.symbol]={units_per_usd:1/(Number(c.price_usd)*rate),quoted_at:c.updated_at};
+    const now=new Date().toISOString(); quotes['USDT']={units_per_usd:1/rate,quoted_at:now};
+    for(const c of crypto??[]) if(c.symbol!=='USDT'&&Number(c.price_usd)>0&&c.updated_at) quotes[c.symbol]={units_per_usd:1/(Number(c.price_usd)*rate),quoted_at:c.updated_at};
   }catch(e){console.error('USDT/USD reference failed',e);}
   return Response.json(quotes,{headers:{'Cache-Control':'public, max-age=60'}});
 } } } });

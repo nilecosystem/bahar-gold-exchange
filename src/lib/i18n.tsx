@@ -5,6 +5,7 @@ export type Lang = "fa" | "en";
 
 const dict = {
   displayPrices: { fa: "نمایش قیمت‌ها", en: "Price display" },
+  instructionsEn: { fa: "توضیح برای مشتری (انگلیسی)", en: "Customer instructions (English)" },
   usdOnly: { fa: "فقط دلار — تمام محصولات", en: "USD only — all products" },
   consultBuy: { fa: "مشاوره خرید", en: "Purchase consultation" },
   consultInvest: { fa: "مشاوره سرمایه‌گذاری", en: "Investment consultation" },

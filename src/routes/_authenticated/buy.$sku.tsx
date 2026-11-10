@@ -165,6 +165,8 @@ function Buy() {
                     <span className="flex-1">{lang === "fa" ? m.name_fa : m.name_en}
                       {locked && <span className="block text-xs text-muted-foreground">{t("needsLevel")} {t(`kycL${m.min_kyc_level}` as DictKey)}</span>}
                       {payment === m.id && m.instructions_fa && lang === "fa" && <span className="block text-xs text-muted-foreground">{m.instructions_fa}</span>}
+                      {payment===m.id&&lang==='en'&&m.instructions_en&&<span className="block text-xs text-muted-foreground">{m.instructions_en}</span>}
+                      {payment===m.id&&m.recipient_card&&<span className="block break-all text-xs" dir="ltr">{m.recipient_card} · {m.recipient_name}</span>}
                       {payment === m.id && m.wallet_address && (
                         <span className="mt-2 block rounded-md border border-primary/30 bg-primary/5 p-2 text-xs">
                           <span className="mb-1 flex items-center gap-2 font-semibold text-primary">
