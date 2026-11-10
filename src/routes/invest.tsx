@@ -39,7 +39,7 @@ function InvestPage() {
       <h1 className="text-gold-gradient text-3xl font-extrabold">{t("ivTitle")}</h1>
       <p className="mt-2 text-sm leading-7 text-muted-foreground">{t("ivSub")}</p>
       <Tabs defaultValue="staking" className="mt-6">
-        <TabsList className="flex-wrap">{INVEST_KINDS.map((k) => <TabsTrigger key={k} value={k}>{t(`ivK_${k}`)}</TabsTrigger>)}</TabsList>
+        <TabsList className="grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-4">{INVEST_KINDS.map((k) => <TabsTrigger key={k} value={k}>{t(`ivK_${k}`)}</TabsTrigger>)}</TabsList>
         {INVEST_KINDS.map((k) => {
           const list = plans.filter((p) => p.kind === k);
           return (
