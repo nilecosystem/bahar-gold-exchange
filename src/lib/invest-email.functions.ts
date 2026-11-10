@@ -81,7 +81,7 @@ export const notifyInvestPaymentUpdate = createServerFn({ method: "POST" })
 
     const { data: req } = await sb
       .from("invest_requests")
-      .select("id,user_id,status,payment_status,paid_amount,paid_asset,payment_reference,execution_reference,admin_note,invest_plans(name_en)")
+      .select("id,user_id,status,payment_status,paid_amount,paid_asset,payment_reference,execution_reference,invest_plans(name_en)")
       .eq("id", data.id)
       .maybeSingle();
     if (!req) return { emailed: false, reason: "not_found" };
@@ -100,7 +100,6 @@ export const notifyInvestPaymentUpdate = createServerFn({ method: "POST" })
         stage,
         amount: stage !== "rejected" && req.paid_amount != null ? `${req.paid_amount} ${req.paid_asset ?? ""}`.trim() : undefined,
         reference: stage === "active" ? req.execution_reference ?? undefined : stage === "verified" ? req.payment_reference ?? undefined : undefined,
-        note: req.admin_note ?? undefined,
         requestId: req.id.slice(0, 8),
         url: data.origin ? `${data.origin}/invest` : undefined,
       },
