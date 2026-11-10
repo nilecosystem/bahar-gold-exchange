@@ -1,4 +1,7 @@
 # Roadmap
+- [ ] Unified admin payment setup: Iranian card transfers, eligible international provider, explicit crypto network/asset configuration; awaiting seller country/provider confirmation
+- [ ] Product/investment WhatsApp consultation links; awaiting owner's WhatsApp URL
+- [ ] Investment payment review and activation workflow in Payments tab; awaiting authorized investment/payment scope and verification policy
 - [x] NileEcosystem.com branding; admin-editable three-band footer, document/channel links and editable guides/legal pages (actual documents and legal review remain owner-supplied)
 - [x] Full investment plan detail editor and customer descriptions; verified authenticated save/readback; clarified market, investment and Shopify payment activation
 - [x] Two main storefront sections; admin-assigned groups; gift cards, software and USD/AED/GBP/EUR introduction categories (sales pending authorization); mobile/desktop and filtered category checked
