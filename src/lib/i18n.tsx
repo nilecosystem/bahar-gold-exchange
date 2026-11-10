@@ -649,10 +649,10 @@ export const defaultTexts = dict as Record<DictKey, { fa: string; en: string }>;
 export const hasKey = (k: string): k is DictKey => k in dict;
 
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: DictKey) => string };
-const I18nContext = createContext<Ctx>({ lang: "fa", setLang: () => {}, t: (k) => dict[k].fa });
+const I18nContext = createContext<Ctx>({ lang: "en", setLang: () => {}, t: (k) => dict[k].en });
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("fa");
+  const [lang, setLangState] = useState<Lang>("en");
   useEffect(() => {
     const saved = window.localStorage.getItem("lang");
     if (saved === "en" || saved === "fa") setLangState(saved);
