@@ -108,7 +108,7 @@ function InvestmentDeposit({ request: r }: { request: Database['public']['Tables
    try{res=await submitInvestDeposit({data:{id:r.id,method,amount:Number(amount),reference:reference.trim(),origin:window.location.origin}});}
    catch(e){setBusy(false);return void toast.error(e instanceof Error?e.message:String(e));}
    setBusy(false);
-   toast.success(t('depositPending'));if(res?.emailed)toast.success(t('investEmailSent'));setReference('');qc.invalidateQueries({queryKey:['my-invest']});qc.invalidateQueries({queryKey:['adm-invest-req']});
+   toast.success(t('depositPending'));if(res?.emailed)toast.success(t('depositEmailSent'));setReference('');qc.invalidateQueries({queryKey:['my-invest']});qc.invalidateQueries({queryKey:['adm-invest-req']});
  };
  return <div className="mt-4 space-y-3 max-w-xl">
    <p className="text-xs leading-6 text-muted-foreground">{t('depositNotice')}</p>

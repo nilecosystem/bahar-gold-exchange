@@ -16,6 +16,7 @@ const dict = {
   depositNotice: { fa: "واریز تنها با روش مجاز و احراز تأییدشده قابل ثبت است؛ فعال‌سازی نیازمند تأیید وصول و اجرای واقعی پلن است.", en: "Deposits require an approved identity level and an enabled method. Activation requires verified receipt and actual plan execution." },
   depositNoMethod: { fa: "هنوز روش واریز سرمایه‌گذاری فعال نشده است.", en: "No investment deposit method is enabled yet." },
   depositEmailInfo: { fa: "پس از ثبت اعلام واریز و هر تغییر وضعیت (تأیید وصول، فعال‌سازی یا رد)، ایمیلی به آدرس ثبت‌شدهٔ شما ارسال می‌شود.", en: "We email your registered address when you report a deposit and when its status changes (receipt confirmed, activated or rejected)." },
+  depositEmailSent: { fa: "ایمیل تأیید ثبت واریز به آدرس شما ارسال شد.", en: "A confirmation email was sent to your registered address." },
   investEmailSent: { fa: "ایمیل اطلاع‌رسانی برای سرمایه‌گذار ارسال شد.", en: "Notification email sent to the investor." },
   investEmailNotSent: { fa: "وضعیت ذخیره شد، اما ایمیل ارسال نشد (آدرس ایمیل ثبت نشده یا مسدود است).", en: "Status saved, but the email was not sent (no registered email or the address is blocked)." },
   depositReported: { fa: "اعلام مشتری — تأییدنشده", en: "Customer report — unverified" },
