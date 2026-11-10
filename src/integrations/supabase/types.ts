@@ -523,6 +523,7 @@ export type Database = {
       }
       menu_items: {
         Row: {
+          footer_group: string
           href: string
           id: string
           label_en: string
@@ -532,6 +533,7 @@ export type Database = {
           visible: boolean
         }
         Insert: {
+          footer_group?: string
           href: string
           id?: string
           label_en: string
@@ -541,6 +543,7 @@ export type Database = {
           visible?: boolean
         }
         Update: {
+          footer_group?: string
           href?: string
           id?: string
           label_en?: string

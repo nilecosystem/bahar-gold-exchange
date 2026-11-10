@@ -1,0 +1,1 @@
+ALTER TABLE public.menu_items ADD COLUMN footer_group text NOT NULL DEFAULT 'ecosystem'; ALTER TABLE public.menu_items ADD CONSTRAINT menu_items_footer_group_check CHECK (footer_group IN ('ecosystem','documents','guides','products','channels','risk','legal'));
