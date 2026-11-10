@@ -1,8 +1,9 @@
 # Roadmap
+- [x] Managed email infrastructure scaffolded for notify.nileecosystem.com; sending awaits DNS verification; welcome/invoice triggers remain separate unfinished tasks
 - [ ] Reference-site visual theme review — waiting for the user’s link
 - [x] Dedicated admin document-link publishing controls and accurate document availability
 - [x] Investment deposit submission pending admin receipt/execution confirmation; rule tests passed; authenticated E2E blocked by missing own-account session
-- [ ] Investment deposit email — blocked: sender domain not configured
+- [ ] Investment deposit email — blocked: DNS verification pending; notification trigger not implemented
 - [ ] Stripe live activation — blocked: authorized merchant onboarding and integration required
 - [x] Admin payment setup: Iranian recipient card and holder, international provider recommendations only, explicit crypto asset/network configuration
 - [x] Product/service/investment WhatsApp consultation links; public/mobile browser verified
@@ -106,7 +107,7 @@
 - [x] /crypto: direct buy with crypto payment method selection
 - [x] /build page: token/platform/software order form with prices
 - [x] Admin: crypto buy order stepper (payment, tx, send)
-- [ ] Email domain + invoice/welcome emails (needs user domain)
+- [ ] Invoice/welcome email triggers — infrastructure ready; DNS verification pending
 - [x] Dev service prices editable in admin
 - [x] Real crypto payment methods with user wallets
 - [x] /invest: staking/farming/LP v3/v2 plans (OKX staking seeded inactive), admin CRUD, requests
