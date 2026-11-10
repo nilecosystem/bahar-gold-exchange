@@ -18,12 +18,12 @@ export function SiteHeader() {
 
   return (
     <header className="site-header sticky top-0 z-40 border-b border-primary/25 bg-background/80 shadow-gold backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
-        <Link to="/" className="flex items-center gap-2 font-bold text-primary">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
+        <Link to="/" className="flex shrink-0 items-center gap-2 font-bold text-primary">
           <img src={emblem.url} alt="" width={32} height={32} className="size-8 rounded-lg" />
           <span>{t("brand")}</span>
         </Link>
-        <nav className="hidden flex-1 items-center gap-1 md:flex">
+        <nav className="order-3 hidden w-full flex-wrap items-center gap-1 md:flex">
           {menu.map((m) => <MenuLink key={m.id} item={m} className={linkCls} activeClassName={active.className} />)}
           {user && (
             <>

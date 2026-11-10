@@ -1,6 +1,6 @@
 # Roadmap
-- [ ] NileEcosystem.com branding; admin-editable three-band footer, documents, guides, channels and legal pages
-- [ ] Full investment plan detail editor and customer descriptions; explain actual payment activation across market, investment and Shopify
+- [x] NileEcosystem.com branding; admin-editable three-band footer, document/channel links and editable guides/legal pages (actual documents and legal review remain owner-supplied)
+- [x] Full investment plan detail editor and customer descriptions; verified authenticated save/readback; clarified market, investment and Shopify payment activation
 - [x] Two main storefront sections; admin-assigned groups; gift cards, software and USD/AED/GBP/EUR introduction categories (sales pending authorization); mobile/desktop and filtered category checked
 - [x] Add store-grounded AI coin/delivery assistant with browser-only threaded history; mobile/desktop UI, history reload and real Gateway first/follow-up answers verified
 - [x] Verify signed-in assistant flow through UI
