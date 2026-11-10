@@ -7,14 +7,14 @@ import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { useUser } from "@/lib/auth";
-import { useI18n } from "@/lib/i18n";
+import { useI18n, type DictKey } from "@/lib/i18n";
 
 export const Route = createFileRoute("/invest")({
   head: () => ({
     meta: [
-      { title: "سرمایه‌گذاری ارز دیجیتال: استیکینگ، فارمینگ و نقدینگی | NilUSDT(NUshop)" },
+      { title: "سرمایه‌گذاری ارز دیجیتال: استیکینگ، فارمینگ و نقدینگی | NileEcosystem.com" },
       { name: "description", content: "پلن‌های استیکینگ، فارمینگ و تأمین نقدینگی V2 و V3 با سود سالانه مشخص." },
-      { property: "og:title", content: "سرمایه‌گذاری ارز دیجیتال | NilUSDT(NUshop)" },
+      { property: "og:title", content: "سرمایه‌گذاری ارز دیجیتال | NileEcosystem.com" },
       { property: "og:description", content: "استیکینگ، فارمینگ و استخر نقدینگی V2/V3." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -46,12 +46,13 @@ function InvestPage() {
           );
         })}
       </Tabs>
+      <p className="mt-6 text-sm leading-7 text-muted-foreground">{t("payInvestInfo")}</p>
       <p className="mt-6 text-xs leading-6 text-muted-foreground">{t("ivRisk")}</p>
     </main>
   );
 }
 
-type Plan = { id: string; asset: string; name_fa: string; name_en: string; apy_pct: number | null; lock_days: number; min_amount: number | null; platform: string | null; note_fa: string | null; note_en: string | null };
+type Plan = { kind: string; apy_updated_at?: string | null; id: string; asset: string; name_fa: string; name_en: string; apy_pct: number | null; lock_days: number; min_amount: number | null; platform: string | null; note_fa: string | null; note_en: string | null };
 
 function PlanCard({ p }: { p: Plan }) {
   const { t, lang } = useI18n();
@@ -69,10 +70,10 @@ function PlanCard({ p }: { p: Plan }) {
     toast.success(t("ivSent")); setAmt(""); qc.invalidateQueries({ queryKey: ["my-invest"] });
   };
   return (
-    <div className="rounded-xl border border-border bg-card/85 p-4 backdrop-blur">
+    <div className="rounded-lg border border-border bg-card/85 p-4 backdrop-blur">
       <div className="flex items-center justify-between"><b>{lang === "fa" ? p.name_fa : p.name_en}</b>{p.apy_pct != null && <span className="font-bold text-primary" dir="ltr">{Number(p.apy_pct)}% APY</span>}</div>
       <p className="mt-1 text-xs text-muted-foreground">{p.lock_days > 0 ? `${t("ivLock")}: ${p.lock_days} ${t("days")}` : t("ivFlexible")}{p.platform ? ` · ${p.platform}` : ""}{p.min_amount ? ` · min ${p.min_amount} ${p.asset}` : ""}</p>
-      {(lang === "fa" ? p.note_fa : p.note_en) && <p className="mt-1 text-xs">{lang === "fa" ? p.note_fa : p.note_en}</p>}
+      <p className="mt-3 whitespace-pre-line text-sm leading-6 text-muted-foreground">{(lang === "fa" ? p.note_fa : p.note_en) || t(`ivDefault_${p.kind}` as DictKey)}</p>
       {user ? (
         <div className="mt-3 flex gap-2"><Input dir="ltr" type="number" placeholder={p.asset} value={amt} onChange={(e) => setAmt(e.target.value)} /><Button disabled={busy} onClick={submit}>{t("ivJoin")}</Button></div>
       ) : <Button className="mt-3 w-full" variant="outline" asChild><Link to="/auth">{t("signIn")}</Link></Button>}

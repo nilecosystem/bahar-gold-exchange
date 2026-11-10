@@ -49,3 +49,5 @@ use the editor.
 - Crypto prices come from OKX spot USDT tickers via the throttled public route `/api/public/refresh-crypto` (≤1 fetch/min) into `crypto_assets`; first run seeds all OKX pairs, afterwards only admin-listed symbols are priced.
 - Online card payment uses Zarinpal: `startPayment` server fn creates the request; `/api/public/pay/zarinpal` verifies with the gateway (and the stored authority) before marking the order paid and recording paid_amount.
 - OKX staking plan APYs refresh via throttled public route `/api/public/refresh-invest` (≤1 fetch/6h, pinged from /invest and admin) from OKX's public Simple Earn rate summary; no cron needed.
+- Ecosystem informational/legal pages use a validated `/ecosystem/$page` registry and bilingual site_content overrides; footer attachments and channel URLs use menu_items.footer_group so existing admin-only RLS protects edits without fabricated documents.
+- Investment detail editing uses existing invest_plans fields with draft validation; displayed descriptions fall back to type-specific risk explanations, and investment requests must not be represented as a connected payment or custody service.

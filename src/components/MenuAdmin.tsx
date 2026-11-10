@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { ArrowDown, ArrowUp, Eye, EyeOff, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Eye, EyeOff, Trash2, Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/lib/i18n";
 import type { MenuItem } from "@/lib/menu";
+import type { DictKey } from "@/lib/i18n";
+const GROUPS: Record<string, DictKey> = { ecosystem: "ecoAbout", documents: "ecoDocuments", guides: "ecoGuides", products: "ecoProducts", channels: "ecoChannels", risk: "ecoRisk", legal: "ecoTerms" };
 
 const validHref = (h: string) => /^\/[\w\-/?=&.%]*$/.test(h) || /^https:\/\/[^\s]+$/.test(h);
 
@@ -14,7 +16,8 @@ export function MenuAdmin() {
   const { t, lang } = useI18n();
   const qc = useQueryClient();
   const [items, setItems] = useState<MenuItem[]>([]);
-  const [form, setForm] = useState({ location: "header", label_fa: "", label_en: "", href: "" });
+  const [form, setForm] = useState({ location: "header", footer_group: "ecosystem", label_fa: "", label_en: "", href: "" });
+  const [editing, setEditing] = useState<string | null>(null);
 
   const load = async () => setItems(((await supabase.from("menu_items").select("*").order("sort")).data ?? []) as MenuItem[]);
   useEffect(() => { load(); }, []);
@@ -23,12 +26,13 @@ export function MenuAdmin() {
   const add = async () => {
     if (!form.label_fa.trim() || !form.label_en.trim() || !validHref(form.href.trim())) { toast.error(t("invalidMenu")); return; }
     const sort = Math.max(0, ...items.filter((i) => i.location === form.location).map((i) => i.sort)) + 1;
-    const { error } = await supabase.from("menu_items").insert({ ...form, href: form.href.trim(), sort });
+    const values = { ...form, href: form.href.trim() };
+    const { error } = editing ? await supabase.from("menu_items").update(values).eq("id", editing) : await supabase.from("menu_items").insert({ ...values, sort });
     if (error) { toast.error(t("genericError")); return; }
-    setForm({ ...form, label_fa: "", label_en: "", href: "" }); done();
+    setForm({ ...form, label_fa: "", label_en: "", href: "" }); setEditing(null); done();
   };
-  const patch = async (id: string, p: Partial<MenuItem>) => { await supabase.from("menu_items").update(p).eq("id", id); done(); };
-  const remove = async (id: string) => { await supabase.from("menu_items").delete().eq("id", id); done(); };
+  const patch = async (id: string, p: Partial<MenuItem>) => { const { error } = await supabase.from("menu_items").update(p).eq("id", id); if (error) return void toast.error(error.message); done(); };
+  const remove = async (id: string) => { if (!confirm(t("delete") + "?")) return; const { error } = await supabase.from("menu_items").delete().eq("id", id); if (error) return void toast.error(error.message); done(); };
   const move = async (list: MenuItem[], i: number, dir: -1 | 1) => {
     const a = list[i], b = list[i + dir]; if (!a || !b) return;
     await supabase.from("menu_items").update({ sort: b.sort }).eq("id", a.id);
@@ -48,6 +52,7 @@ export function MenuAdmin() {
             {list.map((m, i) => (
               <div key={m.id} className={`flex flex-wrap items-center gap-2 rounded-md border border-border p-2 text-sm ${m.visible ? "" : "opacity-50"}`}>
                 <span className="flex-1">{lang === "fa" ? m.label_fa : m.label_en} <span className="text-xs text-muted-foreground" dir="ltr">{m.href}</span></span>
+                <Button size="icon" variant="ghost" aria-label={t("save") + " / " + t("menuLink")} title={t("menuLink")} onClick={() => { setEditing(m.id); setForm({ location: m.location, footer_group: m.footer_group, label_fa: m.label_fa, label_en: m.label_en, href: m.href }); }}><Pencil className="size-4" /></Button>
                 <Button size="icon" variant="ghost" aria-label="up" onClick={() => move(list, i, -1)}><ArrowUp className="size-4" /></Button>
                 <Button size="icon" variant="ghost" aria-label="down" onClick={() => move(list, i, 1)}><ArrowDown className="size-4" /></Button>
                 <Button size="icon" variant="ghost" aria-label="visible" onClick={() => patch(m.id, { visible: !m.visible })}>{m.visible ? <Eye className="size-4" /> : <EyeOff className="size-4" />}</Button>
@@ -58,14 +63,16 @@ export function MenuAdmin() {
         );
       })}
       <div className="grid gap-2 sm:grid-cols-4">
-        <select className="rounded-md border border-input bg-background p-2 text-sm" value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })}>
+        <select aria-label={t("menuFooter")} className="rounded-md border border-input bg-background p-2 text-sm" value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })}>
           <option value="header">{t("menuHeader")}</option><option value="footer">{t("menuFooter")}</option>
         </select>
+        {form.location === "footer" && <select aria-label={t("ecoContentAdmin")} className="rounded-md border border-input bg-background p-2 text-sm" value={form.footer_group} onChange={(e) => setForm({ ...form, footer_group: e.target.value })}>{Object.entries(GROUPS).map(([key, label]) => <option key={key} value={key}>{t(label)}</option>)}</select>}
         <Input placeholder={t("nameFa")} value={form.label_fa} onChange={(e) => setForm({ ...form, label_fa: e.target.value })} />
         <Input dir="ltr" placeholder={t("nameEn")} value={form.label_en} onChange={(e) => setForm({ ...form, label_en: e.target.value })} />
         <Input dir="ltr" placeholder={t("menuLink")} value={form.href} onChange={(e) => setForm({ ...form, href: e.target.value })} />
       </div>
-      <Button variant="gold" onClick={add}>{t("menuAdd")}</Button>
+      <Button variant="gold" onClick={add}>{editing ? t("save") : t("menuAdd")}</Button>
+      {editing && <Button variant="outline" onClick={() => { setEditing(null); setForm({ ...form, label_fa: "", label_en: "", href: "" }); }}>{t("back")}</Button>}
     </section>
   );
 }

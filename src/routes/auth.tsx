@@ -12,9 +12,9 @@ import { KycLadder } from "@/components/KycLadder";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "ورود و ثبت‌نام | NilUSDT(NUshop)" },
+      { title: "ورود و ثبت‌نام | NileEcosystem.com" },
       { name: "description", content: "ورود یا ساخت حساب برای خرید سکه بهار آزادی." },
-      { property: "og:title", content: "ورود و ثبت‌نام | NilUSDT(NUshop)" },
+      { property: "og:title", content: "ورود و ثبت‌نام | NileEcosystem.com" },
       { property: "og:description", content: "ورود یا ساخت حساب برای خرید سکه بهار آزادی." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -14,9 +14,9 @@ import { formatMoney, useI18n } from "@/lib/i18n";
 export const Route = createFileRoute("/build")({
   head: () => ({
     meta: [
-      { title: "سفارش ساخت توکن، پلتفرم و نرم‌افزار کریپتو | NilUSDT(NUshop)" },
+      { title: "سفارش ساخت توکن، پلتفرم و نرم‌افزار کریپتو | NileEcosystem.com" },
       { name: "description", content: "ثبت سفارش ساخت توکن، NFT، صرافی، کیف پول و ربات ترید با قیمت شروع مشخص." },
-      { property: "og:title", content: "سفارش ساخت توکن و پلتفرم | NilUSDT(NUshop)" },
+      { property: "og:title", content: "سفارش ساخت توکن و پلتفرم | NileEcosystem.com" },
       { property: "og:description", content: "ساخت توکن، پلتفرم و نرم‌افزار ارز دیجیتال با فرم سفارش آنلاین." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -8,10 +8,10 @@ import { useLivePrices, useUsdPrices } from "@/lib/prices";
 export const Route = createFileRoute("/rates")({
   head: () => ({
     meta: [
-      { title: "نرخ زنده دلار و تاریخچه | NilUSDT(NUshop)" },
-      { name: "description", content: "نرخ لحظه‌ای دلار و تاریخچهٔ تغییرات آن در فروشگاه NilUSDT(NUshop)؛ مبنای محاسبهٔ قیمت تومانی محصولات." },
-      { property: "og:title", content: "نرخ زنده دلار و تاریخچه | NilUSDT(NUshop)" },
-      { property: "og:description", content: "نرخ لحظه‌ای دلار و تاریخچهٔ نرخ‌ها، مبنای قیمت تومانی محصولات NilUSDT(NUshop)." },
+      { title: "نرخ زنده دلار و تاریخچه | NileEcosystem.com" },
+      { name: "description", content: "نرخ لحظه‌ای دلار و تاریخچهٔ تغییرات آن در فروشگاه NileEcosystem.com؛ مبنای محاسبهٔ قیمت تومانی محصولات." },
+      { property: "og:title", content: "نرخ زنده دلار و تاریخچه | NileEcosystem.com" },
+      { property: "og:description", content: "نرخ لحظه‌ای دلار و تاریخچهٔ نرخ‌ها، مبنای قیمت تومانی محصولات NileEcosystem.com." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

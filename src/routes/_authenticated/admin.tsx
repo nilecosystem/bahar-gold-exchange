@@ -28,7 +28,7 @@ import { ShippingAdmin } from "@/components/ShippingAdmin";
 import { categoryGroup, groupLabels, storefrontGroups, type StorefrontGroup } from "@/lib/storefront";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => storePageHead("مدیریت فروشگاه", "مدیریت محصولات، دسته‌ها، قیمت‌ها، پرداخت و سفارش‌های فروشگاه NilUSDT(NUshop)."),
+  head: () => storePageHead("مدیریت فروشگاه", "مدیریت محصولات، دسته‌ها، قیمت‌ها، پرداخت و سفارش‌های فروشگاه NileEcosystem.com."),
   component: Admin,
 });
 

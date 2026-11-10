@@ -13,9 +13,9 @@ import { categoryGroup, groupLabels, storefrontSections } from "@/lib/storefront
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "NilUSDT(NUshop) | Your Digital Value Store" },
+      { title: "NileEcosystem.com | Your Digital Value Store" },
       { name: "description", content: "اولین فروشگاه با قابلیت عرضه جنس‌های خارجی در ایران و ارائه محصولات ایرانی به اقصی نقاط دنیا." },
-      { property: "og:title", content: "NilUSDT(NUshop) | Your Digital Value Store" },
+      { property: "og:title", content: "NileEcosystem.com | Your Digital Value Store" },
       { property: "og:description", content: "عرضه جنس‌های خارجی در ایران و محصولات ایرانی به سراسر دنیا." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

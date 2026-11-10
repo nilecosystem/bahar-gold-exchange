@@ -190,6 +190,13 @@
       "when": 1794182770268,
       "tag": "0026_invest_apy_updated_at",
       "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1794294049417,
+      "tag": "0027_footer_link_groups",
+      "breakpoints": true
     }
   ]
 }

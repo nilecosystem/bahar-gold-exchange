@@ -28,6 +28,7 @@ import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedSupportRouteImport } from './routes/_authenticated/support'
 import { Route as ApiCoinChatRouteImport } from './routes/api/coin-chat'
 import { Route as AssistantThreadIdRouteImport } from './routes/assistant.$threadId'
+import { Route as EcosystemPageRouteImport } from './routes/ecosystem.$page'
 import { Route as ShippingIdRouteImport } from './routes/shipping.$id'
 import { Route as AuthenticatedBuySkuRouteImport } from './routes/_authenticated/buy.$sku'
 import { Route as AuthenticatedInvoiceIdRouteImport } from './routes/_authenticated/invoice.$id'
@@ -130,6 +131,11 @@ const AssistantThreadIdRoute = AssistantThreadIdRouteImport.update({
   path: '/$threadId',
   getParentRoute: () => AssistantRoute,
 } as any)
+const EcosystemPageRoute = EcosystemPageRouteImport.update({
+  id: '/ecosystem/$page',
+  path: '/ecosystem/$page',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShippingIdRoute = ShippingIdRouteImport.update({
   id: '/shipping/$id',
   path: '/shipping/$id',
@@ -185,6 +191,7 @@ export interface FileRoutesByFullPath {
   '/support': typeof AuthenticatedSupportRoute
   '/api/coin-chat': typeof ApiCoinChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
+  '/ecosystem/$page': typeof EcosystemPageRoute
   '/shipping/$id': typeof ShippingIdRoute
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/invoice/$id': typeof AuthenticatedInvoiceIdRoute
@@ -212,6 +219,7 @@ export interface FileRoutesByTo {
   '/support': typeof AuthenticatedSupportRoute
   '/api/coin-chat': typeof ApiCoinChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
+  '/ecosystem/$page': typeof EcosystemPageRoute
   '/shipping/$id': typeof ShippingIdRoute
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/invoice/$id': typeof AuthenticatedInvoiceIdRoute
@@ -241,6 +249,7 @@ export interface FileRoutesById {
   '/_authenticated/support': typeof AuthenticatedSupportRoute
   '/api/coin-chat': typeof ApiCoinChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
+  '/ecosystem/$page': typeof EcosystemPageRoute
   '/shipping/$id': typeof ShippingIdRoute
   '/_authenticated/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/_authenticated/invoice/$id': typeof AuthenticatedInvoiceIdRoute
@@ -270,6 +279,7 @@ export interface FileRouteTypes {
     | '/support'
     | '/api/coin-chat'
     | '/assistant/$threadId'
+    | '/ecosystem/$page'
     | '/shipping/$id'
     | '/buy/$sku'
     | '/invoice/$id'
@@ -297,6 +307,7 @@ export interface FileRouteTypes {
     | '/support'
     | '/api/coin-chat'
     | '/assistant/$threadId'
+    | '/ecosystem/$page'
     | '/shipping/$id'
     | '/buy/$sku'
     | '/invoice/$id'
@@ -325,6 +336,7 @@ export interface FileRouteTypes {
     | '/_authenticated/support'
     | '/api/coin-chat'
     | '/assistant/$threadId'
+    | '/ecosystem/$page'
     | '/shipping/$id'
     | '/_authenticated/buy/$sku'
     | '/_authenticated/invoice/$id'
@@ -349,6 +361,7 @@ export interface RootRouteChildren {
   RulesRoute: typeof RulesRoute
   ShopRoute: typeof ShopRoute
   ApiCoinChatRoute: typeof ApiCoinChatRoute
+  EcosystemPageRoute: typeof EcosystemPageRoute
   ShippingIdRoute: typeof ShippingIdRoute
   ApiPublicRefreshCryptoRoute: typeof ApiPublicRefreshCryptoRoute
   ApiPublicRefreshInvestRoute: typeof ApiPublicRefreshInvestRoute
@@ -491,6 +504,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AssistantThreadIdRouteImport
       parentRoute: typeof AssistantRoute
     }
+    '/ecosystem/$page': {
+      id: '/ecosystem/$page'
+      path: '/ecosystem/$page'
+      fullPath: '/ecosystem/$page'
+      preLoaderRoute: typeof EcosystemPageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shipping/$id': {
       id: '/shipping/$id'
       path: '/shipping/$id'
@@ -591,6 +611,7 @@ const rootRouteChildren: RootRouteChildren = {
   RulesRoute: RulesRoute,
   ShopRoute: ShopRoute,
   ApiCoinChatRoute: ApiCoinChatRoute,
+  EcosystemPageRoute: EcosystemPageRoute,
   ShippingIdRoute: ShippingIdRoute,
   ApiPublicRefreshCryptoRoute: ApiPublicRefreshCryptoRoute,
   ApiPublicRefreshInvestRoute: ApiPublicRefreshInvestRoute,

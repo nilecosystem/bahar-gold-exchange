@@ -13,9 +13,9 @@ import { formatMoney, useI18n } from "@/lib/i18n";
 export const Route = createFileRoute("/crypto-sell")({
   head: () => ({
     meta: [
-      { title: "فروش ارز دیجیتال و دریافت تومان | NilUSDT(NUshop)" },
+      { title: "فروش ارز دیجیتال و دریافت تومان | NileEcosystem.com" },
       { name: "description", content: "ارز دیجیتال خود را بفروشید و مبلغ تومانی را به شماره شبا دریافت کنید." },
-      { property: "og:title", content: "فروش ارز دیجیتال | NilUSDT(NUshop)" },
+      { property: "og:title", content: "فروش ارز دیجیتال | NileEcosystem.com" },
       { property: "og:description", content: "ثبت درخواست فروش ارز دیجیتال و واریز تومان به حساب بانکی." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
