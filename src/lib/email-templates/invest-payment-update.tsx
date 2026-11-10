@@ -71,7 +71,7 @@ const Email = ({ name, plan, stage = "verified", amount, reference, note, reques
 
 export const template = {
   component: Email,
-  subject: (d: Record<string, any>) => `${(copy[d.stage as Stage] ?? copy.verified).title} | NileEcosystem.com`,
+  subject: (d: Record<string, any>) => `${(copy[d['stage'] as Stage] ?? copy.verified).title} | NileEcosystem.com`,
   displayName: "Investment payment update",
   previewData: { name: "Sara", plan: "USDT Flexible Staking", stage: "active", amount: "500 USDT", reference: "OKX-EXEC-123", requestId: "8f2c1a0b", url: "https://nileecosystem.com/invest" },
 } satisfies TemplateEntry;
