@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
 import { useUser } from "@/lib/auth";
 import { useI18n, type DictKey } from "@/lib/i18n";
+import { CommercePrice, Consultation } from '@/components/CommercePrice';
 
 export const Route = createFileRoute("/invest")({
   head: () => ({
@@ -27,6 +28,8 @@ const INVEST_KINDS = ["staking", "farming", "lp_v3", "lp_v2"] as const;
 
 function InvestPage() {
   const { t } = useI18n();
+  const {user}=useUser();
+  const {data:mine=[]}=useQuery({queryKey:['my-invest',user?.id],enabled:!!user,queryFn:async()=>{const {data,error}=await supabase.from('invest_requests').select('*,invest_plans(name_en,name_fa)').order('created_at',{ascending:false});if(error)throw error;return data??[];}});
   useEffect(() => { fetch("/api/public/refresh-invest", { method: "POST" }).catch(() => {}); }, []);
   const { data: plans = [] } = useQuery({ queryKey: ["invest-plans"], queryFn: async () => (await supabase.from("invest_plans").select("*").eq("active", true).order("sort")).data ?? [] });
   return (
@@ -47,6 +50,7 @@ function InvestPage() {
         })}
       </Tabs>
       <p className="mt-6 text-sm leading-7 text-muted-foreground">{t("payInvestInfo")}</p>
+      {mine.map(r=><div key={r.id} className="mt-3 border-b border-border py-3 text-sm"><b>{r.invest_plans?.name_en}</b><p>{t(`ivSt_${r.status}` as DictKey)} · {r.payment_status}</p><InvestmentInstructions methodId={r.payment_method_id}/></div>)}
       <p className="mt-6 text-xs leading-6 text-muted-foreground">{t("ivRisk")}</p>
     </main>
   );
@@ -60,6 +64,7 @@ function PlanCard({ p }: { p: Plan }) {
   const qc = useQueryClient();
   const [amt, setAmt] = useState("");
   const [busy, setBusy] = useState(false);
+  const {data:asset}=useQuery({queryKey:['plan-asset-price',p.asset],queryFn:async()=>(await supabase.from('crypto_assets').select('price_usd').eq('symbol',p.asset).maybeSingle()).data});
   const submit = async () => {
     const a = Number(amt);
     if (!(a > 0) || (p.min_amount && a < Number(p.min_amount))) return void toast.error(t("ivBadAmt"));
@@ -74,9 +79,16 @@ function PlanCard({ p }: { p: Plan }) {
       <div className="flex items-center justify-between"><b>{lang === "fa" ? p.name_fa : p.name_en}</b>{p.apy_pct != null && <span className="font-bold text-primary" dir="ltr">{Number(p.apy_pct)}% APY</span>}</div>
       <p className="mt-1 text-xs text-muted-foreground">{p.lock_days > 0 ? `${t("ivLock")}: ${p.lock_days} ${t("days")}` : t("ivFlexible")}{p.platform ? ` · ${p.platform}` : ""}{p.min_amount ? ` · min ${p.min_amount} ${p.asset}` : ""}</p>
       <p className="mt-3 whitespace-pre-line text-sm leading-6 text-muted-foreground">{(lang === "fa" ? p.note_fa : p.note_en) || t(`ivDefault_${p.kind}` as DictKey)}</p>
+      <CommercePrice usd={asset?.price_usd?Number(asset.price_usd)*Number(amt||p.min_amount||0):null}/><Consultation investment/>
       {user ? (
         <div className="mt-3 flex gap-2"><Input dir="ltr" type="number" placeholder={p.asset} value={amt} onChange={(e) => setAmt(e.target.value)} /><Button disabled={busy} onClick={submit}>{t("ivJoin")}</Button></div>
       ) : <Button className="mt-3 w-full" variant="outline" asChild><Link to="/auth">{t("signIn")}</Link></Button>}
     </div>
   );
+}
+
+function InvestmentInstructions({methodId}:{methodId:string|null}) {
+ const {lang}=useI18n();const {data:m}=useQuery({queryKey:['invest-method',methodId],enabled:!!methodId,queryFn:async()=>{if(!methodId)return null;return (await supabase.from('payment_methods').select('*').eq('id',methodId).maybeSingle()).data;}});
+ if(!m||!m.enabled||!m.invest_enabled)return null;
+ return <div className="mt-2 text-muted-foreground"><p>{lang==='fa'?m.instructions_fa:m.instructions_en}</p><p className="break-all" dir="ltr">{m.wallet_address?`${m.asset} · ${m.network} · ${m.wallet_address}`:`${m.recipient_card??''} · ${m.recipient_name??''}`}</p></div>;
 }
