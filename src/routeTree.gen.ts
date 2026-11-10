@@ -22,7 +22,6 @@ import { Route as InvestRouteImport } from './routes/invest'
 import { Route as RatesRouteImport } from './routes/rates'
 import { Route as RulesRouteImport } from './routes/rules'
 import { Route as ShopRouteImport } from './routes/shop'
-import { Route as StoreRouteImport } from './routes/store'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
@@ -30,7 +29,6 @@ import { Route as AuthenticatedSupportRouteImport } from './routes/_authenticate
 import { Route as ApiCoinChatRouteImport } from './routes/api/coin-chat'
 import { Route as AssistantThreadIdRouteImport } from './routes/assistant.$threadId'
 import { Route as ShippingIdRouteImport } from './routes/shipping.$id'
-import { Route as StoreHandleRouteImport } from './routes/store.$handle'
 import { Route as AuthenticatedBuySkuRouteImport } from './routes/_authenticated/buy.$sku'
 import { Route as AuthenticatedInvoiceIdRouteImport } from './routes/_authenticated/invoice.$id'
 import { Route as ApiPublicRefreshCryptoRouteImport } from './routes/api/public/refresh-crypto'
@@ -102,11 +100,6 @@ const ShopRoute = ShopRouteImport.update({
   path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
-const StoreRoute = StoreRouteImport.update({
-  id: '/store',
-  path: '/store',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
   id: '/account',
   path: '/account',
@@ -141,11 +134,6 @@ const ShippingIdRoute = ShippingIdRouteImport.update({
   id: '/shipping/$id',
   path: '/shipping/$id',
   getParentRoute: () => rootRouteImport,
-} as any)
-const StoreHandleRoute = StoreHandleRouteImport.update({
-  id: '/$handle',
-  path: '/$handle',
-  getParentRoute: () => StoreRoute,
 } as any)
 const AuthenticatedBuySkuRoute = AuthenticatedBuySkuRouteImport.update({
   id: '/buy/$sku',
@@ -191,7 +179,6 @@ export interface FileRoutesByFullPath {
   '/rates': typeof RatesRoute
   '/rules': typeof RulesRoute
   '/shop': typeof ShopRoute
-  '/store': typeof StoreRouteWithChildren
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/orders': typeof AuthenticatedOrdersRoute
@@ -199,7 +186,6 @@ export interface FileRoutesByFullPath {
   '/api/coin-chat': typeof ApiCoinChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/shipping/$id': typeof ShippingIdRoute
-  '/store/$handle': typeof StoreHandleRoute
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/invoice/$id': typeof AuthenticatedInvoiceIdRoute
   '/api/public/refresh-crypto': typeof ApiPublicRefreshCryptoRoute
@@ -220,7 +206,6 @@ export interface FileRoutesByTo {
   '/rates': typeof RatesRoute
   '/rules': typeof RulesRoute
   '/shop': typeof ShopRoute
-  '/store': typeof StoreRouteWithChildren
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/orders': typeof AuthenticatedOrdersRoute
@@ -228,7 +213,6 @@ export interface FileRoutesByTo {
   '/api/coin-chat': typeof ApiCoinChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/shipping/$id': typeof ShippingIdRoute
-  '/store/$handle': typeof StoreHandleRoute
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/invoice/$id': typeof AuthenticatedInvoiceIdRoute
   '/api/public/refresh-crypto': typeof ApiPublicRefreshCryptoRoute
@@ -251,7 +235,6 @@ export interface FileRoutesById {
   '/rates': typeof RatesRoute
   '/rules': typeof RulesRoute
   '/shop': typeof ShopRoute
-  '/store': typeof StoreRouteWithChildren
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/orders': typeof AuthenticatedOrdersRoute
@@ -259,7 +242,6 @@ export interface FileRoutesById {
   '/api/coin-chat': typeof ApiCoinChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/shipping/$id': typeof ShippingIdRoute
-  '/store/$handle': typeof StoreHandleRoute
   '/_authenticated/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/_authenticated/invoice/$id': typeof AuthenticatedInvoiceIdRoute
   '/api/public/refresh-crypto': typeof ApiPublicRefreshCryptoRoute
@@ -282,7 +264,6 @@ export interface FileRouteTypes {
     | '/rates'
     | '/rules'
     | '/shop'
-    | '/store'
     | '/account'
     | '/admin'
     | '/orders'
@@ -290,7 +271,6 @@ export interface FileRouteTypes {
     | '/api/coin-chat'
     | '/assistant/$threadId'
     | '/shipping/$id'
-    | '/store/$handle'
     | '/buy/$sku'
     | '/invoice/$id'
     | '/api/public/refresh-crypto'
@@ -311,7 +291,6 @@ export interface FileRouteTypes {
     | '/rates'
     | '/rules'
     | '/shop'
-    | '/store'
     | '/account'
     | '/admin'
     | '/orders'
@@ -319,7 +298,6 @@ export interface FileRouteTypes {
     | '/api/coin-chat'
     | '/assistant/$threadId'
     | '/shipping/$id'
-    | '/store/$handle'
     | '/buy/$sku'
     | '/invoice/$id'
     | '/api/public/refresh-crypto'
@@ -341,7 +319,6 @@ export interface FileRouteTypes {
     | '/rates'
     | '/rules'
     | '/shop'
-    | '/store'
     | '/_authenticated/account'
     | '/_authenticated/admin'
     | '/_authenticated/orders'
@@ -349,7 +326,6 @@ export interface FileRouteTypes {
     | '/api/coin-chat'
     | '/assistant/$threadId'
     | '/shipping/$id'
-    | '/store/$handle'
     | '/_authenticated/buy/$sku'
     | '/_authenticated/invoice/$id'
     | '/api/public/refresh-crypto'
@@ -372,7 +348,6 @@ export interface RootRouteChildren {
   RatesRoute: typeof RatesRoute
   RulesRoute: typeof RulesRoute
   ShopRoute: typeof ShopRoute
-  StoreRoute: typeof StoreRouteWithChildren
   ApiCoinChatRoute: typeof ApiCoinChatRoute
   ShippingIdRoute: typeof ShippingIdRoute
   ApiPublicRefreshCryptoRoute: typeof ApiPublicRefreshCryptoRoute
@@ -474,13 +449,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/store': {
-      id: '/store'
-      path: '/store'
-      fullPath: '/store'
-      preLoaderRoute: typeof StoreRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_authenticated/account': {
       id: '/_authenticated/account'
       path: '/account'
@@ -529,13 +497,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/shipping/$id'
       preLoaderRoute: typeof ShippingIdRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/store/$handle': {
-      id: '/store/$handle'
-      path: '/$handle'
-      fullPath: '/store/$handle'
-      preLoaderRoute: typeof StoreHandleRouteImport
-      parentRoute: typeof StoreRoute
     }
     '/_authenticated/buy/$sku': {
       id: '/_authenticated/buy/$sku'
@@ -615,16 +576,6 @@ const AssistantRouteWithChildren = AssistantRoute._addFileChildren(
   AssistantRouteChildren,
 )
 
-interface StoreRouteChildren {
-  StoreHandleRoute: typeof StoreHandleRoute
-}
-
-const StoreRouteChildren: StoreRouteChildren = {
-  StoreHandleRoute: StoreHandleRoute,
-}
-
-const StoreRouteWithChildren = StoreRoute._addFileChildren(StoreRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -639,7 +590,6 @@ const rootRouteChildren: RootRouteChildren = {
   RatesRoute: RatesRoute,
   RulesRoute: RulesRoute,
   ShopRoute: ShopRoute,
-  StoreRoute: StoreRouteWithChildren,
   ApiCoinChatRoute: ApiCoinChatRoute,
   ShippingIdRoute: ShippingIdRoute,
   ApiPublicRefreshCryptoRoute: ApiPublicRefreshCryptoRoute,
