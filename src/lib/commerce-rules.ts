@@ -8,6 +8,9 @@ export function equivalent(usd: number, unitsPerUsd: number) {
 export function canActivate(paymentStatus: string, execution: string, planActive: boolean) {
   return paymentStatus === 'verified' && execution.trim().length > 0 && planActive;
 }
+export function canSubmitDeposit(status: string, paymentStatus: string) {
+  return status === 'new' && ['unpaid', 'awaiting'].includes(paymentStatus);
+}
 export function validNetworkAsset(asset: string, network: string) {
   const allowed: Record<string, string[]> = { USDT: ['TRC20','BEP20','ERC20'], USDC: ['ERC20','BEP20','Solana','Polygon'], EURT: ['ERC20'], BTC: ['Bitcoin'], TRX: ['TRC20'], XRP: ['XRP'], ETH: ['ERC20'], BNB: ['BEP20'], SOL: ['Solana'] };
   return allowed[asset]?.includes(network) ?? false;

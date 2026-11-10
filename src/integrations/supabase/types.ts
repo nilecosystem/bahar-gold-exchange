@@ -436,6 +436,9 @@ export type Database = {
           amount: number
           contact: string | null
           created_at: string
+          deposit_amount: number | null
+          deposit_reference: string | null
+          deposit_submitted_at: string | null
           execution_reference: string | null
           id: string
           paid_amount: number | null
@@ -454,6 +457,9 @@ export type Database = {
           amount: number
           contact?: string | null
           created_at?: string
+          deposit_amount?: number | null
+          deposit_reference?: string | null
+          deposit_submitted_at?: string | null
           execution_reference?: string | null
           id?: string
           paid_amount?: number | null
@@ -472,6 +478,9 @@ export type Database = {
           amount?: number
           contact?: string | null
           created_at?: string
+          deposit_amount?: number | null
+          deposit_reference?: string | null
+          deposit_submitted_at?: string | null
           execution_reference?: string | null
           id?: string
           paid_amount?: number | null
@@ -1208,6 +1217,15 @@ export type Database = {
       }
       submit_crypto_tx: {
         Args: { _id: string; _tx: string }
+        Returns: undefined
+      }
+      submit_invest_deposit: {
+        Args: {
+          _amount: number
+          _id: string
+          _method: string
+          _reference: string
+        }
         Returns: undefined
       }
       submit_sell_tx: { Args: { _id: string; _tx: string }; Returns: undefined }

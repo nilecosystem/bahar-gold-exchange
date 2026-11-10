@@ -211,6 +211,13 @@
       "when": 1794298014424,
       "tag": "0029_guard_payment_networks_and_investment_eligibility",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1794302292738,
+      "tag": "0030_investment_customer_deposit_submission",
+      "breakpoints": true
     }
   ]
 }

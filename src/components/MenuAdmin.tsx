@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { ArrowDown, ArrowUp, Eye, EyeOff, Trash2, Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/lib/i18n";
 import type { MenuItem } from "@/lib/menu";
@@ -18,6 +19,7 @@ export function MenuAdmin() {
   const [items, setItems] = useState<MenuItem[]>([]);
   const [form, setForm] = useState({ location: "header", footer_group: "ecosystem", label_fa: "", label_en: "", href: "" });
   const [editing, setEditing] = useState<string | null>(null);
+  const [publish, setPublish] = useState(false);
 
   const load = async () => setItems(((await supabase.from("menu_items").select("*").order("sort")).data ?? []) as MenuItem[]);
   useEffect(() => { load(); }, []);
@@ -26,7 +28,7 @@ export function MenuAdmin() {
   const add = async () => {
     if (!form.label_fa.trim() || !form.label_en.trim() || !validHref(form.href.trim())) { toast.error(t("invalidMenu")); return; }
     const sort = Math.max(0, ...items.filter((i) => i.location === form.location).map((i) => i.sort)) + 1;
-    const values = { ...form, href: form.href.trim() };
+    const values = { ...form, href: form.href.trim(), visible: publish };
     const { error } = editing ? await supabase.from("menu_items").update(values).eq("id", editing) : await supabase.from("menu_items").insert({ ...values, sort });
     if (error) { toast.error(t("genericError")); return; }
     setForm({ ...form, label_fa: "", label_en: "", href: "" }); setEditing(null); done();
@@ -44,6 +46,10 @@ export function MenuAdmin() {
     <section className="space-y-4 rounded-xl border border-border bg-card p-5">
       <h2 className="text-lg font-semibold">{t("admMenu")}</h2>
       <p className="text-sm text-muted-foreground">{t("menuHint")}</p>
+      <div className="space-y-3 border-b border-border pb-4">
+        <h3 className="font-semibold">{t("documentLinks")}</h3>
+        <Button variant="outline" onClick={() => { setEditing(null); setPublish(false); setForm({ location: "footer", footer_group: "documents", label_fa: "", label_en: "", href: "" }); }}>{t("documentAdd")}</Button>
+      </div>
       {(["header", "footer"] as const).map((loc) => {
         const list = items.filter((i) => i.location === loc);
         return (
@@ -52,7 +58,8 @@ export function MenuAdmin() {
             {list.map((m, i) => (
               <div key={m.id} className={`flex flex-wrap items-center gap-2 rounded-md border border-border p-2 text-sm ${m.visible ? "" : "opacity-50"}`}>
                 <span className="flex-1">{lang === "fa" ? m.label_fa : m.label_en} <span className="text-xs text-muted-foreground" dir="ltr">{m.href}</span></span>
-                <Button size="icon" variant="ghost" aria-label={t("save") + " / " + t("menuLink")} title={t("menuLink")} onClick={() => { setEditing(m.id); setForm({ location: m.location, footer_group: m.footer_group, label_fa: m.label_fa, label_en: m.label_en, href: m.href }); }}><Pencil className="size-4" /></Button>
+                {m.footer_group === "documents" && <span className="text-xs">{t(m.visible ? "documentPublish" : "documentDraft")}</span>}
+                <Button size="icon" variant="ghost" aria-label={t("save") + " / " + t("menuLink")} title={t("menuLink")} onClick={() => { setEditing(m.id); setPublish(m.visible); setForm({ location: m.location, footer_group: m.footer_group, label_fa: m.label_fa, label_en: m.label_en, href: m.href }); }}><Pencil className="size-4" /></Button>
                 <Button size="icon" variant="ghost" aria-label="up" onClick={() => move(list, i, -1)}><ArrowUp className="size-4" /></Button>
                 <Button size="icon" variant="ghost" aria-label="down" onClick={() => move(list, i, 1)}><ArrowDown className="size-4" /></Button>
                 <Button size="icon" variant="ghost" aria-label="visible" onClick={() => patch(m.id, { visible: !m.visible })}>{m.visible ? <Eye className="size-4" /> : <EyeOff className="size-4" />}</Button>
@@ -71,6 +78,7 @@ export function MenuAdmin() {
         <Input dir="ltr" placeholder={t("nameEn")} value={form.label_en} onChange={(e) => setForm({ ...form, label_en: e.target.value })} />
         <Input dir="ltr" placeholder={t("menuLink")} value={form.href} onChange={(e) => setForm({ ...form, href: e.target.value })} />
       </div>
+      <label className="flex items-center gap-2 text-sm"><Checkbox checked={publish} onCheckedChange={(v) => setPublish(v === true)} />{t("documentPublish")}</label>
       <Button variant="gold" onClick={add}>{editing ? t("save") : t("menuAdd")}</Button>
       {editing && <Button variant="outline" onClick={() => { setEditing(null); setForm({ ...form, label_fa: "", label_en: "", href: "" }); }}>{t("back")}</Button>}
     </section>

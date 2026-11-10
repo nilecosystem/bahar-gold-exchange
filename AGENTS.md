@@ -53,4 +53,5 @@ use the editor.
 - Investment detail editing uses existing invest_plans fields with draft validation; displayed descriptions fall back to type-specific risk explanations, and investment requests must not be represented as a connected payment or custody service.
 - Commerce display settings are public-read/admin-write; the USD-only flag hides equivalents without changing checkout amounts or historical prices.
 - Investment activation is guarded in PostgreSQL by verified receipt, an active plan and an actual execution reference; the Payments tab records manual verification, not automatic custody or execution.
+- Customer investment deposit reports use an owner-scoped RPC with separate unverified receipt fields; they never write paid amounts or execution state, preventing self-activation.
 - Currency display quotes use USD fiat references and an independent USDT/USD quote before converting OKX USDT spot tickers; missing quotes remain unavailable, never assumed pegged.
