@@ -5,12 +5,13 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { defaultTexts, useI18n, type DictKey } from "@/lib/i18n";
+import { ecosystemPages } from "@/lib/ecosystem";
 
 type Row = { fa: string; en: string };
 
 export function SiteTextAdmin() {
   const { t } = useI18n();
-  const [q, setQ] = useState("footer");
+  const [q, setQ] = useState("eco");
   const [saved, setSaved] = useState<Record<string, Row>>({});
   const [draft, setDraft] = useState<Record<string, Row>>({});
 
@@ -51,6 +52,8 @@ export function SiteTextAdmin() {
     <section className="space-y-4 rounded-xl border border-border bg-card p-5">
       <h2 className="text-lg font-semibold">{t("admSiteText")}</h2>
       <p className="text-sm text-muted-foreground">{t("siteTextHint")}</p>
+      <div className="flex flex-wrap gap-2">{["brand", "footer", "eco", "pay"].map((key) => <Button key={key} size="sm" variant={q === key ? "default" : "outline"} onClick={() => setQ(key)}>{key === "eco" ? t("ecoContentAdmin") : key === "pay" ? t("payOverview") : key === "brand" ? t("brand") : t("menuFooter")}</Button>)}</div>
+      <div className="flex flex-wrap gap-2">{Object.entries(ecosystemPages).map(([page, definition]) => <Button key={page} size="sm" variant="ghost" onClick={() => setQ(definition.body)}>{t(definition.title)}</Button>)}</div>
       <Input placeholder={t("search")} value={q} onChange={(e) => setQ(e.target.value)} />
       <div className="space-y-3">
         {keys.map((k) => (
