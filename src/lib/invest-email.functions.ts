@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { investEmailStage } from "@/lib/commerce-rules";
 
 // Investor emails: each send goes to the request owner's registered address only, with a fixed template.
 
@@ -87,7 +88,7 @@ export const notifyInvestPaymentUpdate = createServerFn({ method: "POST" })
     if (!req) return { emailed: false, reason: "not_found" };
 
     // Email only on the stored, guarded state — never on what the browser claims.
-    const stage = req.status === "active" ? "active" : req.status === "rejected" || req.payment_status === "rejected" ? "rejected" : req.payment_status === "verified" ? "verified" : null;
+    const stage = investEmailStage(req.status, req.payment_status);
     if (!stage) return { emailed: false, reason: "no_customer_update" };
 
     const { data: profile } = await sb.from("profiles").select("email,full_name").eq("id", req.user_id).maybeSingle();

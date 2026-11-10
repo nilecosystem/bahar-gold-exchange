@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { visibleCurrencies, equivalent, canActivate, validNetworkAsset, canSubmitDeposit } from './commerce-rules';
+import { visibleCurrencies, equivalent, canActivate, validNetworkAsset, canSubmitDeposit, investEmailStage } from './commerce-rules';
 describe('commerce rules', () => {
   it('one USD-only checkbox hides every other unit', () => { expect(visibleCurrencies(true, ['USD','IRR','BTC','GBP'])).toEqual(['USD']); });
   it('restores previous selections without deleting prices', () => { expect(visibleCurrencies(false, ['USD','IRR'])).toEqual(['USD','IRR']); });
