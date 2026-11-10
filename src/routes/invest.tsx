@@ -12,9 +12,9 @@ import { useI18n } from "@/lib/i18n";
 export const Route = createFileRoute("/invest")({
   head: () => ({
     meta: [
-      { title: "سرمایه‌گذاری ارز دیجیتال: استیکینگ، فارمینگ و نقدینگی | NilUSDT(NUshop)" },
+      { title: "سرمایه‌گذاری ارز دیجیتال: استیکینگ، فارمینگ و نقدینگی | NileEcosystem.com" },
       { name: "description", content: "پلن‌های استیکینگ، فارمینگ و تأمین نقدینگی V2 و V3 با سود سالانه مشخص." },
-      { property: "og:title", content: "سرمایه‌گذاری ارز دیجیتال | NilUSDT(NUshop)" },
+      { property: "og:title", content: "سرمایه‌گذاری ارز دیجیتال | NileEcosystem.com" },
       { property: "og:description", content: "استیکینگ، فارمینگ و استخر نقدینگی V2/V3." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -7,9 +7,9 @@ import { formatMoney, useI18n } from "@/lib/i18n";
 export const Route = createFileRoute("/shipping/$id")({
   head: () => ({
     meta: [
-      { title: "جزئیات ارسال بین‌المللی | NilUSDT(NUshop)" },
-      { name: "description", content: "زمان تقریبی و هزینهٔ ارسال NilUSDT(NUshop) به هر کشور مقصد." },
-      { property: "og:title", content: "جزئیات ارسال بین‌المللی | NilUSDT(NUshop)" },
+      { title: "جزئیات ارسال بین‌المللی | NileEcosystem.com" },
+      { name: "description", content: "زمان تقریبی و هزینهٔ ارسال NileEcosystem.com به هر کشور مقصد." },
+      { property: "og:title", content: "جزئیات ارسال بین‌المللی | NileEcosystem.com" },
       { property: "og:description", content: "زمان تقریبی و هزینهٔ ارسال به هر کشور." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
