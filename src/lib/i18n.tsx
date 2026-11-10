@@ -4,6 +4,19 @@ import { supabase } from "@/integrations/supabase/client";
 export type Lang = "fa" | "en";
 
 const dict = {
+  documentLinks: { fa: "اسناد و لینک‌های انتشار", en: "Documents & publication links" },
+  documentPublish: { fa: "انتشار برای مشتریان", en: "Publish for customers" },
+  documentDraft: { fa: "منتشرنشده", en: "Unpublished" },
+  documentAdd: { fa: "افزودن سند", en: "Add document" },
+  documentAvailable: { fa: "اسناد منتشرشده در زیر قابل مشاهده هستند. انتشار سند به‌تنهایی تأیید اصالت یا مجوز فعالیت نیست.", en: "Published documents are listed below. Publication alone is not verification of authenticity or authorization." },
+  depositSubmit: { fa: "ثبت اعلام واریز", en: "Report deposit" },
+  depositAmount: { fa: "مبلغ واریزی در ارز روش انتخاب‌شده", en: "Deposited amount in the selected payment currency" },
+  depositReference: { fa: "هش تراکنش یا شماره پیگیری بانکی", en: "Transaction hash or bank reference" },
+  depositPending: { fa: "اعلام واریز ثبت شد؛ در انتظار بررسی مدیر. ثبت هش به معنی تأیید وصول نیست.", en: "Deposit reported — pending administrator review. A reference does not verify receipt." },
+  depositNotice: { fa: "واریز تنها با روش مجاز و احراز تأییدشده قابل ثبت است؛ فعال‌سازی نیازمند تأیید وصول و اجرای واقعی پلن است.", en: "Deposits require an approved identity level and an enabled method. Activation requires verified receipt and actual plan execution." },
+  depositNoMethod: { fa: "هنوز روش واریز سرمایه‌گذاری فعال نشده است.", en: "No investment deposit method is enabled yet." },
+  depositEmailUnavailable: { fa: "ایمیل اعلام واریز هنوز فعال نیست؛ وضعیت را در همین صفحه پیگیری کنید.", en: "Deposit email notifications are not enabled yet. Track the status on this page." },
+  depositReported: { fa: "اعلام مشتری — تأییدنشده", en: "Customer report — unverified" },
   displayPrices: { fa: "نمایش قیمت‌ها", en: "Price display" },
   instructionsEn: { fa: "توضیح برای مشتری (انگلیسی)", en: "Customer instructions (English)" },
   usdOnly: { fa: "فقط دلار — تمام محصولات", en: "USD only — all products" },
@@ -52,7 +65,7 @@ const dict = {
   ivAutoNote: { fa: "نرخ پلن‌های OKX خودکار تازه می‌شود؛ تغییر دستی سود ممکن است جایگزین شود.", en: "OKX rates refresh automatically; a manually edited APY may be overwritten." },
   payOverview: { fa: "پرداخت در بخش‌های مختلف", en: "Payments across branches" },
   payMarketInfo: { fa: "مارکت: روش‌های بانکی، کارت‌به‌کارت و ولت را در تب پرداخت مدیریت کنید. پرداخت بانکی زرین‌پال نیازمند شناسه پذیرنده فعال است؛ واریز دستی و کریپتو نیاز به بررسی دارند. اضافه کردن Visa به فهرست به معنی اتصال درگاه Visa نیست.", en: "Market: manage bank, transfer and wallet methods in Payments. Zarinpal requires an active merchant ID; manual and crypto transfers require verification. Adding Visa to the list does not connect a Visa processor." },
-  payInvestInfo: { fa: "سرمایه‌گذاری فعلاً ثبت درخواست است، نه درگاه پرداخت یا اجرای خودکار پلن. قبل از دریافت پول، قرارداد پلن، روش و شبکه پرداخت، کنترل احراز هویت، تأیید تراکنش و فرآیند برداشت و تسویه باید متصل و تأیید شوند.", en: "Investment currently accepts requests, not payments or automatic plan execution. Before collecting funds, plan terms, payment asset/network, identity checks, transaction verification and withdrawal/settlement must be connected and approved." },
+  payInvestInfo: { fa: "روش‌های واریز دستی سرمایه‌گذاری را مدیر در تب پرداخت فعال می‌کند. اعلام واریز در انتظار بررسی می‌ماند؛ فعال‌سازی فقط پس از تأیید وصول و ثبت مرجع اجرای واقعی پلن انجام می‌شود. اجرای خودکار یا اتصال مستقیم به OKX وجود ندارد.", en: "Administrators enable manual investment deposit methods in Payments. Deposit reports stay pending review; activation requires verified receipt and an actual execution reference. There is no automatic execution or direct OKX connection." },
   payShopifyInfo: { fa: "Shopify: روش‌های کارت، پرداخت دستی و ارائه‌دهنده‌های مجاز را در Settings → Payments فروشگاه تنظیم کنید. دسترسی بر اساس کشور کسب‌وکار و ارائه‌دهنده است؛ ولت‌های مارکت خودکار به Shopify منتقل نمی‌شوند.", en: "Shopify: configure cards, manual payments and supported providers in the store’s Settings → Payments. Availability depends on business country and provider; market wallets are not automatically shared with Shopify." },
   ivDefault_staking: { fa: "این پلن پاداش متغیر پلتفرم یا شبکه دارد. شرایط برداشت، کارمزد و ریسک نگهداری دارایی را با ارائه‌دهنده بررسی کنید.", en: "This plan has variable platform or network rewards. Check withdrawal terms, fees and custody risk with the provider." },
   ivDefault_farming: { fa: "بازده از وام‌دهی یا پاداش استخر حاصل می‌شود و با تقاضا و مشوق‌ها تغییر می‌کند؛ ریسک قرارداد هوشمند و کاهش ارزش دارایی وجود دارد.", en: "Yield comes from lending or pool incentives and changes with demand and rewards; smart-contract and asset-price risks apply." },
