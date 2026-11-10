@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { formatMoney, useI18n } from "@/lib/i18n";
 import { categoriesQuery, useLivePrices, useUsdPrices } from "@/lib/prices";
 import { categoryGroup, groupLabels, storefrontSections } from "@/lib/storefront";
+import { CommercePrice, Consultation } from '@/components/CommercePrice';
+import { useCommerce } from '@/lib/commerce';
 
 export const Route = createFileRoute("/shop")({
   validateSearch: (s: Record<string, unknown>) => {
@@ -30,6 +32,7 @@ function Shop() {
   const { cat } = Route.useSearch();
   const { data, isLoading } = useLivePrices();
   const usd = useUsdPrices();
+  const display = useCommerce();
   const { data: cats } = useQuery(categoriesQuery);
   const [qty, setQty] = useState<Record<string, number>>({});
   const open = data?.[0]?.sales_open ?? true;
@@ -78,7 +81,7 @@ function Shop() {
                     {p.image_url && <img src={p.image_url} alt="" loading="lazy" className="size-14 rounded-md object-cover" />}
                     <div className="min-w-0 flex-1">
                       <p className="font-semibold">{lang === "fa" ? p.name_fa : p.name_en}</p>
-                      <p className="tabular text-sm text-primary">{usd[p.sku] != null && <span dir="ltr">${usd[p.sku]} · </span>}{formatMoney(p.buy_price, lang)} {t("toman")}</p>
+                      <CommercePrice usd={usd[p.sku]} toman={Number(p.buy_price)}/><Consultation/>
                       {!can && <p className="text-xs text-muted-foreground">{t("outOfStock")}</p>}
                     </div>
                     <div className="flex items-center gap-1">
@@ -88,7 +91,7 @@ function Shop() {
                     </div>
                     <div className="w-full text-end sm:w-auto">
                       {can ? (
-                        <Button variant="gold" asChild><Link to="/buy/$sku" params={{ sku: p.sku }} search={{ qty: q }}>{t("buyAndPay")} · <span className="tabular">{formatMoney(Number(p.buy_price) * q, lang)}</span></Link></Button>
+                        <Button variant="gold" asChild><Link to="/buy/$sku" params={{ sku: p.sku }} search={{ qty: q }}>{t("buyAndPay")}{!display.usd_only && <> · <span className="tabular">{formatMoney(Number(p.buy_price) * q, lang)}</span></>}</Link></Button>
                       ) : <Button variant="gold" disabled>{t("buy")}</Button>}
                     </div>
                   </li>

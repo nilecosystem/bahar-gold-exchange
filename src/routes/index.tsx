@@ -9,6 +9,7 @@ import { shippingQuery } from "@/components/ShippingAdmin";
 import { HomeCryptoHero, HomeNews } from "@/components/HomeCrypto";
 import heroImg from "@/assets/hero-vault.jpg";
 import { categoryGroup, groupLabels, storefrontSections } from "@/lib/storefront";
+import { CommercePrice, Consultation } from '@/components/CommercePrice';
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -124,16 +125,16 @@ function StoreHome() {
             {items.length > 0 && (
               <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {items.map((p) => (
-                  <Link key={p.sku} to="/buy/$sku" params={{ sku: p.sku }} search={{}} className="group overflow-hidden rounded-xl border border-border bg-card transition hover:border-primary/60">
+                  <div key={p.sku} className="group overflow-hidden rounded-xl border border-border bg-card transition hover:border-primary/60"><Link to="/buy/$sku" params={{ sku: p.sku }} search={{}}>
                     {p.image_url && <img src={p.image_url} alt={lang === "fa" ? p.name_fa : p.name_en} className="aspect-square w-full object-cover" loading="lazy" />}
                     <div className="p-3">
                       <h3 className="text-sm font-semibold">{lang === "fa" ? p.name_fa : p.name_en}</h3>
-                      {usd[p.sku] != null && <p className="tabular mt-1 text-xs text-muted-foreground" dir="ltr">${usd[p.sku]} ≈ {formatMoney(p.buy_price, lang)} {t("toman")}</p>}
+                      <CommercePrice usd={usd[p.sku]} toman={Number(p.buy_price)}/>
                       {p.stock > 0 && Number(p.buy_price) > 0
-                        ? <p className="tabular mt-1 text-sm font-bold text-primary">{formatMoney(p.buy_price, lang)} {t("toman")}</p>
+                        ? null
                         : <p className="mt-1 inline-block rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">{t("catPending")}</p>}
                     </div>
-                  </Link>
+                  </Link><div className="px-3 pb-3"><Consultation/></div></div>
                 ))}
               </div>
             )}

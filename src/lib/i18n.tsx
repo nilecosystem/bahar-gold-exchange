@@ -4,6 +4,21 @@ import { supabase } from "@/integrations/supabase/client";
 export type Lang = "fa" | "en";
 
 const dict = {
+  displayPrices: { fa: "نمایش قیمت‌ها", en: "Price display" },
+  usdOnly: { fa: "فقط دلار — تمام محصولات", en: "USD only — all products" },
+  consultBuy: { fa: "مشاوره خرید", en: "Purchase consultation" },
+  consultInvest: { fa: "مشاوره سرمایه‌گذاری", en: "Investment consultation" },
+  consultUrl: { fa: "لینک واتس‌اپ مشاوره", en: "Consultation WhatsApp URL" },
+  recipientCard: { fa: "شماره کارت مقصد ایرانی", en: "Iranian recipient card number" },
+  recipientName: { fa: "نام صاحب حساب", en: "Account holder" },
+  investPayment: { fa: "مجاز برای سرمایه‌گذاری (پس از تأیید شرایط قانونی)", en: "Allow for investment (after legal approval)" },
+  paymentReview: { fa: "بررسی پرداخت سرمایه‌گذاری", en: "Investment payment review" },
+  paymentRef: { fa: "مرجع وصول وجه", en: "Receipt verification reference" },
+  executionRef: { fa: "مرجع اجرای واقعی پلن", en: "Actual execution reference" },
+  verifiedPayment: { fa: "تأیید وصول وجه", en: "Verify received payment" },
+  awaitingPayment: { fa: "در انتظار پرداخت", en: "Awaiting payment" },
+  providerAdvice: { fa: "Stripe برای بررسی پرداخت بین‌المللی و NOWPayments برای بررسی پرداخت کریپتو؛ فعلاً متصل نیستند. شماره Visa/Mastercard درگاه نیست. پذیرش کشور و کسب‌وکار باید تأیید شود.", en: "Consider Stripe for international payments and NOWPayments for crypto. Neither is connected. A Visa/Mastercard number is not a gateway; country and business eligibility must be approved." },
+  networkAssetInvalid: { fa: "ترکیب ارز و شبکه پشتیبانی نشده یا اطلاعات ناقص است", en: "Unsupported asset/network or incomplete details" },
   ecoAbout: { fa: "معرفی اکوسیستم", en: "About the ecosystem" },
   ecoDocuments: { fa: "مجوزها و وایت‌پیپر", en: "Licenses & white paper" },
   ecoRoadmap: { fa: "نقشه راه", en: "Roadmap" },

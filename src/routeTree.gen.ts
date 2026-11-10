@@ -32,6 +32,7 @@ import { Route as EcosystemPageRouteImport } from './routes/ecosystem.$page'
 import { Route as ShippingIdRouteImport } from './routes/shipping.$id'
 import { Route as AuthenticatedBuySkuRouteImport } from './routes/_authenticated/buy.$sku'
 import { Route as AuthenticatedInvoiceIdRouteImport } from './routes/_authenticated/invoice.$id'
+import { Route as ApiPublicDisplayQuotesRouteImport } from './routes/api/public/display-quotes'
 import { Route as ApiPublicRefreshCryptoRouteImport } from './routes/api/public/refresh-crypto'
 import { Route as ApiPublicRefreshInvestRouteImport } from './routes/api/public/refresh-invest'
 import { Route as ApiPublicRefreshPricesRouteImport } from './routes/api/public/refresh-prices'
@@ -151,6 +152,11 @@ const AuthenticatedInvoiceIdRoute = AuthenticatedInvoiceIdRouteImport.update({
   path: '/invoice/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiPublicDisplayQuotesRoute = ApiPublicDisplayQuotesRouteImport.update({
+  id: '/api/public/display-quotes',
+  path: '/api/public/display-quotes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicRefreshCryptoRoute = ApiPublicRefreshCryptoRouteImport.update({
   id: '/api/public/refresh-crypto',
   path: '/api/public/refresh-crypto',
@@ -195,6 +201,7 @@ export interface FileRoutesByFullPath {
   '/shipping/$id': typeof ShippingIdRoute
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/invoice/$id': typeof AuthenticatedInvoiceIdRoute
+  '/api/public/display-quotes': typeof ApiPublicDisplayQuotesRoute
   '/api/public/refresh-crypto': typeof ApiPublicRefreshCryptoRoute
   '/api/public/refresh-invest': typeof ApiPublicRefreshInvestRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
@@ -223,6 +230,7 @@ export interface FileRoutesByTo {
   '/shipping/$id': typeof ShippingIdRoute
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/invoice/$id': typeof AuthenticatedInvoiceIdRoute
+  '/api/public/display-quotes': typeof ApiPublicDisplayQuotesRoute
   '/api/public/refresh-crypto': typeof ApiPublicRefreshCryptoRoute
   '/api/public/refresh-invest': typeof ApiPublicRefreshInvestRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
@@ -253,6 +261,7 @@ export interface FileRoutesById {
   '/shipping/$id': typeof ShippingIdRoute
   '/_authenticated/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/_authenticated/invoice/$id': typeof AuthenticatedInvoiceIdRoute
+  '/api/public/display-quotes': typeof ApiPublicDisplayQuotesRoute
   '/api/public/refresh-crypto': typeof ApiPublicRefreshCryptoRoute
   '/api/public/refresh-invest': typeof ApiPublicRefreshInvestRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
@@ -283,6 +292,7 @@ export interface FileRouteTypes {
     | '/shipping/$id'
     | '/buy/$sku'
     | '/invoice/$id'
+    | '/api/public/display-quotes'
     | '/api/public/refresh-crypto'
     | '/api/public/refresh-invest'
     | '/api/public/refresh-prices'
@@ -311,6 +321,7 @@ export interface FileRouteTypes {
     | '/shipping/$id'
     | '/buy/$sku'
     | '/invoice/$id'
+    | '/api/public/display-quotes'
     | '/api/public/refresh-crypto'
     | '/api/public/refresh-invest'
     | '/api/public/refresh-prices'
@@ -340,6 +351,7 @@ export interface FileRouteTypes {
     | '/shipping/$id'
     | '/_authenticated/buy/$sku'
     | '/_authenticated/invoice/$id'
+    | '/api/public/display-quotes'
     | '/api/public/refresh-crypto'
     | '/api/public/refresh-invest'
     | '/api/public/refresh-prices'
@@ -363,6 +375,7 @@ export interface RootRouteChildren {
   ApiCoinChatRoute: typeof ApiCoinChatRoute
   EcosystemPageRoute: typeof EcosystemPageRoute
   ShippingIdRoute: typeof ShippingIdRoute
+  ApiPublicDisplayQuotesRoute: typeof ApiPublicDisplayQuotesRoute
   ApiPublicRefreshCryptoRoute: typeof ApiPublicRefreshCryptoRoute
   ApiPublicRefreshInvestRoute: typeof ApiPublicRefreshInvestRoute
   ApiPublicRefreshPricesRoute: typeof ApiPublicRefreshPricesRoute
@@ -532,6 +545,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedInvoiceIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/display-quotes': {
+      id: '/api/public/display-quotes'
+      path: '/api/public/display-quotes'
+      fullPath: '/api/public/display-quotes'
+      preLoaderRoute: typeof ApiPublicDisplayQuotesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/refresh-crypto': {
       id: '/api/public/refresh-crypto'
       path: '/api/public/refresh-crypto'
@@ -613,6 +633,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCoinChatRoute: ApiCoinChatRoute,
   EcosystemPageRoute: EcosystemPageRoute,
   ShippingIdRoute: ShippingIdRoute,
+  ApiPublicDisplayQuotesRoute: ApiPublicDisplayQuotesRoute,
   ApiPublicRefreshCryptoRoute: ApiPublicRefreshCryptoRoute,
   ApiPublicRefreshInvestRoute: ApiPublicRefreshInvestRoute,
   ApiPublicRefreshPricesRoute: ApiPublicRefreshPricesRoute,
