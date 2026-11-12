@@ -218,6 +218,13 @@
       "when": 1794302292738,
       "tag": "0030_investment_customer_deposit_submission",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1794467064453,
+      "tag": "0031_landing_content",
+      "breakpoints": true
     }
   ]
 }

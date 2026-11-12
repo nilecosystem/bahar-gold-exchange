@@ -44,6 +44,7 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-success: var(--success);
+  --color-emerald: var(--emerald);
   --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -87,6 +88,10 @@
   --ring: oklch(0.78 0.08 85);
   --gold-glow: oklch(0.86 0.07 88);
   --cool-blue: oklch(0.75 0.12 255);
+  --emerald: oklch(0.74 0.15 160);
+  --nile-hero: radial-gradient(60% 55% at 72% 45%, color-mix(in oklab, var(--emerald) 26%, transparent), transparent 70%), radial-gradient(45% 45% at 80% 60%, color-mix(in oklab, var(--primary) 30%, transparent), transparent 70%), radial-gradient(70% 80% at 10% 0%, color-mix(in oklab, var(--cool-blue) 14%, transparent), transparent 70%);
+  --glass: linear-gradient(160deg, color-mix(in oklab, var(--card) 72%, transparent), color-mix(in oklab, var(--card) 45%, transparent));
+  --shadow-emerald: 0 20px 60px -20px color-mix(in oklab, var(--emerald) 45%, transparent);
   --gradient-gold: linear-gradient(135deg, var(--primary), var(--gold-glow));
   --gradient-hero: radial-gradient(ellipse at top, oklch(0.2 0.05 260), var(--background) 70%);
   --backdrop-pro:
@@ -141,3 +146,10 @@
 @utility tabular { font-variant-numeric: tabular-nums; }
 @utility bg-hero-overlay { background-image: var(--hero-overlay); }
 @utility text-gold-gradient { background-image: var(--gradient-gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+@utility bg-nile-hero { background-image: var(--nile-hero); }
+@utility glass { background-image: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+@utility shadow-emerald { box-shadow: var(--shadow-emerald); }
+@utility animate-float { animation: nile-float 6s ease-in-out infinite; }
+@keyframes nile-float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-14px) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .animate-float { animation: none; } }

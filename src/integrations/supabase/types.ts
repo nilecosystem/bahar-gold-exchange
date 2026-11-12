@@ -585,6 +585,105 @@ export type Database = {
         }
         Relationships: []
       }
+      landing_items: {
+        Row: {
+          body_en: string | null
+          body_fa: string | null
+          created_at: string
+          href: string | null
+          icon: string | null
+          id: string
+          image_url: string | null
+          section: string
+          sort: number
+          status: string | null
+          title_en: string
+          title_fa: string
+          value_en: string | null
+          value_fa: string | null
+          visible: boolean
+        }
+        Insert: {
+          body_en?: string | null
+          body_fa?: string | null
+          created_at?: string
+          href?: string | null
+          icon?: string | null
+          id?: string
+          image_url?: string | null
+          section: string
+          sort?: number
+          status?: string | null
+          title_en?: string
+          title_fa?: string
+          value_en?: string | null
+          value_fa?: string | null
+          visible?: boolean
+        }
+        Update: {
+          body_en?: string | null
+          body_fa?: string | null
+          created_at?: string
+          href?: string | null
+          icon?: string | null
+          id?: string
+          image_url?: string | null
+          section?: string
+          sort?: number
+          status?: string | null
+          title_en?: string
+          title_fa?: string
+          value_en?: string | null
+          value_fa?: string | null
+          visible?: boolean
+        }
+        Relationships: []
+      }
+      landing_sections: {
+        Row: {
+          key: string
+          page: string
+          sort: number
+          visible: boolean
+        }
+        Insert: {
+          key: string
+          page: string
+          sort?: number
+          visible?: boolean
+        }
+        Update: {
+          key?: string
+          page?: string
+          sort?: number
+          visible?: boolean
+        }
+        Relationships: []
+      }
+      landing_settings: {
+        Row: {
+          id: number
+          presale_open: boolean
+          token_image_url: string | null
+          updated_at: string
+          youtube_url: string | null
+        }
+        Insert: {
+          id?: number
+          presale_open?: boolean
+          token_image_url?: string | null
+          updated_at?: string
+          youtube_url?: string | null
+        }
+        Update: {
+          id?: number
+          presale_open?: boolean
+          token_image_url?: string | null
+          updated_at?: string
+          youtube_url?: string | null
+        }
+        Relationships: []
+      }
       market: {
         Row: {
           announcement_en: string | null
