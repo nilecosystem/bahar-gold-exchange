@@ -825,6 +825,10 @@ const dict = {
   lnI_level: { fa: "سطوح", en: "Levels" },
   lnI_term: { fa: "شرایط", en: "Terms" },
   psTbaShort: { fa: "اعلام خواهد شد", en: "TBA" },
+  tkGeneral: { fa: "پرسش عمومی", en: "General question" },
+  tkActivation: { fa: "گزارش مشکل فعال‌سازی", en: "Activation problem" },
+  tkRefund: { fa: "درخواست بازپرداخت", en: "Refund request" },
+  tkReplacement: { fa: "درخواست جایگزینی", en: "Replacement request" },
   copy: { fa: "کپی", en: "Copy" },
   copied: { fa: "کپی شد", en: "Copied" },
 } as const;

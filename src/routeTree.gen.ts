@@ -19,6 +19,7 @@ import { Route as CryptoRouteImport } from './routes/crypto'
 import { Route as CryptoSellRouteImport } from './routes/crypto-sell'
 import { Route as GoldRouteImport } from './routes/gold'
 import { Route as InvestRouteImport } from './routes/invest'
+import { Route as PresaleRouteImport } from './routes/presale'
 import { Route as RatesRouteImport } from './routes/rates'
 import { Route as RulesRouteImport } from './routes/rules'
 import { Route as ShopRouteImport } from './routes/shop'
@@ -86,6 +87,11 @@ const GoldRoute = GoldRouteImport.update({
 const InvestRoute = InvestRouteImport.update({
   id: '/invest',
   path: '/invest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PresaleRoute = PresaleRouteImport.update({
+  id: '/presale',
+  path: '/presale',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RatesRoute = RatesRouteImport.update({
@@ -195,6 +201,7 @@ export interface FileRoutesByFullPath {
   '/crypto-sell': typeof CryptoSellRoute
   '/gold': typeof GoldRoute
   '/invest': typeof InvestRoute
+  '/presale': typeof PresaleRoute
   '/rates': typeof RatesRoute
   '/rules': typeof RulesRoute
   '/shop': typeof ShopRoute
@@ -225,6 +232,7 @@ export interface FileRoutesByTo {
   '/crypto-sell': typeof CryptoSellRoute
   '/gold': typeof GoldRoute
   '/invest': typeof InvestRoute
+  '/presale': typeof PresaleRoute
   '/rates': typeof RatesRoute
   '/rules': typeof RulesRoute
   '/shop': typeof ShopRoute
@@ -257,6 +265,7 @@ export interface FileRoutesById {
   '/crypto-sell': typeof CryptoSellRoute
   '/gold': typeof GoldRoute
   '/invest': typeof InvestRoute
+  '/presale': typeof PresaleRoute
   '/rates': typeof RatesRoute
   '/rules': typeof RulesRoute
   '/shop': typeof ShopRoute
@@ -289,6 +298,7 @@ export interface FileRouteTypes {
     | '/crypto-sell'
     | '/gold'
     | '/invest'
+    | '/presale'
     | '/rates'
     | '/rules'
     | '/shop'
@@ -319,6 +329,7 @@ export interface FileRouteTypes {
     | '/crypto-sell'
     | '/gold'
     | '/invest'
+    | '/presale'
     | '/rates'
     | '/rules'
     | '/shop'
@@ -350,6 +361,7 @@ export interface FileRouteTypes {
     | '/crypto-sell'
     | '/gold'
     | '/invest'
+    | '/presale'
     | '/rates'
     | '/rules'
     | '/shop'
@@ -382,6 +394,7 @@ export interface RootRouteChildren {
   CryptoSellRoute: typeof CryptoSellRoute
   GoldRoute: typeof GoldRoute
   InvestRoute: typeof InvestRoute
+  PresaleRoute: typeof PresaleRoute
   RatesRoute: typeof RatesRoute
   RulesRoute: typeof RulesRoute
   ShopRoute: typeof ShopRoute
@@ -466,6 +479,13 @@ declare module '@tanstack/react-router' {
       path: '/invest'
       fullPath: '/invest'
       preLoaderRoute: typeof InvestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/presale': {
+      id: '/presale'
+      path: '/presale'
+      fullPath: '/presale'
+      preLoaderRoute: typeof PresaleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rates': {
@@ -648,6 +668,7 @@ const rootRouteChildren: RootRouteChildren = {
   CryptoSellRoute: CryptoSellRoute,
   GoldRoute: GoldRoute,
   InvestRoute: InvestRoute,
+  PresaleRoute: PresaleRoute,
   RatesRoute: RatesRoute,
   RulesRoute: RulesRoute,
   ShopRoute: ShopRoute,

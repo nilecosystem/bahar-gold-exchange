@@ -9,9 +9,9 @@ import { ecosystemPages } from "@/lib/ecosystem";
 
 type Row = { fa: string; en: string };
 
-export function SiteTextAdmin() {
+export function SiteTextAdmin({ initial = "eco" }: { initial?: string } = {}) {
   const { t } = useI18n();
-  const [q, setQ] = useState("eco");
+  const [q, setQ] = useState(initial);
   const [saved, setSaved] = useState<Record<string, Row>>({});
   const [draft, setDraft] = useState<Record<string, Row>>({});
 
@@ -23,7 +23,9 @@ export function SiteTextAdmin() {
 
   const keys = useMemo(() => {
     const s = q.trim().toLowerCase();
-    return (Object.keys(defaultTexts) as DictKey[]).filter((k) => {
+    const all = Object.keys(defaultTexts) as DictKey[];
+    if (/^(nh|ps)$/.test(s)) return all.filter((k) => k.startsWith(s));
+    return all.filter((k) => {
       if (!s) return true;
       const d = defaultTexts[k];
       return k.toLowerCase().includes(s) || d.fa.includes(q.trim()) || d.en.toLowerCase().includes(s) || saved[k]?.fa.includes(q.trim());

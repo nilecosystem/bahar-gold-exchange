@@ -1,4 +1,13 @@
 # Roadmap
+- [ ] Homepage redesign in the user's exact section order (hero, token, roadmaps/whitepapers, live market, plans, staking/liquidity, marketplace, news/media, create-account CTA) using the user's crocodile coin art
+- [ ] /presale informational page (token info, Coming Soon, phases TBA, distribution placeholder, roadmap, FAQ, referral/promotion programs, 5 levels, terms) — no purchases
+- [ ] Admin "Landing & presale" tab: every item, section order/visibility, token art, YouTube link, presale on/off — all editable/addable/deletable
+- [ ] YouTube channel (@nilecosystem) linked in News & Media; individual video links embeddable from admin
+- [ ] Presale waitlist registration for three continents with admin on/off (off = "Coming soon — obtaining licences")
+- [ ] Referral codes/tracking and promotion-submission review (non-cash points) — after UI phase
+- [ ] All possible payment methods listed; licence-dependent ones show "Coming soon"; admin on/off per method
+- [ ] Mobile app redesign: separate product pages, free price alerts, album-style visuals, NILE Token intro on app entry
+- [ ] Dropdown/collapsible header menus
 - [x] Managed email infrastructure scaffolded for notify.nileecosystem.com; sending awaits DNS verification; welcome/invoice triggers remain separate unfinished tasks
 - [ ] Reference-site visual theme review — waiting for the user’s link
 - [x] Dedicated admin document-link publishing controls and accurate document availability
