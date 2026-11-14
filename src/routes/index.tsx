@@ -100,7 +100,7 @@ function Hero() {
               return (
                 <li key={h.id} className="flex min-w-0 items-center gap-3">
                   <Icon className="size-8 shrink-0 text-primary" />
-                  <div className="min-w-0"><p className="truncate text-sm font-bold">{pick(lang, h.title_fa, h.title_en)}</p><p className="truncate text-xs text-muted-foreground">{pick(lang, h.body_fa, h.body_en)}</p></div>
+                  <div className="min-w-0"><p className="text-sm font-bold leading-5">{pick(lang, h.title_fa, h.title_en)}</p><p className="text-xs leading-5 text-muted-foreground">{pick(lang, h.body_fa, h.body_en)}</p></div>
                 </li>
               );
             })}
@@ -117,7 +117,7 @@ function TokenIntro() {
   return (
     <section className={`${sectionCls} border-b border-border`}>
       <div className={`${wrap} grid items-center gap-10 md:grid-cols-[2fr_3fr]`}>
-        <div className="flex justify-center"><TokenArt className="w-56 drop-shadow-2xl md:w-72" /></div>
+        <div className="hidden justify-center md:flex"><TokenArt className="w-72 drop-shadow-2xl" /></div>
         <div className="min-w-0">
           <SectionHead id="nile-token" kicker={t("nhTokenKicker")} title={t("nhTokenTitle")} sub={t("nhTokenSub")} />
           <div className="mt-6"><TokenFacts /></div>
@@ -247,7 +247,7 @@ function Staking() {
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {kinds.map((k, i) => (
             <Link key={k} to="/invest" className="glass group relative overflow-hidden rounded-2xl border border-border p-5 transition hover:border-primary/60">
-              <span className="absolute -end-4 -top-6 text-7xl font-black text-primary/10">{i + 1}</span>
+              <span className="absolute end-4 top-3 text-5xl font-black text-primary/15">{i + 1}</span>
               <h3 className="text-lg font-bold text-primary">{t(`ivK_${k}`)}</h3>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">{t(`ivD_${k}` as DictKey)}</p>
               <p className="mt-4 text-xs"><b className="text-emerald">{plans.filter((p) => p.kind === k).length}</b> {t("nhActivePlans")}</p>

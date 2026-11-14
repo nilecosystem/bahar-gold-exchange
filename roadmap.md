@@ -1,8 +1,8 @@
 # Roadmap
-- [ ] Homepage redesign in the user's exact section order (hero, token, roadmaps/whitepapers, live market, plans, staking/liquidity, marketplace, news/media, create-account CTA) using the user's crocodile coin art
-- [ ] /presale informational page (token info, Coming Soon, phases TBA, distribution placeholder, roadmap, FAQ, referral/promotion programs, 5 levels, terms) — no purchases
-- [ ] Admin "Landing & presale" tab: every item, section order/visibility, token art, YouTube link, presale on/off — all editable/addable/deletable
-- [ ] YouTube channel (@nilecosystem) linked in News & Media; individual video links embeddable from admin
+- [x] Homepage redesign in the user's exact section order (hero, token, roadmaps/whitepapers, live market, plans, staking/liquidity, marketplace, news/media, create-account CTA) using the user's crocodile coin art
+- [x] /presale informational page (token info, Coming Soon, phases TBA, distribution placeholder, roadmap, FAQ, referral/promotion programs, 5 levels, terms) — no purchases
+- [x] Admin "Landing & presale" tab: every item, section order/visibility, token art, YouTube link, presale on/off — all editable/addable/deletable
+- [x] YouTube channel (@nilecosystem) linked in News & Media; individual video links embeddable from admin
 - [ ] Presale waitlist registration for three continents with admin on/off (off = "Coming soon — obtaining licences")
 - [ ] Referral codes/tracking and promotion-submission review (non-cash points) — after UI phase
 - [ ] All possible payment methods listed; licence-dependent ones show "Coming soon"; admin on/off per method

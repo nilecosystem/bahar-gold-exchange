@@ -58,3 +58,4 @@ use the editor.
 - Currency display quotes use USD fiat references and an independent USDT/USD quote before converting OKX USDT spot tickers; missing quotes remain unavailable, never assumed pegged.
 - All `entities` imports are aliased in vite.config.ts to the single hoisted v6 ESM build (incl. legacy `entities/lib/*` paths), because the publish build does not keep nested copies of this package.
 - Investor emails are sent only from server functions after the guarded DB write; the status email derives its stage from the stored row (never browser input) and goes only to the request owner.
+- Home and /presale content (section order/visibility, item lists, token art, YouTube link, presale flag) lives in landing_sections/landing_items/landing_settings (public read, admin-only writes); headings stay in i18n `nh*`/`ps*` keys so the site-text editor can override every string.
