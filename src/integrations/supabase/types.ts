@@ -662,6 +662,9 @@ export type Database = {
       }
       landing_settings: {
         Row: {
+          contract_address: string | null
+          contract_network: string
+          contract_public: boolean
           id: number
           presale_open: boolean
           token_image_url: string | null
@@ -669,6 +672,9 @@ export type Database = {
           youtube_url: string | null
         }
         Insert: {
+          contract_address?: string | null
+          contract_network?: string
+          contract_public?: boolean
           id?: number
           presale_open?: boolean
           token_image_url?: string | null
@@ -676,6 +682,9 @@ export type Database = {
           youtube_url?: string | null
         }
         Update: {
+          contract_address?: string | null
+          contract_network?: string
+          contract_public?: boolean
           id?: number
           presale_open?: boolean
           token_image_url?: string | null
@@ -905,6 +914,7 @@ export type Database = {
       payment_methods: {
         Row: {
           asset: string | null
+          coming_soon: boolean
           currency: string
           enabled: boolean
           id: string
@@ -916,13 +926,16 @@ export type Database = {
           name_en: string
           name_fa: string
           network: string | null
+          provider: string | null
           recipient_card: string | null
           recipient_name: string | null
+          requires_license: boolean
           sort: number
           wallet_address: string | null
         }
         Insert: {
           asset?: string | null
+          coming_soon?: boolean
           currency?: string
           enabled?: boolean
           id: string
@@ -934,13 +947,16 @@ export type Database = {
           name_en: string
           name_fa: string
           network?: string | null
+          provider?: string | null
           recipient_card?: string | null
           recipient_name?: string | null
+          requires_license?: boolean
           sort?: number
           wallet_address?: string | null
         }
         Update: {
           asset?: string | null
+          coming_soon?: boolean
           currency?: string
           enabled?: boolean
           id?: string
@@ -952,8 +968,10 @@ export type Database = {
           name_en?: string
           name_fa?: string
           network?: string | null
+          provider?: string | null
           recipient_card?: string | null
           recipient_name?: string | null
+          requires_license?: boolean
           sort?: number
           wallet_address?: string | null
         }
@@ -1328,6 +1346,18 @@ export type Database = {
         Returns: undefined
       }
       submit_sell_tx: { Args: { _id: string; _tx: string }; Returns: undefined }
+      upcoming_payment_methods: {
+        Args: never
+        Returns: {
+          currency: string
+          id: string
+          kind: string
+          name_en: string
+          name_fa: string
+          requires_license: boolean
+          sort: number
+        }[]
+      }
       valid_card: { Args: { v: string }; Returns: boolean }
       valid_national_id: { Args: { v: string }; Returns: boolean }
     }

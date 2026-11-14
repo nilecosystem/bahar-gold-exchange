@@ -3,6 +3,7 @@ import { storePageHead } from "@/lib/page-head";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { UpcomingPayMethods } from "@/components/UpcomingPayMethods";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -189,6 +190,7 @@ function Buy() {
                 );
               })}
             </div>
+            <UpcomingPayMethods />
           </div>
 
           <div className="flex items-center justify-between border-t border-border pt-4">

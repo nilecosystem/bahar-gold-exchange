@@ -225,6 +225,13 @@
       "when": 1794467064453,
       "tag": "0031_landing_content",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1794653576777,
+      "tag": "0032_payment_catalog_and_token_contract",
+      "breakpoints": true
     }
   ]
 }

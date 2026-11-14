@@ -577,7 +577,11 @@ const PROVIDERS = ["zarinpal", "sadad", "mellat", "saman", "parsian", "pasargad"
 function PaymentsAdmin() {
   const { t, lang } = useI18n();
   const qc = useQueryClient();
-  const { data: methods } = useQuery({ queryKey: ["adm-methods"], queryFn: async () => (await supabase.from("payment_methods").select("*").order("sort")).data ?? [] });
+  const { data: methods } = useQuery({ queryKey: ["adm-methods"], queryFn: async () => {
+    const rows = (await supabase.from("payment_methods").select("*").order("sort")).data ?? [];
+    const rank = { IRR: 0, USD: 1, CRYPTO: 2 } as Record<string, number>;
+    return rows.sort((a, b) => (rank[a.currency] ?? 3) - (rank[b.currency] ?? 3) || a.sort - b.sort);
+  } });
   const { data: gws } = useQuery({ queryKey: ["adm-gateways"], queryFn: async () => (await supabase.from("payment_gateways").select("*").order("created_at")).data ?? [] });
   const kycLevels = useKycLevels().filter((x) => x.active);
   const refresh = () => { qc.invalidateQueries({ queryKey: ["adm-methods"] }); qc.invalidateQueries({ queryKey: ["adm-gateways"] }); };
@@ -613,7 +617,7 @@ function PaymentsAdmin() {
     if (error) toast.error(t("genericError")); else refresh();
   };
 
-  const patchMethod = async (id: string, patch: { enabled?: boolean; invest_enabled?: boolean; min_kyc_level?: number; instructions_fa?: string; instructions_en?: string; wallet_address?:string; recipient_card?:string; recipient_name?:string }) => {
+  const patchMethod = async (id: string, patch: { coming_soon?: boolean; requires_license?: boolean; enabled?: boolean; invest_enabled?: boolean; min_kyc_level?: number; instructions_fa?: string; instructions_en?: string; wallet_address?:string; recipient_card?:string; recipient_name?:string }) => {
     const { error } = await supabase.from("payment_methods").update(patch).eq("id", id);
     if (error) toast.error(t("genericError")); else refresh();
   };
@@ -641,8 +645,10 @@ function PaymentsAdmin() {
           <p>{t("guidePickup")}</p><p>{t("guidePost")}</p>
         </div>
         <h2 className="font-bold">{t("paymentMethods")}</h2>
-        {methods?.map((m) => (
+        <p className="text-xs leading-6 text-muted-foreground">{t("pmCatalogHint")}</p>
+        {methods?.map((m, i) => (
           <div key={m.id} className="space-y-2 border-b border-border pb-3 last:border-0">
+            {(i === 0 || methods[i - 1]?.currency !== m.currency) && <h3 className="pt-2 text-sm font-bold text-primary">{t(`cur_${m.currency}` as DictKey)}</h3>}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <b>{lang === "fa" ? m.name_fa : m.name_en}</b>{" "}
@@ -650,6 +656,8 @@ function PaymentsAdmin() {
                 <Badge variant="outline">{t(`pmKind${m.kind === "crypto" ? "Crypto" : m.kind === "card" ? "Card" : "Gateway"}` as DictKey)}</Badge>
               </div>
               <div className="flex items-center gap-3">
+                {!m.enabled && <label className="flex items-center gap-2 text-sm"><Switch checked={m.coming_soon} onCheckedChange={(v) => patchMethod(m.id, { coming_soon: v })} />{t("pmShowComingSoon")}</label>}
+                <label className="flex items-center gap-2 text-sm"><Switch checked={m.requires_license} onCheckedChange={(v) => patchMethod(m.id, { requires_license: v })} />{t("pmNeedsLicense")}</label>
                 <label className="flex items-center gap-2 text-sm"><Switch checked={m.enabled} onCheckedChange={(v) => patchMethod(m.id, { enabled: v })} />{t("enabled")}</label>
                 <button onClick={() => delMethod(m.id)} aria-label={t("delete")}><Trash2 className="size-4 text-destructive" /></button>
               </div>
