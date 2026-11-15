@@ -239,6 +239,13 @@
       "when": 1794712418683,
       "tag": "0033_token_contract_visibility",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1794713090252,
+      "tag": "0034_launch_foundation",
+      "breakpoints": true
     }
   ]
 }

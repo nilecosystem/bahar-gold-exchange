@@ -104,6 +104,51 @@ export type Database = {
         }
         Relationships: []
       }
+      compliance_items: {
+        Row: {
+          decided_at: string | null
+          decided_by: string | null
+          evidence_url: string | null
+          id: string
+          key: string
+          notes: string | null
+          required: boolean
+          sort: number
+          status: string
+          title_en: string
+          title_fa: string
+          updated_at: string
+        }
+        Insert: {
+          decided_at?: string | null
+          decided_by?: string | null
+          evidence_url?: string | null
+          id?: string
+          key: string
+          notes?: string | null
+          required?: boolean
+          sort?: number
+          status?: string
+          title_en: string
+          title_fa: string
+          updated_at?: string
+        }
+        Update: {
+          decided_at?: string | null
+          decided_by?: string | null
+          evidence_url?: string | null
+          id?: string
+          key?: string
+          notes?: string | null
+          required?: boolean
+          sort?: number
+          status?: string
+          title_en?: string
+          title_fa?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       crypto_assets: {
         Row: {
           chain: string | null
@@ -373,6 +418,33 @@ export type Database = {
           name_fa?: string
           price_from_usd?: number | null
           sort?: number
+        }
+        Relationships: []
+      }
+      geo_rules: {
+        Row: {
+          continent: string
+          country_code: string
+          id: string
+          note: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          continent: string
+          country_code: string
+          id?: string
+          note?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          continent?: string
+          country_code?: string
+          id?: string
+          note?: string | null
+          status?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -690,6 +762,30 @@ export type Database = {
           token_image_url?: string | null
           updated_at?: string
           youtube_url?: string | null
+        }
+        Relationships: []
+      }
+      launch_controls: {
+        Row: {
+          airdrop_claims_enabled: boolean
+          id: number
+          presale_sales_enabled: boolean
+          token_distribution_enabled: boolean
+          updated_at: string
+        }
+        Insert: {
+          airdrop_claims_enabled?: boolean
+          id?: number
+          presale_sales_enabled?: boolean
+          token_distribution_enabled?: boolean
+          updated_at?: string
+        }
+        Update: {
+          airdrop_claims_enabled?: boolean
+          id?: number
+          presale_sales_enabled?: boolean
+          token_distribution_enabled?: boolean
+          updated_at?: string
         }
         Relationships: []
       }
@@ -1228,6 +1324,66 @@ export type Database = {
         }
         Relationships: []
       }
+      tokens: {
+        Row: {
+          contract_address: string | null
+          contract_public: boolean
+          created_at: string
+          decimals: number
+          description_en: string | null
+          description_fa: string | null
+          id: string
+          image_url: string | null
+          max_supply: number | null
+          name: string
+          network: string
+          sort: number
+          standard: string
+          status: string
+          symbol: string
+          updated_at: string
+          visible: boolean
+        }
+        Insert: {
+          contract_address?: string | null
+          contract_public?: boolean
+          created_at?: string
+          decimals?: number
+          description_en?: string | null
+          description_fa?: string | null
+          id?: string
+          image_url?: string | null
+          max_supply?: number | null
+          name: string
+          network?: string
+          sort?: number
+          standard?: string
+          status?: string
+          symbol: string
+          updated_at?: string
+          visible?: boolean
+        }
+        Update: {
+          contract_address?: string | null
+          contract_public?: boolean
+          created_at?: string
+          decimals?: number
+          description_en?: string | null
+          description_fa?: string | null
+          id?: string
+          image_url?: string | null
+          max_supply?: number | null
+          name?: string
+          network?: string
+          sort?: number
+          standard?: string
+          status?: string
+          symbol?: string
+          updated_at?: string
+          visible?: boolean
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -1282,6 +1438,7 @@ export type Database = {
         Returns: boolean
       }
       issue_invoice: { Args: { _order: string }; Returns: string }
+      launch_ready: { Args: never; Returns: boolean }
       place_crypto_order: {
         Args: {
           _amount_usd: number
@@ -1354,6 +1511,13 @@ export type Database = {
         Returns: undefined
       }
       submit_sell_tx: { Args: { _id: string; _tx: string }; Returns: undefined }
+      token_contracts: {
+        Args: never
+        Returns: {
+          contract_address: string
+          id: string
+        }[]
+      }
       upcoming_payment_methods: {
         Args: never
         Returns: {
