@@ -840,6 +840,7 @@ const dict = {
   lnContractPublic: { fa: "نمایش عمومی آدرس قرارداد", en: "Show contract address publicly" },
   lnContractInvalid: { fa: "آدرس قرارداد باید با 0x شروع شود و ۴۲ کاراکتر باشد.", en: "Contract address must start with 0x and be 42 characters." },
   lnViewExplorer: { fa: "مشاهده در BscScan", en: "View on BscScan" },
+  lnContractNeedsAddress: { fa: "ابتدا آدرس قرارداد را ذخیره کنید.", en: "Save the contract address first." },
   lnContractHidden: { fa: "تا وقتی نمایش عمومی خاموش است، آدرس فقط برای مدیر دیده می‌شود.", en: "While public display is off, only admins see the address here." },
   copy: { fa: "کپی", en: "Copy" },
   copied: { fa: "کپی شد", en: "Copied" },

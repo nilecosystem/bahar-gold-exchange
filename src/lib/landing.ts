@@ -31,8 +31,20 @@ export const landingSectionsQuery = queryOptions({
 });
 export const landingSettingsQuery = queryOptions({
   queryKey: ["landing-settings"],
-  queryFn: async () => (await supabase.from("landing_settings").select("*").eq("id", 1).maybeSingle()).data,
+  queryFn: async () => (await supabase.from("landing_settings").select("id, token_image_url, youtube_url, presale_open, updated_at, contract_network, contract_public").eq("id", 1).maybeSingle()).data,
 });
+/** The token contract, returned only after the admin makes it public. */
+export const publicContractQuery = queryOptions({
+  queryKey: ["token-contract-public"],
+  queryFn: async () => ((await supabase.rpc("public_token_contract")).data ?? [])[0] ?? null,
+});
+/** Admin-only: the saved (possibly unpublished) contract address. */
+export const adminContractQuery = queryOptions({
+  queryKey: ["token-contract-admin"],
+  queryFn: async () => (await supabase.rpc("admin_token_contract")).data ?? null,
+});
+export const isEvmAddress = (v: string) => /^0x[0-9a-fA-F]{40}$/.test(v);
+export const bscScanUrl = (address: string) => `https://bscscan.com/token/${address}`;
 
 /** Visible items of one list, in admin order. */
 export function useLandingItems() {

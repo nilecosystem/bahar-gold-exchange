@@ -9,7 +9,7 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n, type DictKey } from "@/lib/i18n";
-import { ICONS, ITEM_GROUPS, STATUSES, landingItemsQuery, landingSectionsQuery, landingSettingsQuery, type LandingItem, type LandingPage } from "@/lib/landing";
+import { ICONS, ITEM_GROUPS, STATUSES, adminContractQuery, isEvmAddress, landingItemsQuery, landingSectionsQuery, landingSettingsQuery, publicContractQuery, type LandingItem, type LandingPage } from "@/lib/landing";
 import { SiteTextAdmin } from "@/components/SiteTextAdmin";
 import { TokenArt } from "@/components/NileToken";
 
@@ -30,6 +30,7 @@ export function LandingAdmin() {
   return (
     <div className="space-y-6">
       <SettingsCard />
+      <ContractCard />
       <div className="flex gap-2">
         {(["home", "presale"] as const).map((p) => <Button key={p} size="sm" variant={page === p ? "gold" : "outline"} onClick={() => setPage(p)}>{t(p === "home" ? "lnPageHome" : "lnPagePresale")}</Button>)}
       </div>
@@ -48,7 +49,7 @@ function SettingsCard() {
   const [yt, setYt] = useState("");
   useEffect(() => { setYt(data?.youtube_url ?? ""); }, [data?.youtube_url]);
   const save = async (patch: { token_image_url?: string | null; youtube_url?: string | null; presale_open?: boolean }) => {
-    const { error } = await supabase.from("landing_settings").upsert({ id: 1, ...patch, updated_at: new Date().toISOString() });
+    const { error } = await supabase.from("landing_settings").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", 1);
     if (error) { toast.error(t("genericError")); return; }
     toast.success(t("saved")); qc.invalidateQueries({ queryKey: landingSettingsQuery.queryKey });
   };
@@ -77,6 +78,48 @@ function SettingsCard() {
         <Button variant="gold" onClick={() => { if (yt && !/^https:\/\//.test(yt)) { toast.error(t("genericError")); return; } save({ youtube_url: yt.trim() || null }); }}>{t("save")}</Button>
       </div>
       <label className="flex items-center gap-3 text-sm"><Switch checked={!!data?.presale_open} onCheckedChange={(v) => save({ presale_open: v })} />{t("lnPresaleOpen")}</label>
+    </section>
+  );
+}
+
+function ContractCard() {
+  const { t } = useI18n();
+  const qc = useQueryClient();
+  const { data: settings } = useQuery(landingSettingsQuery);
+  const { data: saved } = useQuery(adminContractQuery);
+  const [addr, setAddr] = useState("");
+  useEffect(() => { setAddr(saved ?? ""); }, [saved]);
+  const refresh = () => Promise.all([adminContractQuery, landingSettingsQuery, publicContractQuery].map((q) => qc.invalidateQueries({ queryKey: q.queryKey })));
+  const update = async (patch: { contract_address?: string | null; contract_public?: boolean }) => {
+    const { error } = await supabase.from("landing_settings").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", 1);
+    if (error) { toast.error(t("genericError")); return; }
+    toast.success(t("saved")); await refresh();
+  };
+  const saveAddress = () => {
+    const v = addr.trim();
+    if (v && !isEvmAddress(v)) { toast.error(t("lnContractInvalid")); return; }
+    update(v ? { contract_address: v } : { contract_address: null, contract_public: false });
+  };
+  return (
+    <section className={card}>
+      <h2 className="text-lg font-semibold">{t("lnContract")}</h2>
+      <p className="text-sm text-muted-foreground">{t("lnContractNetwork")}: <span dir="ltr" className="font-medium text-foreground">{settings?.contract_network ?? "BNB Smart Chain (BEP-20)"}</span></p>
+      <div className="grid gap-2 sm:grid-cols-[1fr_auto] sm:items-end">
+        <div className="space-y-1">
+          <Label htmlFor="contract-address">{t("lnContract")}</Label>
+          <Input id="contract-address" dir="ltr" className="font-mono" value={addr} onChange={(e) => setAddr(e.target.value)} placeholder="0x…" />
+        </div>
+        <Button variant="gold" onClick={saveAddress}>{t("save")}</Button>
+      </div>
+      <label className="flex items-center gap-3 text-sm">
+        <Switch
+          checked={!!settings?.contract_public}
+          onCheckedChange={(v) => { if (v && !saved) { toast.error(t("lnContractNeedsAddress")); return; } update({ contract_public: v }); }}
+          aria-label={t("lnContractPublic")}
+        />
+        {t("lnContractPublic")}
+      </label>
+      {!settings?.contract_public && <p className="text-xs text-muted-foreground">{t("lnContractHidden")}</p>}
     </section>
   );
 }

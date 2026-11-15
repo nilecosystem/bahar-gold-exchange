@@ -24,3 +24,16 @@ describe("YouTube links", () => {
     expect(youtubeEmbed("https://youtube.com/@nilecosystem")).toBeNull();
   });
 });
+
+describe("token contract address", () => {
+  it("accepts only 0x + 40 hex characters (BEP-20)", async () => {
+    const { isEvmAddress } = await import("./landing");
+    expect(isEvmAddress("0x1209b48eE202CB4A517926e36C12Aa0D861E85fF")).toBe(true);
+    expect(isEvmAddress("0x1209b48eE202CB4A517926e36C12Aa0D861E85f")).toBe(false);
+    expect(isEvmAddress("TGsgMWhRoxjWZb187A6hxTtSaavTEyQtdZ")).toBe(false);
+  });
+  it("links to BscScan for the BSC network", async () => {
+    const { bscScanUrl } = await import("./landing");
+    expect(bscScanUrl("0xabc")).toBe("https://bscscan.com/token/0xabc");
+  });
+});

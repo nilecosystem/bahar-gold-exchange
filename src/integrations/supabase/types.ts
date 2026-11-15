@@ -1251,6 +1251,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_token_contract: { Args: never; Returns: string }
       current_prices: {
         Args: never
         Returns: {
@@ -1331,6 +1332,13 @@ export type Database = {
           _sku: string
         }
         Returns: string
+      }
+      public_token_contract: {
+        Args: never
+        Returns: {
+          address: string
+          network: string
+        }[]
       }
       submit_crypto_tx: {
         Args: { _id: string; _tx: string }

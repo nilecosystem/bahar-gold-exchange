@@ -232,6 +232,13 @@
       "when": 1794653576777,
       "tag": "0032_payment_catalog_and_token_contract",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1794712418683,
+      "tag": "0033_token_contract_visibility",
+      "breakpoints": true
     }
   ]
 }
