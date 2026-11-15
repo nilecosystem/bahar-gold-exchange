@@ -93,7 +93,7 @@ function ContractCard() {
   const update = async (patch: { contract_address?: string | null; contract_public?: boolean }) => {
     const { error } = await supabase.from("landing_settings").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", 1);
     if (error) { toast.error(t("genericError")); return; }
-    toast.success(t("saved")); await refresh();
+    await refresh(); toast.success(t("saved"));
   };
   const saveAddress = () => {
     const v = addr.trim();
