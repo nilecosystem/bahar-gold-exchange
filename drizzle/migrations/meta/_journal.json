@@ -246,6 +246,13 @@
       "when": 1794713090252,
       "tag": "0034_launch_foundation",
       "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1794810529298,
+      "tag": "0035_tokens_contract_column_revoke",
+      "breakpoints": true
     }
   ]
 }

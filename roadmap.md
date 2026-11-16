@@ -1,4 +1,13 @@
 # Roadmap
+## NILE build phases (report and wait for review after each)
+- [x] Phase 1: Infrastructure, database and admin panel — launch switches locked by legal checklist, multi-token registry, country rules, change history
+- [ ] Phase 2: Site, homepage and token pages — waiting for review of Phase 1 report
+- [ ] Phase 3: Multi-token presale engine (sales stay off until legal checklist approved)
+- [ ] Phase 4: Airdrop, referral and rewards
+- [ ] Phase 5: NILE AI Control Center
+- [ ] Phase 6: Email and notifications
+- [ ] Phase 7: Full testing and control
+
 - [x] Homepage redesign in the user's exact section order (hero, token, roadmaps/whitepapers, live market, plans, staking/liquidity, marketplace, news/media, create-account CTA) using the user's crocodile coin art
 - [x] /presale informational page (token info, Coming Soon, phases TBA, distribution placeholder, roadmap, FAQ, referral/promotion programs, 5 levels, terms) — no purchases
 - [x] Admin "Landing & presale" tab: every item, section order/visibility, token art, YouTube link, presale on/off — all editable/addable/deletable

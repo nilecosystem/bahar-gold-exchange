@@ -22,6 +22,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DELIVERY, VALIDITY } from "@/lib/digital-terms";
 import { SiteTextAdmin } from "@/components/SiteTextAdmin";
 import { LandingAdmin } from "@/components/LandingAdmin";
+import { LaunchAdmin } from "@/components/LaunchAdmin";
 import { MenuAdmin } from "@/components/MenuAdmin";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsAdmin } from "@/lib/auth";
@@ -49,6 +50,7 @@ function Admin() {
           <TabsTrigger value="orders">{t("admOrders")}</TabsTrigger>
           <TabsTrigger value="sitetext">{t("admSiteText")}</TabsTrigger>
           <TabsTrigger value="landing">{t("lnAdmTitle")}</TabsTrigger>
+          <TabsTrigger value="launch">{t("lcTab")}</TabsTrigger>
           <TabsTrigger value="catalog">{t("admProducts")}</TabsTrigger>
           <TabsTrigger value="market">{t("admMarket")}</TabsTrigger>
           <TabsTrigger value="payments">{t("admPayments")}</TabsTrigger>
@@ -63,6 +65,7 @@ function Admin() {
         </TabsList>
         <TabsContent value="orders"><OrdersAdmin /></TabsContent>
         <TabsContent value="landing"><LandingAdmin /></TabsContent>
+        <TabsContent value="launch"><LaunchAdmin /></TabsContent>
         <TabsContent value="catalog"><CatalogAdmin /></TabsContent>
         <TabsContent value="market"><AnnouncementAdmin /><MarketAdmin /></TabsContent>
         <TabsContent value="payments"><PaymentsAdmin /></TabsContent>
