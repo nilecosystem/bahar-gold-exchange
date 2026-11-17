@@ -426,7 +426,12 @@ export type Database = {
           continent: string
           country_code: string
           id: string
+          legal_approved: boolean
+          legal_approved_at: string | null
+          legal_reference: string | null
           note: string | null
+          sale_enabled: boolean
+          sort: number
           status: string
           updated_at: string
         }
@@ -434,7 +439,12 @@ export type Database = {
           continent: string
           country_code: string
           id?: string
+          legal_approved?: boolean
+          legal_approved_at?: string | null
+          legal_reference?: string | null
           note?: string | null
+          sale_enabled?: boolean
+          sort?: number
           status?: string
           updated_at?: string
         }
@@ -442,7 +452,12 @@ export type Database = {
           continent?: string
           country_code?: string
           id?: string
+          legal_approved?: boolean
+          legal_approved_at?: string | null
+          legal_reference?: string | null
           note?: string | null
+          sale_enabled?: boolean
+          sort?: number
           status?: string
           updated_at?: string
         }
@@ -1222,6 +1237,59 @@ export type Database = {
         }
         Relationships: []
       }
+      roadmap_items: {
+        Row: {
+          body_en: string | null
+          body_fa: string | null
+          created_at: string
+          id: string
+          period_en: string | null
+          period_fa: string | null
+          sort: number
+          status: string
+          title_en: string
+          title_fa: string
+          token_id: string | null
+          visible: boolean
+        }
+        Insert: {
+          body_en?: string | null
+          body_fa?: string | null
+          created_at?: string
+          id?: string
+          period_en?: string | null
+          period_fa?: string | null
+          sort?: number
+          status?: string
+          title_en: string
+          title_fa?: string
+          token_id?: string | null
+          visible?: boolean
+        }
+        Update: {
+          body_en?: string | null
+          body_fa?: string | null
+          created_at?: string
+          id?: string
+          period_en?: string | null
+          period_fa?: string | null
+          sort?: number
+          status?: string
+          title_en?: string
+          title_fa?: string
+          token_id?: string | null
+          visible?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "roadmap_items_token_id_fkey"
+            columns: ["token_id"]
+            isOneToOne: false
+            referencedRelation: "tokens"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       shipping_rates: {
         Row: {
           active: boolean
@@ -1324,10 +1392,112 @@ export type Database = {
         }
         Relationships: []
       }
+      token_documents: {
+        Row: {
+          created_at: string
+          id: string
+          kind: string
+          published: boolean
+          published_at: string | null
+          sort: number
+          summary_en: string | null
+          summary_fa: string | null
+          title_en: string
+          title_fa: string
+          token_id: string | null
+          updated_at: string
+          url: string | null
+          version: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          kind?: string
+          published?: boolean
+          published_at?: string | null
+          sort?: number
+          summary_en?: string | null
+          summary_fa?: string | null
+          title_en: string
+          title_fa?: string
+          token_id?: string | null
+          updated_at?: string
+          url?: string | null
+          version?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: string
+          published?: boolean
+          published_at?: string | null
+          sort?: number
+          summary_en?: string | null
+          summary_fa?: string | null
+          title_en?: string
+          title_fa?: string
+          token_id?: string | null
+          updated_at?: string
+          url?: string | null
+          version?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "token_documents_token_id_fkey"
+            columns: ["token_id"]
+            isOneToOne: false
+            referencedRelation: "tokens"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      token_waitlist: {
+        Row: {
+          country_code: string
+          created_at: string
+          id: string
+          region: string
+          token_id: string
+          user_id: string
+        }
+        Insert: {
+          country_code: string
+          created_at?: string
+          id?: string
+          region: string
+          token_id: string
+          user_id?: string
+        }
+        Update: {
+          country_code?: string
+          created_at?: string
+          id?: string
+          region?: string
+          token_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "token_waitlist_region_fkey"
+            columns: ["region"]
+            isOneToOne: false
+            referencedRelation: "waitlist_regions"
+            referencedColumns: ["key"]
+          },
+          {
+            foreignKeyName: "token_waitlist_token_id_fkey"
+            columns: ["token_id"]
+            isOneToOne: false
+            referencedRelation: "tokens"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tokens: {
         Row: {
           contract_address: string | null
           contract_public: boolean
+          contract_status: string
           created_at: string
           decimals: number
           description_en: string | null
@@ -1347,6 +1517,7 @@ export type Database = {
         Insert: {
           contract_address?: string | null
           contract_public?: boolean
+          contract_status?: string
           created_at?: string
           decimals?: number
           description_en?: string | null
@@ -1366,6 +1537,7 @@ export type Database = {
         Update: {
           contract_address?: string | null
           contract_public?: boolean
+          contract_status?: string
           created_at?: string
           decimals?: number
           description_en?: string | null
@@ -1399,6 +1571,30 @@ export type Database = {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      waitlist_regions: {
+        Row: {
+          key: string
+          name_en: string
+          name_fa: string
+          open: boolean
+          sort: number
+        }
+        Insert: {
+          key: string
+          name_en: string
+          name_fa: string
+          open?: boolean
+          sort?: number
+        }
+        Update: {
+          key?: string
+          name_en?: string
+          name_fa?: string
+          open?: boolean
+          sort?: number
         }
         Relationships: []
       }
@@ -1516,6 +1712,14 @@ export type Database = {
         Returns: {
           contract_address: string
           id: string
+        }[]
+      }
+      token_waitlist_counts: {
+        Args: never
+        Returns: {
+          region: string
+          token_id: string
+          total: number
         }[]
       }
       upcoming_payment_methods: {

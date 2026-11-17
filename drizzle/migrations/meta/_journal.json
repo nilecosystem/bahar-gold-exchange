@@ -253,6 +253,20 @@
       "when": 1794810529298,
       "tag": "0035_tokens_contract_column_revoke",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1794916623846,
+      "tag": "0036_phase2_token_pages",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1794916641283,
+      "tag": "0037_audit_entity_key_fallback",
+      "breakpoints": true
     }
   ]
 }

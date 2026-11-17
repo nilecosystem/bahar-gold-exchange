@@ -21,8 +21,10 @@ import { Route as GoldRouteImport } from './routes/gold'
 import { Route as InvestRouteImport } from './routes/invest'
 import { Route as PresaleRouteImport } from './routes/presale'
 import { Route as RatesRouteImport } from './routes/rates'
+import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as RulesRouteImport } from './routes/rules'
 import { Route as ShopRouteImport } from './routes/shop'
+import { Route as WhitepaperRouteImport } from './routes/whitepaper'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
@@ -31,6 +33,8 @@ import { Route as ApiCoinChatRouteImport } from './routes/api/coin-chat'
 import { Route as AssistantThreadIdRouteImport } from './routes/assistant.$threadId'
 import { Route as EcosystemPageRouteImport } from './routes/ecosystem.$page'
 import { Route as ShippingIdRouteImport } from './routes/shipping.$id'
+import { Route as TokensIndexRouteImport } from './routes/tokens.index'
+import { Route as TokensSymbolRouteImport } from './routes/tokens.$symbol'
 import { Route as AuthenticatedBuySkuRouteImport } from './routes/_authenticated/buy.$sku'
 import { Route as AuthenticatedInvoiceIdRouteImport } from './routes/_authenticated/invoice.$id'
 import { Route as ApiPublicDisplayQuotesRouteImport } from './routes/api/public/display-quotes'
@@ -99,6 +103,11 @@ const RatesRoute = RatesRouteImport.update({
   path: '/rates',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RoadmapRoute = RoadmapRouteImport.update({
+  id: '/roadmap',
+  path: '/roadmap',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RulesRoute = RulesRouteImport.update({
   id: '/rules',
   path: '/rules',
@@ -107,6 +116,11 @@ const RulesRoute = RulesRouteImport.update({
 const ShopRoute = ShopRouteImport.update({
   id: '/shop',
   path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhitepaperRoute = WhitepaperRouteImport.update({
+  id: '/whitepaper',
+  path: '/whitepaper',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
@@ -147,6 +161,16 @@ const EcosystemPageRoute = EcosystemPageRouteImport.update({
 const ShippingIdRoute = ShippingIdRouteImport.update({
   id: '/shipping/$id',
   path: '/shipping/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TokensIndexRoute = TokensIndexRouteImport.update({
+  id: '/tokens/',
+  path: '/tokens/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TokensSymbolRoute = TokensSymbolRouteImport.update({
+  id: '/tokens/$symbol',
+  path: '/tokens/$symbol',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedBuySkuRoute = AuthenticatedBuySkuRouteImport.update({
@@ -203,8 +227,10 @@ export interface FileRoutesByFullPath {
   '/invest': typeof InvestRoute
   '/presale': typeof PresaleRoute
   '/rates': typeof RatesRoute
+  '/roadmap': typeof RoadmapRoute
   '/rules': typeof RulesRoute
   '/shop': typeof ShopRoute
+  '/whitepaper': typeof WhitepaperRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/orders': typeof AuthenticatedOrdersRoute
@@ -213,6 +239,8 @@ export interface FileRoutesByFullPath {
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/ecosystem/$page': typeof EcosystemPageRoute
   '/shipping/$id': typeof ShippingIdRoute
+  '/tokens/$symbol': typeof TokensSymbolRoute
+  '/tokens/': typeof TokensIndexRoute
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/invoice/$id': typeof AuthenticatedInvoiceIdRoute
   '/api/public/display-quotes': typeof ApiPublicDisplayQuotesRoute
@@ -234,8 +262,10 @@ export interface FileRoutesByTo {
   '/invest': typeof InvestRoute
   '/presale': typeof PresaleRoute
   '/rates': typeof RatesRoute
+  '/roadmap': typeof RoadmapRoute
   '/rules': typeof RulesRoute
   '/shop': typeof ShopRoute
+  '/whitepaper': typeof WhitepaperRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/orders': typeof AuthenticatedOrdersRoute
@@ -244,6 +274,8 @@ export interface FileRoutesByTo {
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/ecosystem/$page': typeof EcosystemPageRoute
   '/shipping/$id': typeof ShippingIdRoute
+  '/tokens/$symbol': typeof TokensSymbolRoute
+  '/tokens': typeof TokensIndexRoute
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/invoice/$id': typeof AuthenticatedInvoiceIdRoute
   '/api/public/display-quotes': typeof ApiPublicDisplayQuotesRoute
@@ -267,8 +299,10 @@ export interface FileRoutesById {
   '/invest': typeof InvestRoute
   '/presale': typeof PresaleRoute
   '/rates': typeof RatesRoute
+  '/roadmap': typeof RoadmapRoute
   '/rules': typeof RulesRoute
   '/shop': typeof ShopRoute
+  '/whitepaper': typeof WhitepaperRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/orders': typeof AuthenticatedOrdersRoute
@@ -277,6 +311,8 @@ export interface FileRoutesById {
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/ecosystem/$page': typeof EcosystemPageRoute
   '/shipping/$id': typeof ShippingIdRoute
+  '/tokens/$symbol': typeof TokensSymbolRoute
+  '/tokens/': typeof TokensIndexRoute
   '/_authenticated/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/_authenticated/invoice/$id': typeof AuthenticatedInvoiceIdRoute
   '/api/public/display-quotes': typeof ApiPublicDisplayQuotesRoute
@@ -300,8 +336,10 @@ export interface FileRouteTypes {
     | '/invest'
     | '/presale'
     | '/rates'
+    | '/roadmap'
     | '/rules'
     | '/shop'
+    | '/whitepaper'
     | '/account'
     | '/admin'
     | '/orders'
@@ -310,6 +348,8 @@ export interface FileRouteTypes {
     | '/assistant/$threadId'
     | '/ecosystem/$page'
     | '/shipping/$id'
+    | '/tokens/$symbol'
+    | '/tokens/'
     | '/buy/$sku'
     | '/invoice/$id'
     | '/api/public/display-quotes'
@@ -331,8 +371,10 @@ export interface FileRouteTypes {
     | '/invest'
     | '/presale'
     | '/rates'
+    | '/roadmap'
     | '/rules'
     | '/shop'
+    | '/whitepaper'
     | '/account'
     | '/admin'
     | '/orders'
@@ -341,6 +383,8 @@ export interface FileRouteTypes {
     | '/assistant/$threadId'
     | '/ecosystem/$page'
     | '/shipping/$id'
+    | '/tokens/$symbol'
+    | '/tokens'
     | '/buy/$sku'
     | '/invoice/$id'
     | '/api/public/display-quotes'
@@ -363,8 +407,10 @@ export interface FileRouteTypes {
     | '/invest'
     | '/presale'
     | '/rates'
+    | '/roadmap'
     | '/rules'
     | '/shop'
+    | '/whitepaper'
     | '/_authenticated/account'
     | '/_authenticated/admin'
     | '/_authenticated/orders'
@@ -373,6 +419,8 @@ export interface FileRouteTypes {
     | '/assistant/$threadId'
     | '/ecosystem/$page'
     | '/shipping/$id'
+    | '/tokens/$symbol'
+    | '/tokens/'
     | '/_authenticated/buy/$sku'
     | '/_authenticated/invoice/$id'
     | '/api/public/display-quotes'
@@ -396,11 +444,15 @@ export interface RootRouteChildren {
   InvestRoute: typeof InvestRoute
   PresaleRoute: typeof PresaleRoute
   RatesRoute: typeof RatesRoute
+  RoadmapRoute: typeof RoadmapRoute
   RulesRoute: typeof RulesRoute
   ShopRoute: typeof ShopRoute
+  WhitepaperRoute: typeof WhitepaperRoute
   ApiCoinChatRoute: typeof ApiCoinChatRoute
   EcosystemPageRoute: typeof EcosystemPageRoute
   ShippingIdRoute: typeof ShippingIdRoute
+  TokensSymbolRoute: typeof TokensSymbolRoute
+  TokensIndexRoute: typeof TokensIndexRoute
   ApiPublicDisplayQuotesRoute: typeof ApiPublicDisplayQuotesRoute
   ApiPublicRefreshCryptoRoute: typeof ApiPublicRefreshCryptoRoute
   ApiPublicRefreshInvestRoute: typeof ApiPublicRefreshInvestRoute
@@ -495,6 +547,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RatesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/roadmap': {
+      id: '/roadmap'
+      path: '/roadmap'
+      fullPath: '/roadmap'
+      preLoaderRoute: typeof RoadmapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rules': {
       id: '/rules'
       path: '/rules'
@@ -507,6 +566,13 @@ declare module '@tanstack/react-router' {
       path: '/shop'
       fullPath: '/shop'
       preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/whitepaper': {
+      id: '/whitepaper'
+      path: '/whitepaper'
+      fullPath: '/whitepaper'
+      preLoaderRoute: typeof WhitepaperRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/account': {
@@ -563,6 +629,20 @@ declare module '@tanstack/react-router' {
       path: '/shipping/$id'
       fullPath: '/shipping/$id'
       preLoaderRoute: typeof ShippingIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tokens/': {
+      id: '/tokens/'
+      path: '/tokens'
+      fullPath: '/tokens/'
+      preLoaderRoute: typeof TokensIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tokens/$symbol': {
+      id: '/tokens/$symbol'
+      path: '/tokens/$symbol'
+      fullPath: '/tokens/$symbol'
+      preLoaderRoute: typeof TokensSymbolRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/buy/$sku': {
@@ -670,11 +750,15 @@ const rootRouteChildren: RootRouteChildren = {
   InvestRoute: InvestRoute,
   PresaleRoute: PresaleRoute,
   RatesRoute: RatesRoute,
+  RoadmapRoute: RoadmapRoute,
   RulesRoute: RulesRoute,
   ShopRoute: ShopRoute,
+  WhitepaperRoute: WhitepaperRoute,
   ApiCoinChatRoute: ApiCoinChatRoute,
   EcosystemPageRoute: EcosystemPageRoute,
   ShippingIdRoute: ShippingIdRoute,
+  TokensSymbolRoute: TokensSymbolRoute,
+  TokensIndexRoute: TokensIndexRoute,
   ApiPublicDisplayQuotesRoute: ApiPublicDisplayQuotesRoute,
   ApiPublicRefreshCryptoRoute: ApiPublicRefreshCryptoRoute,
   ApiPublicRefreshInvestRoute: ApiPublicRefreshInvestRoute,
