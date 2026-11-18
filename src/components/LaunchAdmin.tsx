@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Lock, Plus, ShieldCheck, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, ExternalLink, Lock, Plus, ShieldCheck, Trash2 } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,6 +13,9 @@ import { supabase } from "@/integrations/supabase/client";
 import type { TablesUpdate } from "@/integrations/supabase/types";
 import { formatDate, useI18n, type DictKey } from "@/lib/i18n";
 import { isEvmAddress } from "@/lib/landing";
+import { toDataUrl } from "@/components/LandingAdmin";
+import { CONTRACT_STATUSES, countryName, countrySaleAllowed, tokenSlug } from "@/lib/tokens";
+import { TokenImage } from "@/components/TokenCards";
 import {
   COMPLIANCE_STATUSES, CONTINENTS, GEO_STATUSES, LAUNCH_SWITCHES, TOKEN_STATUSES,
   complianceQuery, geoRulesQuery, isCountryCode, isTokenSymbol, launchAuditQuery, launchBlockers,
@@ -120,6 +124,12 @@ function TokensCard() {
     if (error) { toast.error(t("genericError")); return; }
     setSym(""); setName(""); toast.success(t("saved")); refresh(tokensAdminQuery.queryKey);
   };
+  const move = async (i: number, dir: -1 | 1) => {
+    const a = tokens[i], b = tokens[i + dir]; if (!a || !b) return;
+    const sa = a.sort === b.sort ? i + 1 : a.sort, sb = a.sort === b.sort ? i + 1 + dir : b.sort;
+    await Promise.all([supabase.from("tokens").update({ sort: sb }).eq("id", a.id), supabase.from("tokens").update({ sort: sa }).eq("id", b.id)]);
+    refresh(tokensAdminQuery.queryKey);
+  };
   const del = async (id: string) => {
     if (!confirm(t("lcConfirmDelete"))) return;
     const { error } = await supabase.from("tokens").delete().eq("id", id);
@@ -129,11 +139,18 @@ function TokensCard() {
   return (
     <section className={card}>
       <h2 className="text-lg font-semibold">{t("lcTokens")}</h2>
-      {tokens.map((tk) => (
+      <p className="text-sm text-muted-foreground">{t("lcTokensHint")}</p>
+      {tokens.map((tk, i) => (
         <div key={tk.id} className="space-y-3 rounded-lg border border-border p-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-semibold">{tk.symbol} · {tk.name}</span>
+            <span className="flex items-center gap-2 font-semibold">
+              <TokenImage token={tk} featured={i === 0} className="size-10" />
+              {tk.symbol} · {tk.name}
+              {tk.visible && <Link to="/tokens/$symbol" params={{ symbol: tokenSlug(tk.symbol) }} target="_blank" className="text-primary" aria-label={t("lcOpenPage")}><ExternalLink className="size-4" /></Link>}
+            </span>
             <div className="flex items-center gap-2">
+              <Button size="icon" variant="ghost" aria-label="up" disabled={i === 0} onClick={() => move(i, -1)}><ArrowUp className="size-4" /></Button>
+              <Button size="icon" variant="ghost" aria-label="down" disabled={i === tokens.length - 1} onClick={() => move(i, 1)}><ArrowDown className="size-4" /></Button>
               <select className={sel} aria-label={`${t("status")} · ${tk.symbol}`} value={tk.status} onChange={(e) => patch(tk.id, { status: e.target.value })}>
                 {TOKEN_STATUSES.map((s) => <option key={s} value={s}>{t(`lcTk_${s}` as DictKey)}</option>)}
               </select>
@@ -145,6 +162,19 @@ function TokensCard() {
             <div className="space-y-1"><Label>{t("lcNetwork")}</Label><Input dir="ltr" defaultValue={`${tk.network} / ${tk.standard}`} onBlur={(e) => { const [n, s] = e.target.value.split("/").map((x) => x.trim()); if (n && s && `${n} / ${s}` !== `${tk.network} / ${tk.standard}`) patch(tk.id, { network: n, standard: s }); }} /></div>
             <div className="space-y-1"><Label>{t("lcMaxSupply")}</Label><Input dir="ltr" inputMode="numeric" defaultValue={tk.max_supply ?? ""} onBlur={(e) => { const v = e.target.value.replace(/[,\s]/g, ""); const n = v ? Number(v) : null; if (n !== null && !(n > 0)) { toast.error(t("genericError")); return; } if (n !== tk.max_supply) patch(tk.id, { max_supply: n }); }} /></div>
             <div className="space-y-1"><Label>{t("lcDecimals")}</Label><Input dir="ltr" inputMode="numeric" defaultValue={tk.decimals} onBlur={(e) => { const n = Number(e.target.value); if (Number.isInteger(n) && n >= 0 && n <= 36 && n !== tk.decimals) patch(tk.id, { decimals: n }); }} /></div>
+            <div className="space-y-1"><Label htmlFor={`cs-${tk.id}`}>{t("lcContractStatus")}</Label>
+              <select id={`cs-${tk.id}`} className={`${sel} w-full`} value={tk.contract_status} onChange={(e) => patch(tk.id, { contract_status: e.target.value })}>
+                {CONTRACT_STATUSES.map((c) => <option key={c} value={c}>{t(`tkCs_${c}` as DictKey)}</option>)}
+              </select>
+            </div>
+            <div className="space-y-1"><Label>{t("lcTokenImage")}</Label>
+              <div className="flex flex-wrap gap-2">
+                <label className="inline-flex h-9 cursor-pointer items-center rounded-md border border-input px-3 text-sm">{t("uploadPhoto")}
+                  <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; if (f.size > 8_000_000 || !/^image\/(png|jpeg|webp)$/.test(f.type)) { toast.error(t("photoInvalid")); return; } patch(tk.id, { image_url: await toDataUrl(f, 700) }); }} />
+                </label>
+                {tk.image_url && <Button size="sm" variant="outline" onClick={() => patch(tk.id, { image_url: null })}>{t("reset")}</Button>}
+              </div>
+            </div>
             <div className="space-y-1 sm:col-span-2"><Label>{t("lnContract")}</Label><Input dir="ltr" defaultValue={tk.contract_address ?? ""} placeholder="0x…" onBlur={(e) => { const v = e.target.value.trim(); if (v !== (tk.contract_address ?? "")) patch(tk.id, { contract_address: v || null, ...(v ? {} : { contract_public: false }) }); }} /></div>
             <div className="space-y-1"><Label>{t("lcDescFa")}</Label><Textarea dir="rtl" defaultValue={tk.description_fa ?? ""} onBlur={(e) => e.target.value !== (tk.description_fa ?? "") && patch(tk.id, { description_fa: e.target.value || null })} /></div>
             <div className="space-y-1"><Label>{t("lcDescEn")}</Label><Textarea dir="ltr" defaultValue={tk.description_en ?? ""} onBlur={(e) => e.target.value !== (tk.description_en ?? "") && patch(tk.id, { description_en: e.target.value || null })} /></div>
@@ -165,23 +195,35 @@ function TokensCard() {
 }
 
 function GeoCard() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const refresh = useRefresh();
   const { data: rules = [] } = useQuery(geoRulesQuery);
   const [cc, setCc] = useState(""); const [cont, setCont] = useState<string>("europe"); const [st, setSt] = useState<string>("blocked");
   const add = async () => {
     const code = cc.trim().toUpperCase();
     if (!isCountryCode(code)) { toast.error(t("lcCountryInvalid")); return; }
-    const { error } = await supabase.from("geo_rules").upsert({ country_code: code, continent: cont, status: st }, { onConflict: "country_code" });
+    const { error } = await supabase.from("geo_rules").upsert({ country_code: code, continent: cont, status: st, sort: rules.length + 1 }, { onConflict: "country_code" });
     if (error) { toast.error(t("genericError")); return; }
     setCc(""); toast.success(t("saved")); refresh(geoRulesQuery.queryKey);
   };
-  const patch = async (id: string, status: string) => {
-    const { error } = await supabase.from("geo_rules").update({ status, updated_at: new Date().toISOString() }).eq("id", id);
-    if (error) { toast.error(t("genericError")); return; }
+  const patch = async (id: string, p: TablesUpdate<"geo_rules">) => {
+    const { error } = await supabase.from("geo_rules").update(p).eq("id", id);
+    if (error) {
+      toast.error(error.message.includes("GEO_LEGAL_REFERENCE_REQUIRED") ? t("lcGeoNeedRef") : error.message.includes("GEO_SALE_BLOCKED") ? t("lcGeoSaleBlocked") : t("genericError"));
+      refresh(geoRulesQuery.queryKey); return;
+    }
+    toast.success(t("saved")); refresh(geoRulesQuery.queryKey);
+  };
+  const move = async (i: number, dir: -1 | 1) => {
+    const a = rules[i], b = rules[i + dir]; if (!a || !b) return;
+    await Promise.all(rules.map((r, k) => {
+      const want = k === i ? i + dir + 1 : k === i + dir ? i + 1 : k + 1;
+      return r.sort === want ? null : supabase.from("geo_rules").update({ sort: want }).eq("id", r.id);
+    }));
     refresh(geoRulesQuery.queryKey);
   };
   const del = async (id: string) => {
+    if (!confirm(t("lcConfirmDelete"))) return;
     const { error } = await supabase.from("geo_rules").delete().eq("id", id);
     if (error) { toast.error(t("genericError")); return; }
     refresh(geoRulesQuery.queryKey);
@@ -191,20 +233,35 @@ function GeoCard() {
       <h2 className="text-lg font-semibold">{t("lcGeo")}</h2>
       <p className="text-sm text-muted-foreground">{t("lcGeoHint")}</p>
       {rules.length === 0 && <p className="text-sm text-muted-foreground">{t("lcGeoEmpty")}</p>}
-      <ul className="divide-y divide-border">
-        {rules.map((r) => (
-          <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
-            <span dir="ltr" className="font-mono">{r.country_code}</span>
-            <span className="text-muted-foreground">{t(`lcCt_${r.continent}` as DictKey)}</span>
-            <select className={sel} aria-label={`${t("status")} · ${r.country_code}`} value={r.status} onChange={(e) => patch(r.id, e.target.value)}>
-              {GEO_STATUSES.map((s) => <option key={s} value={s}>{t(`lcGs_${s}` as DictKey)}</option>)}
-            </select>
-            <Button size="icon" variant="ghost" aria-label={t("delete")} onClick={() => del(r.id)}><Trash2 className="size-4" /></Button>
+      <ul className="space-y-3">
+        {rules.map((r, i) => (
+          <li key={r.id} className="space-y-2 rounded-lg border border-border p-3 text-sm">
+            <div className="flex flex-wrap items-center gap-2">
+              <span dir="ltr" className="font-mono font-bold">{r.country_code}</span>
+              <span>{countryName(r.country_code, lang)}</span>
+              <span className="text-muted-foreground">· {t(`lcCt_${r.continent}` as DictKey)}</span>
+              <Badge variant={r.sale_enabled ? "default" : "outline"} className="ms-auto">{r.sale_enabled ? t("lcGeoSaleOn") : t("lcGeoSaleOff")}</Badge>
+              <select className={sel} aria-label={`${t("status")} · ${r.country_code}`} value={r.status} onChange={(e) => patch(r.id, { status: e.target.value })}>
+                {GEO_STATUSES.map((s) => <option key={s} value={s}>{t(`lcGs_${s}` as DictKey)}</option>)}
+              </select>
+              <Button size="icon" variant="ghost" aria-label="up" disabled={i === 0} onClick={() => move(i, -1)}><ArrowUp className="size-4" /></Button>
+              <Button size="icon" variant="ghost" aria-label="down" disabled={i === rules.length - 1} onClick={() => move(i, 1)}><ArrowDown className="size-4" /></Button>
+              <Button size="icon" variant="ghost" aria-label={t("delete")} onClick={() => del(r.id)}><Trash2 className="size-4" /></Button>
+            </div>
+            <div className="grid gap-2 sm:grid-cols-2">
+              <Input defaultValue={r.note ?? ""} placeholder={t("lcNotes")} onBlur={(e) => e.target.value !== (r.note ?? "") && patch(r.id, { note: e.target.value || null })} />
+              <Input defaultValue={r.legal_reference ?? ""} placeholder={t("lcGeoRef")} aria-label={`${t("lcGeoRef")} · ${r.country_code}`} onBlur={(e) => e.target.value !== (r.legal_reference ?? "") && patch(r.id, { legal_reference: e.target.value.trim() || null, ...(e.target.value.trim() ? {} : { legal_approved: false, sale_enabled: false }) })} />
+            </div>
+            <div className="flex flex-wrap gap-4">
+              <label className="flex items-center gap-2"><Switch checked={r.legal_approved} aria-label={`${t("lcGeoLegal")} · ${r.country_code}`} onCheckedChange={(v) => patch(r.id, v ? { legal_approved: true } : { legal_approved: false, sale_enabled: false })} />{t("lcGeoLegal")}</label>
+              <label className="flex items-center gap-2"><Switch checked={r.sale_enabled} aria-label={`${t("lcGeoSale")} · ${r.country_code}`} disabled={!r.sale_enabled && !countrySaleAllowed(r)} onCheckedChange={(v) => patch(r.id, { sale_enabled: v })} />{t("lcGeoSale")}</label>
+              {r.legal_approved_at && <span className="text-xs text-muted-foreground">{t("lcDecided")} {formatDate(r.legal_approved_at, lang)}</span>}
+            </div>
           </li>
         ))}
       </ul>
       <div className="grid gap-2 sm:grid-cols-[6rem_1fr_1fr_auto] sm:items-end">
-        <div className="space-y-1"><Label htmlFor="geo-cc">{t("lcCountry")}</Label><Input id="geo-cc" dir="ltr" maxLength={2} value={cc} onChange={(e) => setCc(e.target.value.toUpperCase())} placeholder="AT" /></div>
+        <div className="space-y-1"><Label htmlFor="geo-cc">{t("lcCountry")}</Label><Input id="geo-cc" dir="ltr" maxLength={2} value={cc} onChange={(e) => setCc(e.target.value.toUpperCase())} placeholder="AT" />{isCountryCode(cc) && <p className="text-xs text-muted-foreground">{countryName(cc, lang)}</p>}</div>
         <div className="space-y-1"><Label htmlFor="geo-cont">{t("lcContinent")}</Label><select id="geo-cont" className={`${sel} w-full`} value={cont} onChange={(e) => setCont(e.target.value)}>{CONTINENTS.map((c) => <option key={c} value={c}>{t(`lcCt_${c}` as DictKey)}</option>)}</select></div>
         <div className="space-y-1"><Label htmlFor="geo-st">{t("status")}</Label><select id="geo-st" className={`${sel} w-full`} value={st} onChange={(e) => setSt(e.target.value)}>{GEO_STATUSES.map((s) => <option key={s} value={s}>{t(`lcGs_${s}` as DictKey)}</option>)}</select></div>
         <Button variant="gold" onClick={add}><Plus className="size-4" />{t("lcAddCountry")}</Button>

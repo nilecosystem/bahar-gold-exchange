@@ -32,6 +32,8 @@ function EcosystemContent() {
       <div className="mt-8 flex flex-col items-start gap-4">
         {links.map((item) => <div key={item.id} className="flex items-center gap-2"><FileText className="size-4 text-primary" /><MenuLink item={item} className="break-words text-primary underline underline-offset-4" /></div>)}
         {page === "products" && <><Button asChild><a href={SHOPIFY_BRANCH_URL} target="_blank" rel="noopener noreferrer"><ExternalLink className="size-4" />{t("ecoBranch")}</a></Button><Button variant="outline" asChild><Link to="/shop">{t("navShop")}</Link></Button></>}
+        {page === "roadmap" && <Button asChild><Link to="/roadmap">{t("rmTitle")}</Link></Button>}
+        {page === "documents" && <><Button asChild><Link to="/whitepaper">{t("docPageTitle")}</Link></Button><Button variant="outline" asChild><Link to="/tokens">{t("tdTitle")}</Link></Button></>}
         {page === "contact" && <Button asChild><Link to="/support">{t("navSupport")}</Link></Button>}
       </div>
     </main>

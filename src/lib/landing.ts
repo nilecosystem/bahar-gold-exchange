@@ -8,11 +8,12 @@ export type LandingSection = Database["public"]["Tables"]["landing_sections"]["R
 export type LandingPage = "home" | "presale";
 
 export const HOME_SECTIONS = ["hero", "token", "docs", "market", "plans", "staking", "store", "news", "cta"] as const;
-export const PRESALE_SECTIONS = ["hero", "token", "info", "distribution", "roadmap", "faq", "referral", "promo", "levels", "terms"] as const;
+export const PRESALE_SECTIONS = ["hero", "token", "info", "waitlist", "distribution", "roadmap", "faq", "referral", "promo", "levels", "terms"] as const;
 /** Which item lists belong to which page section (used by the admin editor). */
 export const ITEM_GROUPS: Record<LandingPage, readonly string[]> = {
-  home: ["hero_highlight", "token_fact", "token_point", "doc", "media"],
-  presale: ["presale_phase", "distribution", "roadmap", "faq", "referral", "promo", "level", "term"],
+  // Token facts and roadmaps come from the token registry (admin → Token pages), not landing items.
+  home: ["hero_highlight", "token_point", "doc", "media"],
+  presale: ["presale_phase", "distribution", "faq", "referral", "promo", "level", "term"],
 };
 export const ICONS = ["zap", "shield", "globe", "chart", "tag", "dollar", "layers", "alert", "box", "rocket", "map", "file", "video", "star", "users", "gift"] as const;
 export const STATUSES = ["", "live", "progress", "tba", "published", "pending"] as const;
@@ -32,16 +33,6 @@ export const landingSectionsQuery = queryOptions({
 export const landingSettingsQuery = queryOptions({
   queryKey: ["landing-settings"],
   queryFn: async () => (await supabase.from("landing_settings").select("id, token_image_url, youtube_url, presale_open, updated_at, contract_network, contract_public").eq("id", 1).maybeSingle()).data,
-});
-/** The token contract, returned only after the admin makes it public. */
-export const publicContractQuery = queryOptions({
-  queryKey: ["token-contract-public"],
-  queryFn: async () => ((await supabase.rpc("public_token_contract")).data ?? [])[0] ?? null,
-});
-/** Admin-only: the saved (possibly unpublished) contract address. */
-export const adminContractQuery = queryOptions({
-  queryKey: ["token-contract-admin"],
-  queryFn: async () => (await supabase.rpc("admin_token_contract")).data ?? null,
 });
 export const isEvmAddress = (v: string) => /^0x[0-9a-fA-F]{40}$/.test(v);
 export const bscScanUrl = (address: string) => `https://bscscan.com/token/${address}`;

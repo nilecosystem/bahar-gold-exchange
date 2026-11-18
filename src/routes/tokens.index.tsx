@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Coins } from "lucide-react";
-import { useI18n } from "@/lib/i18n";
+import { useI18n, type DictKey } from "@/lib/i18n";
 import { pick } from "@/lib/landing";
 import { publicTokensQuery, networkLabel, tokenSlug, formatSupply } from "@/lib/tokens";
 import { TokenImage, TokenStatusBadge } from "@/components/TokenCards";
@@ -45,7 +45,7 @@ function TokenDirectory() {
               <dl className="mt-4 grid grid-cols-2 gap-2 text-xs">
                 <div><dt className="text-muted-foreground">{t("tkNetwork")}</dt><dd className="font-semibold" dir="ltr">{networkLabel(tk.network) ?? t("tkNotConfigured")}</dd></div>
                 <div><dt className="text-muted-foreground">{t("tkMaxSupply")}</dt><dd className="font-semibold" dir="ltr">{formatSupply(tk.max_supply, lang) ?? t("tkNotConfigured")}</dd></div>
-                <div className="col-span-2"><dt className="text-muted-foreground">{t("tkContract")}</dt><dd className="font-semibold" dir="ltr">{tk.contract_address && tk.contract_public ? `${tk.contract_address.slice(0, 8)}…${tk.contract_address.slice(-6)}` : t(`tkCs_${tk.contract_status}` as never)}</dd></div>
+                <div className="col-span-2"><dt className="text-muted-foreground">{t("tkContract")}</dt><dd className="font-semibold" dir="ltr">{tk.contract_address && tk.contract_public ? `${tk.contract_address.slice(0, 8)}…${tk.contract_address.slice(-6)}` : t(`tkCs_${tk.contract_status}` as DictKey)}</dd></div>
               </dl>
               <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-primary">{t("tdOpen")} <ArrowRight className="size-4 rtl:rotate-180" /></span>
             </Link>

@@ -5,7 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useI18n } from "@/lib/i18n";
 import { useUser } from "@/lib/auth";
-import { TokenArt, TokenFacts } from "@/components/NileToken";
+import { TokenArt, TokenFacts, useFeaturedToken } from "@/components/NileToken";
+import { RoadmapTimeline, WaitlistPanel } from "@/components/TokenCards";
+import { roadmapQuery } from "@/lib/tokens";
 import { landingSettingsQuery, pick, useLandingItems, useSectionOrder } from "@/lib/landing";
 
 export const Route = createFileRoute("/presale")({
@@ -29,7 +31,7 @@ const H = ({ children, id }: { children: React.ReactNode; id?: string }) => <h2 
 function Presale() {
   const order = useSectionOrder("presale");
   const blocks: Record<string, () => React.ReactNode> = {
-    hero: () => <Hero />, token: () => <TokenBlock />, info: () => <Info />, distribution: () => <Distribution />, roadmap: () => <Roadmap />,
+    hero: () => <Hero />, token: () => <TokenBlock />, info: () => <Info />, waitlist: () => <Waitlist />, distribution: () => <Distribution />, roadmap: () => <Roadmap />,
     faq: () => <Faq />, referral: () => <Program kind="referral" />, promo: () => <Program kind="promo" />, levels: () => <Levels />, terms: () => <Terms />,
   };
   return <main>{order.map((k) => <div key={k}>{blocks[k]?.()}</div>)}</main>;
@@ -115,24 +117,29 @@ function Distribution() {
 }
 
 function Roadmap() {
-  const { t, lang } = useI18n();
-  const steps = useLandingItems()("roadmap");
-  const label = (s: string | null) => (s === "live" ? t("psLive") : s === "progress" ? t("psInProgress") : t("psTba"));
+  const { t } = useI18n();
+  const { token } = useFeaturedToken();
+  const { data: items = [] } = useQuery(roadmapQuery);
   return (
     <section className={sec}>
       <div className={wrap}>
         <H>{t("psRoadmapTitle")}</H>
-        <ol className="mt-6 space-y-4 border-s-2 border-primary/40 ps-6">
-          {steps.map((s, i) => (
-            <li key={s.id} className="relative">
-              <span className={`absolute -start-[2.05rem] top-1 grid size-6 place-items-center rounded-full text-xs font-bold ${s.status === "live" ? "bg-emerald text-background" : s.status === "progress" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>{i + 1}</span>
-              <div className="glass rounded-xl border border-border p-4">
-                <div className="flex flex-wrap items-center gap-2"><h3 className="font-bold">{pick(lang, s.title_fa, s.title_en)}</h3><span className="rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground">{label(s.status)}</span></div>
-                <p className="mt-1 text-sm leading-6 text-muted-foreground">{pick(lang, s.body_fa, s.body_en)}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <div className="mt-6"><RoadmapTimeline items={token ? items.filter((i) => i.token_id === token.id) : []} /></div>
+      </div>
+    </section>
+  );
+}
+
+function Waitlist() {
+  const { t } = useI18n();
+  const { token } = useFeaturedToken();
+  if (!token) return null;
+  return (
+    <section className={sec}>
+      <div className={wrap}>
+        <H id="waitlist">{t("wlTitle")}</H>
+        <p className="mt-2 text-muted-foreground">{t("wlSub")}</p>
+        <div className="mt-6"><WaitlistPanel token={token} /></div>
       </div>
     </section>
   );

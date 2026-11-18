@@ -39,7 +39,7 @@ export const tokensAdminQuery = queryOptions({
   queryKey: ["tokens", "admin"],
   queryFn: async () => {
     const [{ data, error }, { data: contracts }] = await Promise.all([
-      supabase.from("tokens").select("id,symbol,name,network,standard,decimals,max_supply,status,visible,description_fa,description_en,image_url,contract_public,sort").order("sort"),
+      supabase.from("tokens").select("id,symbol,name,network,standard,decimals,max_supply,status,contract_status,visible,description_fa,description_en,image_url,contract_public,sort").order("sort"),
       supabase.rpc("token_contracts"),
     ]);
     if (error) throw error;
@@ -51,7 +51,7 @@ export const tokensAdminQuery = queryOptions({
 export const geoRulesQuery = queryOptions({
   queryKey: ["geo_rules"],
   queryFn: async () => {
-    const { data, error } = await supabase.from("geo_rules").select("*").order("country_code");
+    const { data, error } = await supabase.from("geo_rules").select("*").order("sort").order("country_code");
     if (error) throw error;
     return data ?? [];
   },
@@ -61,7 +61,7 @@ export const launchAuditQuery = queryOptions({
   queryKey: ["launch_audit"],
   queryFn: async () => {
     const { data, error } = await supabase.from("commerce_audit").select("id,entity,entity_id,created_at,actor")
-      .in("entity", ["launch_controls", "compliance_items", "tokens", "geo_rules"]).order("created_at", { ascending: false }).limit(30);
+      .in("entity", ["launch_controls", "compliance_items", "tokens", "geo_rules", "roadmap_items", "token_documents", "waitlist_regions"]).order("created_at", { ascending: false }).limit(30);
     if (error) throw error;
     return data ?? [];
   },
