@@ -59,6 +59,7 @@ use the editor.
 - All `entities` imports are aliased in vite.config.ts to the single hoisted v6 ESM build (incl. legacy `entities/lib/*` paths), because the publish build does not keep nested copies of this package.
 - Investor emails are sent only from server functions after the guarded DB write; the status email derives its stage from the stored row (never browser input) and goes only to the request owner.
 - Home and /presale content (section order/visibility, item lists, token art, YouTube link, presale flag) lives in landing_sections/landing_items/landing_settings (public read, admin-only writes); headings stay in i18n `nh*`/`ps*` keys so the site-text editor can override every string.
-- The NILE token contract address is column-revoked on landing_settings and read only via public_token_contract() (when admin sets contract_public) or admin_token_contract(), so an unpublished address never leaks to visitors.
-- Token launch is gated in PostgreSQL: launch_controls switches (sales, distribution, airdrop claims) can turn on only when public.launch_ready() finds every required compliance_items row approved, and reopening any item auto-switches them off; later presale/airdrop code must check these switches server-side.
-- Multi-token data lives in `tokens` (column-revoked contract_address, read via token_contracts()); geo_rules holds per-country allowed/waitlist/blocked; changes to these and launch tables are logged to commerce_audit.
+- Launch switches in launch_controls turn on only when launch_ready() finds every required compliance_items row approved; reopening an item switches them off. Later sale/airdrop code must check them server-side.
+- Tokens live in `tokens` (contract_address column-revoked, read via token_contracts()); geo_rules sets per-country allowed/waitlist/blocked; launch tables log to commerce_audit.
+- Token pages read only `tokens` + `roadmap_items`/`token_documents` (null token_id = platform), so new tokens need no code; first visible token is featured.
+- `token_waitlist` is interest-only, separate from eligibility; `geo_rules.sale_enabled` is DB-guarded (Allowed + legal reference), check it server-side.

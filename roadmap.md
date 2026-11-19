@@ -1,7 +1,8 @@
 # Roadmap
 ## NILE build phases (report and wait for review after each)
 - [x] Phase 1: Infrastructure, database and admin panel — launch switches locked by legal checklist, multi-token registry, country rules, change history
-- [ ] Phase 2: Site, homepage and token pages — waiting for review of Phase 1 report
+- [x] Phase 2: Site, homepage and token pages (token directory, token pages, roadmap, whitepaper, waitlist, country legal gating) — waiting for owner review before Phase 3
+- [x] Add Americas (North, Central, South, Caribbean) as a fourth waitlist region
 - [ ] Phase 3: Multi-token presale engine (sales stay off until legal checklist approved)
 - [ ] Phase 4: Airdrop, referral and rewards
 - [ ] Phase 5: NILE AI Control Center
@@ -12,7 +13,7 @@
 - [x] /presale informational page (token info, Coming Soon, phases TBA, distribution placeholder, roadmap, FAQ, referral/promotion programs, 5 levels, terms) — no purchases
 - [x] Admin "Landing & presale" tab: every item, section order/visibility, token art, YouTube link, presale on/off — all editable/addable/deletable
 - [x] YouTube channel (@nilecosystem) linked in News & Media; individual video links embeddable from admin
-- [ ] Presale waitlist registration for three continents with admin on/off (off = "Coming soon — obtaining licences")
+- [x] Presale waitlist registration per region (Europe, Asia, Americas, Africa) with admin on/off (off = "Coming soon — obtaining licences")
 - [ ] Referral codes/tracking and promotion-submission review (non-cash points) — after UI phase
 - [ ] All possible payment methods listed; licence-dependent ones show "Coming soon"; admin on/off per method
 - [ ] Mobile app redesign: separate product pages, free price alerts, album-style visuals, NILE Token intro on app entry

@@ -25,8 +25,8 @@ describe("country token-sale gate", () => {
 });
 
 describe("waitlist", () => {
-  it("starts with the owner's three regions: Europe, Asia, Africa", () => {
-    expect(Object.keys(REGION_COUNTRIES)).toEqual(["europe", "asia", "africa"]);
+  it("covers the owner's regions: Europe, Asia, Americas, Africa", () => {
+    expect(Object.keys(REGION_COUNTRIES).sort()).toEqual(["africa", "americas", "asia", "europe"]);
   });
   it("explains database refusals", () => {
     expect(waitlistErrorKey("WAITLIST_REGION_CLOSED")).toBe("wlErrClosed");

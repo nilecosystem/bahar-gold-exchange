@@ -5,7 +5,7 @@ import type { Lang } from "@/lib/i18n";
 
 export type RoadmapItem = Database["public"]["Tables"]["roadmap_items"]["Row"];
 export type TokenDocument = Database["public"]["Tables"]["token_documents"]["Row"];
-export type WaitlistRegion = Database["public"]["Tables"]["waitlist_regions"]["Row"];
+export type WaitlistRegion = Pick<Database["public"]["Tables"]["waitlist_regions"]["Row"], "key" | "name_fa" | "name_en" | "open" | "sort">;
 
 /** Public token columns (the contract address is column-revoked and read via token_contracts()). */
 const TOKEN_COLS = "id,symbol,name,network,standard,decimals,max_supply,status,contract_status,visible,description_fa,description_en,image_url,contract_public,sort";
@@ -102,9 +102,10 @@ export const documentsQuery = queryOptions({
 export const waitlistRegionsQuery = queryOptions({
   queryKey: ["waitlist_regions"],
   queryFn: async () => {
-    const { data, error } = await supabase.from("waitlist_regions").select("*").order("sort");
+    // Public reads go through a narrow definer function; the table itself is admin-only.
+    const { data, error } = await supabase.rpc("waitlist_region_list");
     if (error) throw error;
-    return data ?? [];
+    return (data ?? []) as WaitlistRegion[];
   },
 });
 
@@ -131,6 +132,7 @@ export function waitlistErrorKey(message: string) {
 export const REGION_COUNTRIES: Record<string, readonly string[]> = {
   europe: ["AD","AL","AT","BA","BE","BG","BY","CH","CY","CZ","DE","DK","EE","ES","FI","FR","GB","GR","HR","HU","IE","IS","IT","LI","LT","LU","LV","MC","MD","ME","MK","MT","NL","NO","PL","PT","RO","RS","RU","SE","SI","SK","SM","UA","VA"],
   asia: ["AE","AF","AM","AZ","BD","BH","BN","BT","CN","GE","HK","ID","IL","IN","IQ","IR","JO","JP","KG","KH","KP","KR","KW","KZ","LA","LB","LK","MM","MN","MO","MV","MY","NP","OM","PH","PK","PS","QA","SA","SG","SY","TH","TJ","TL","TM","TR","TW","UZ","VN","YE"],
+  americas: ["AG","AR","BB","BO","BR","BS","BZ","CA","CL","CO","CR","CU","DM","DO","EC","GD","GT","GY","HN","HT","JM","KN","LC","MX","NI","PA","PE","PR","PY","SR","SV","TT","US","UY","VC","VE"],
   africa: ["AO","BF","BI","BJ","BW","CD","CF","CG","CI","CM","CV","DJ","DZ","EG","ER","ET","GA","GH","GM","GN","GQ","GW","KE","KM","LR","LS","LY","MA","MG","ML","MR","MU","MW","MZ","NA","NE","NG","RW","SC","SD","SL","SN","SO","SS","ST","SZ","TD","TG","TN","TZ","UG","ZA","ZM","ZW"],
 };
 

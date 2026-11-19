@@ -1736,6 +1736,16 @@ export type Database = {
       }
       valid_card: { Args: { v: string }; Returns: boolean }
       valid_national_id: { Args: { v: string }; Returns: boolean }
+      waitlist_region_list: {
+        Args: never
+        Returns: {
+          key: string
+          name_en: string
+          name_fa: string
+          open: boolean
+          sort: number
+        }[]
+      }
     }
     Enums: {
       app_role: "admin" | "user"

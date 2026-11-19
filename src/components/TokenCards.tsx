@@ -42,7 +42,7 @@ export function TokenFactsCard({ token }: { token: PublicToken }) {
     { icon: Layers, label: t("tkMaxSupply"), value: token.max_supply != null ? <span dir="ltr">{formatSupply(token.max_supply, lang)} {token.symbol}</span> : t("tkNotConfigured") },
     { icon: Box, label: t("tkNetwork"), value: net ? <span dir="ltr">{net}</span> : t("tkNotConfigured") },
     { icon: Hash, label: t("tkDecimals"), value: <span dir="ltr">{token.decimals}</span> },
-    { icon: Rocket, label: t("tkPresale"), value: t("psComingSoon") },
+    { icon: Rocket, label: t("tkPresale"), value: t("tkComingSoon") },
   ];
   return (
     <dl className="glass grid gap-x-6 gap-y-5 rounded-2xl border border-emerald/40 p-5 shadow-emerald sm:grid-cols-2 md:p-6">
@@ -94,7 +94,7 @@ export function RoadmapTimeline({ items, emptyKey = "rmEmpty" }: { items: Roadma
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="font-bold">{pick(lang, s.title_fa, s.title_en)}</h3>
                 <span className="inline-flex items-center gap-1 rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground"><Icon className="size-3" />{t(`rmSt_${s.status}` as DictKey)}</span>
-                <span className="text-xs text-primary">{pick(lang, s.period_fa, s.period_en) || t("psTba")}</span>
+                {(s.period_fa || s.period_en) && <span className="text-xs text-primary">{pick(lang, s.period_fa, s.period_en)}</span>}
               </div>
               {(s.body_fa || s.body_en) && <p className="mt-1 text-sm leading-6 text-muted-foreground">{pick(lang, s.body_fa, s.body_en)}</p>}
             </div>

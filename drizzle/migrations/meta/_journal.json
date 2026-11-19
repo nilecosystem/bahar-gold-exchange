@@ -267,6 +267,13 @@
       "when": 1794916641283,
       "tag": "0037_audit_entity_key_fallback",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1795048449850,
+      "tag": "0038_restrict_launch_and_region_reads",
+      "breakpoints": true
     }
   ]
 }

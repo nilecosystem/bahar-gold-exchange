@@ -924,6 +924,7 @@ const dict = {
   tkDecimals: { fa: "اعشار", en: "Decimals" },
   tkPresale: { fa: "وضعیت پیش‌فروش", en: "Presale status" },
   tkContract: { fa: "قرارداد هوشمند", en: "Smart contract" },
+  tkComingSoon: { fa: "به‌زودی", en: "Coming Soon" },
   tkNotConfigured: { fa: "تنظیم نشده", en: "Not configured" },
   tkCs_not_deployed: { fa: "NOT DEPLOYED — منتشر نشده", en: "NOT DEPLOYED" },
   tkCs_deployed: { fa: "منتشر شده — آدرس هنوز اعلام نشده", en: "Deployed — address not yet published" },
