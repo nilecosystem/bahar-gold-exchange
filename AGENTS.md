@@ -63,3 +63,4 @@ use the editor.
 - Tokens live in `tokens` (contract_address column-revoked, read via token_contracts()); geo_rules sets per-country allowed/waitlist/blocked; launch tables log to commerce_audit.
 - Token pages read only `tokens` + `roadmap_items`/`token_documents` (null token_id = platform), so new tokens need no code; first visible token is featured.
 - `token_waitlist` is interest-only, separate from eligibility; `geo_rules.sale_enabled` is DB-guarded (Allowed + legal reference), check it server-side.
+- Admin file uploads (documents, whitepapers, token/site logos) go to the private `site-files` bucket via `uploadSiteFile`, with admin-only storage policies and long-lived signed links stored on the row, because public buckets are blocked in this workspace.

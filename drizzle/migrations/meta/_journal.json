@@ -274,6 +274,20 @@
       "when": 1795048449850,
       "tag": "0038_restrict_launch_and_region_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1795162078549,
+      "tag": "0039_site_files_admin_uploads_and_site_logo",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1795162276694,
+      "tag": "0040_site_logo_public_read",
+      "breakpoints": true
     }
   ]
 }

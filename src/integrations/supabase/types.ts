@@ -754,6 +754,7 @@ export type Database = {
           contract_public: boolean
           id: number
           presale_open: boolean
+          site_logo_url: string | null
           token_image_url: string | null
           updated_at: string
           youtube_url: string | null
@@ -764,6 +765,7 @@ export type Database = {
           contract_public?: boolean
           id?: number
           presale_open?: boolean
+          site_logo_url?: string | null
           token_image_url?: string | null
           updated_at?: string
           youtube_url?: string | null
@@ -774,6 +776,7 @@ export type Database = {
           contract_public?: boolean
           id?: number
           presale_open?: boolean
+          site_logo_url?: string | null
           token_image_url?: string | null
           updated_at?: string
           youtube_url?: string | null

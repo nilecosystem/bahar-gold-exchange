@@ -13,7 +13,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { TablesUpdate } from "@/integrations/supabase/types";
 import { formatDate, useI18n, type DictKey } from "@/lib/i18n";
 import { isEvmAddress } from "@/lib/landing";
-import { toDataUrl } from "@/components/LandingAdmin";
+import { FileUploadButton } from "@/components/FileUploadButton";
 import { CONTRACT_STATUSES, countryName, countrySaleAllowed, tokenSlug } from "@/lib/tokens";
 import { TokenImage } from "@/components/TokenCards";
 import {
@@ -169,9 +169,7 @@ function TokensCard() {
             </div>
             <div className="space-y-1"><Label>{t("lcTokenImage")}</Label>
               <div className="flex flex-wrap gap-2">
-                <label className="inline-flex h-9 cursor-pointer items-center rounded-md border border-input px-3 text-sm">{t("uploadPhoto")}
-                  <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; if (f.size > 8_000_000 || !/^image\/(png|jpeg|webp)$/.test(f.type)) { toast.error(t("photoInvalid")); return; } patch(tk.id, { image_url: await toDataUrl(f, 700) }); }} />
-                </label>
+                <FileUploadButton kind="logo" folder="tokens" onUploaded={(url) => patch(tk.id, { image_url: url })} />
                 {tk.image_url && <Button size="sm" variant="outline" onClick={() => patch(tk.id, { image_url: null })}>{t("reset")}</Button>}
               </div>
             </div>

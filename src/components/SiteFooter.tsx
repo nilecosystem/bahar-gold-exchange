@@ -1,18 +1,22 @@
 import { MenuLink, useMenu } from "@/lib/menu";
 import { useI18n } from "@/lib/i18n";
 import emblem from "@/assets/nile-logo.jpg.asset.json";
+import { useQuery } from "@tanstack/react-query";
+import { landingSettingsQuery } from "@/lib/landing";
 import { Link } from "@tanstack/react-router";
 import { ecosystemPages, SHOPIFY_BRANCH_URL } from "@/lib/ecosystem";
 
 export function SiteFooter() {
   const { t } = useI18n();
+  const { data: settings } = useQuery(landingSettingsQuery);
+  const logo = settings?.site_logo_url || emblem.url;
   const menu = useMenu("footer");
   return (
     <footer className="mt-12 border-t border-primary/25 bg-card/80">
       <div className="mx-auto max-w-6xl px-4 text-sm">
         <div className="grid gap-6 py-8 md:grid-cols-3">
         <div className="space-y-3 min-w-0">
-          <div className="flex items-center gap-2 font-bold text-primary"><img src={emblem.url} alt="" width={28} height={28} loading="lazy" className="size-7 rounded-md" />{t("brand")}</div>
+          <div className="flex items-center gap-2 font-bold text-primary"><img src={logo} alt="" width={28} height={28} loading="lazy" className="size-7 rounded-md" />{t("brand")}</div>
           <p className="text-muted-foreground">{t("footerAbout")}</p>
           <nav className="flex flex-col gap-2">{(["about", "documents", "roadmap", "guides"] as const).map((page) => <Link key={page} to="/ecosystem/$page" params={{ page }} className="text-muted-foreground hover:text-primary">{t(ecosystemPages[page].title)}</Link>)}</nav>
           {menu.filter((m) => m.footer_group === "documents").map((m) => <MenuLink key={m.id} item={m} className="block break-words text-primary underline underline-offset-4" />)}

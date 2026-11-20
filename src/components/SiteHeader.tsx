@@ -1,6 +1,8 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Languages } from "lucide-react";
 import emblem from "@/assets/nile-logo.jpg.asset.json";
+import { useQuery } from "@tanstack/react-query";
+import { landingSettingsQuery } from "@/lib/landing";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import { MenuLink, useMenu } from "@/lib/menu";
@@ -9,6 +11,8 @@ import { supabase } from "@/integrations/supabase/client";
 
 export function SiteHeader() {
   const { t, lang, setLang } = useI18n();
+  const { data: settings } = useQuery(landingSettingsQuery);
+  const logo = settings?.site_logo_url || emblem.url;
   const { user } = useUser();
   const isAdmin = useIsAdmin(user?.id);
   const navigate = useNavigate();
@@ -20,7 +24,7 @@ export function SiteHeader() {
     <header className="site-header sticky top-0 z-40 border-b border-primary/25 bg-background/80 shadow-gold backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
         <Link to="/" className="flex shrink-0 items-center gap-2 font-bold text-primary">
-          <img src={emblem.url} alt="" width={32} height={32} className="size-8 rounded-lg" />
+          <img src={logo} alt="" width={32} height={32} className="size-8 rounded-lg" />
           <span>{t("brand")}</span>
         </Link>
         <nav className="order-3 hidden w-full flex-wrap items-center gap-1 md:flex">

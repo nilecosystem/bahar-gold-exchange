@@ -32,7 +32,7 @@ export const landingSectionsQuery = queryOptions({
 });
 export const landingSettingsQuery = queryOptions({
   queryKey: ["landing-settings"],
-  queryFn: async () => (await supabase.from("landing_settings").select("id, token_image_url, youtube_url, presale_open, updated_at, contract_network, contract_public").eq("id", 1).maybeSingle()).data,
+  queryFn: async () => (await supabase.from("landing_settings").select("id, token_image_url, site_logo_url, youtube_url, presale_open, updated_at, contract_network, contract_public").eq("id", 1).maybeSingle()).data,
 });
 export const isEvmAddress = (v: string) => /^0x[0-9a-fA-F]{40}$/.test(v);
 export const bscScanUrl = (address: string) => `https://bscscan.com/token/${address}`;

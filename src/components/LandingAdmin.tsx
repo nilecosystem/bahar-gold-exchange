@@ -12,6 +12,8 @@ import { useI18n, type DictKey } from "@/lib/i18n";
 import { ICONS, ITEM_GROUPS, STATUSES, landingItemsQuery, landingSectionsQuery, landingSettingsQuery, type LandingItem, type LandingPage } from "@/lib/landing";
 import { SiteTextAdmin } from "@/components/SiteTextAdmin";
 import { TokenArt } from "@/components/NileToken";
+import { FileUploadButton } from "@/components/FileUploadButton";
+import emblem from "@/assets/nile-logo.jpg.asset.json";
 
 const card = "space-y-4 rounded-xl border border-border bg-card p-5";
 
@@ -47,7 +49,7 @@ function SettingsCard() {
   const { data } = useQuery(landingSettingsQuery);
   const [yt, setYt] = useState("");
   useEffect(() => { setYt(data?.youtube_url ?? ""); }, [data?.youtube_url]);
-  const save = async (patch: { token_image_url?: string | null; youtube_url?: string | null; presale_open?: boolean }) => {
+  const save = async (patch: { token_image_url?: string | null; site_logo_url?: string | null; youtube_url?: string | null; presale_open?: boolean }) => {
     const { error } = await supabase.from("landing_settings").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", 1);
     if (error) { toast.error(t("genericError")); return; }
     toast.success(t("saved")); qc.invalidateQueries({ queryKey: landingSettingsQuery.queryKey });
@@ -60,15 +62,16 @@ function SettingsCard() {
         <div className="space-y-2">
           <Label>{t("lnTokenImage")}</Label>
           <div className="flex flex-wrap gap-2">
-            <label className="inline-flex h-9 cursor-pointer items-center rounded-md border border-input px-3 text-sm">
-              {t("uploadPhoto")}
-              <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={async (e) => {
-                const f = e.target.files?.[0]; if (!f) return;
-                if (f.size > 8_000_000 || !/^image\/(png|jpeg|webp)$/.test(f.type)) { toast.error(t("photoInvalid")); return; }
-                save({ token_image_url: await toDataUrl(f) });
-              }} />
-            </label>
+            <FileUploadButton kind="logo" folder="token-art" onUploaded={(url) => save({ token_image_url: url })} />
             {data?.token_image_url && <Button size="sm" variant="outline" onClick={() => save({ token_image_url: null })}>{t("reset")}</Button>}
+          </div>
+        </div>
+        <img src={data?.site_logo_url || emblem.url} alt="" className="size-16 rounded-lg object-contain" />
+        <div className="space-y-2">
+          <Label>{t("siteLogo")}</Label>
+          <div className="flex flex-wrap gap-2">
+            <FileUploadButton kind="logo" folder="site-logo" onUploaded={(url) => save({ site_logo_url: url })} />
+            {data?.site_logo_url && <Button size="sm" variant="outline" onClick={() => save({ site_logo_url: null })}>{t("reset")}</Button>}
           </div>
         </div>
       </div>

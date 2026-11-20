@@ -9,6 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/lib/i18n";
 import type { MenuItem } from "@/lib/menu";
 import type { DictKey } from "@/lib/i18n";
+import { FileUploadButton } from "@/components/FileUploadButton";
 const GROUPS: Record<string, DictKey> = { ecosystem: "ecoAbout", documents: "ecoDocuments", guides: "ecoGuides", products: "ecoProducts", channels: "ecoChannels", risk: "ecoRisk", legal: "ecoTerms" };
 
 const validHref = (h: string) => /^\/[\w\-/?=&.%]*$/.test(h) || /^https:\/\/[^\s]+$/.test(h);
@@ -77,6 +78,7 @@ export function MenuAdmin() {
         <Input placeholder={t("nameFa")} value={form.label_fa} onChange={(e) => setForm({ ...form, label_fa: e.target.value })} />
         <Input dir="ltr" placeholder={t("nameEn")} value={form.label_en} onChange={(e) => setForm({ ...form, label_en: e.target.value })} />
         <Input dir="ltr" placeholder={t("menuLink")} value={form.href} onChange={(e) => setForm({ ...form, href: e.target.value })} />
+        {form.location === "footer" && <FileUploadButton kind="document" folder="footer" onUploaded={(url) => { setForm((f) => ({ ...f, href: url })); toast.success(t("upDone")); }} />}
       </div>
       <label className="flex items-center gap-2 text-sm"><Checkbox checked={publish} onCheckedChange={(v) => setPublish(v === true)} />{t("documentPublish")}</label>
       <Button variant="gold" onClick={add}>{editing ? t("save") : t("menuAdd")}</Button>
