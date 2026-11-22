@@ -1091,6 +1091,740 @@ export type Database = {
         }
         Relationships: []
       }
+      presale_allocations: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          campaign_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          note: string | null
+          order_id: string
+          phase_id: string
+          sandbox: boolean
+          status: string
+          token_id: string
+          token_qty: number
+          updated_at: string
+          user_id: string
+          vesting_schedule_id: string | null
+        }
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          campaign_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          note?: string | null
+          order_id: string
+          phase_id: string
+          sandbox?: boolean
+          status?: string
+          token_id: string
+          token_qty: number
+          updated_at?: string
+          user_id: string
+          vesting_schedule_id?: string | null
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          campaign_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          note?: string | null
+          order_id?: string
+          phase_id?: string
+          sandbox?: boolean
+          status?: string
+          token_id?: string
+          token_qty?: number
+          updated_at?: string
+          user_id?: string
+          vesting_schedule_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "presale_allocations_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "presale_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "presale_allocations_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "presale_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "presale_allocations_phase_id_fkey"
+            columns: ["phase_id"]
+            isOneToOne: false
+            referencedRelation: "presale_phases"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "presale_allocations_token_id_fkey"
+            columns: ["token_id"]
+            isOneToOne: false
+            referencedRelation: "tokens"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "presale_allocations_vesting_schedule_id_fkey"
+            columns: ["vesting_schedule_id"]
+            isOneToOne: false
+            referencedRelation: "vesting_schedules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      presale_approvals: {
+        Row: {
+          campaign_id: string
+          decided_at: string | null
+          decided_by: string | null
+          decision: string
+          decision_note: string | null
+          id: string
+          phase_id: string | null
+          request_note: string | null
+          requested_at: string
+          requested_by: string | null
+          target_type: string
+        }
+        Insert: {
+          campaign_id: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision?: string
+          decision_note?: string | null
+          id?: string
+          phase_id?: string | null
+          request_note?: string | null
+          requested_at?: string
+          requested_by?: string | null
+          target_type: string
+        }
+        Update: {
+          campaign_id?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision?: string
+          decision_note?: string | null
+          id?: string
+          phase_id?: string | null
+          request_note?: string | null
+          requested_at?: string
+          requested_by?: string | null
+          target_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "presale_approvals_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "presale_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "presale_approvals_phase_id_fkey"
+            columns: ["phase_id"]
+            isOneToOne: false
+            referencedRelation: "presale_phases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      presale_campaign_countries: {
+        Row: {
+          campaign_id: string
+          country_code: string
+          created_at: string
+        }
+        Insert: {
+          campaign_id: string
+          country_code: string
+          created_at?: string
+        }
+        Update: {
+          campaign_id?: string
+          country_code?: string
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "presale_campaign_countries_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "presale_campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      presale_campaign_faqs: {
+        Row: {
+          answer_en: string | null
+          answer_fa: string | null
+          campaign_id: string
+          created_at: string
+          id: string
+          question_en: string
+          question_fa: string
+          sort: number
+          visible: boolean
+        }
+        Insert: {
+          answer_en?: string | null
+          answer_fa?: string | null
+          campaign_id: string
+          created_at?: string
+          id?: string
+          question_en: string
+          question_fa?: string
+          sort?: number
+          visible?: boolean
+        }
+        Update: {
+          answer_en?: string | null
+          answer_fa?: string | null
+          campaign_id?: string
+          created_at?: string
+          id?: string
+          question_en?: string
+          question_fa?: string
+          sort?: number
+          visible?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "presale_campaign_faqs_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "presale_campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      presale_campaigns: {
+        Row: {
+          admin_notes: string | null
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          created_by: string | null
+          description_en: string | null
+          description_fa: string | null
+          disclosure_en: string | null
+          disclosure_fa: string | null
+          eligibility_en: string | null
+          eligibility_fa: string | null
+          ends_at: string | null
+          id: string
+          image_url: string | null
+          kyc_required: boolean
+          min_kyc_level: number
+          per_user_max: number | null
+          price_currency: string
+          sandbox: boolean
+          slug: string
+          sort: number
+          starts_at: string | null
+          status: string
+          summary_en: string | null
+          summary_fa: string | null
+          terms_en: string | null
+          terms_fa: string | null
+          title_en: string
+          title_fa: string
+          token_id: string
+          total_allocation: number | null
+          updated_at: string
+          visible: boolean
+        }
+        Insert: {
+          admin_notes?: string | null
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          description_en?: string | null
+          description_fa?: string | null
+          disclosure_en?: string | null
+          disclosure_fa?: string | null
+          eligibility_en?: string | null
+          eligibility_fa?: string | null
+          ends_at?: string | null
+          id?: string
+          image_url?: string | null
+          kyc_required?: boolean
+          min_kyc_level?: number
+          per_user_max?: number | null
+          price_currency?: string
+          sandbox?: boolean
+          slug: string
+          sort?: number
+          starts_at?: string | null
+          status?: string
+          summary_en?: string | null
+          summary_fa?: string | null
+          terms_en?: string | null
+          terms_fa?: string | null
+          title_en: string
+          title_fa?: string
+          token_id: string
+          total_allocation?: number | null
+          updated_at?: string
+          visible?: boolean
+        }
+        Update: {
+          admin_notes?: string | null
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          description_en?: string | null
+          description_fa?: string | null
+          disclosure_en?: string | null
+          disclosure_fa?: string | null
+          eligibility_en?: string | null
+          eligibility_fa?: string | null
+          ends_at?: string | null
+          id?: string
+          image_url?: string | null
+          kyc_required?: boolean
+          min_kyc_level?: number
+          per_user_max?: number | null
+          price_currency?: string
+          sandbox?: boolean
+          slug?: string
+          sort?: number
+          starts_at?: string | null
+          status?: string
+          summary_en?: string | null
+          summary_fa?: string | null
+          terms_en?: string | null
+          terms_fa?: string | null
+          title_en?: string
+          title_fa?: string
+          token_id?: string
+          total_allocation?: number | null
+          updated_at?: string
+          visible?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "presale_campaigns_token_id_fkey"
+            columns: ["token_id"]
+            isOneToOne: false
+            referencedRelation: "tokens"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      presale_distribution_records: {
+        Row: {
+          created_at: string
+          id: string
+          network: string
+          notes: string | null
+          onchain_verified: boolean
+          recorded_by: string
+          schedule_id: string
+          token_qty: number
+          tx_hash: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          network: string
+          notes?: string | null
+          onchain_verified?: boolean
+          recorded_by: string
+          schedule_id: string
+          token_qty: number
+          tx_hash: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          network?: string
+          notes?: string | null
+          onchain_verified?: boolean
+          recorded_by?: string
+          schedule_id?: string
+          token_qty?: number
+          tx_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "presale_distribution_records_schedule_id_fkey"
+            columns: ["schedule_id"]
+            isOneToOne: true
+            referencedRelation: "presale_distribution_schedules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      presale_distribution_schedules: {
+        Row: {
+          allocation_id: string
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          due_at: string | null
+          id: string
+          offset_days: number
+          seq: number
+          status: string
+          token_qty: number
+          updated_at: string
+        }
+        Insert: {
+          allocation_id: string
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          due_at?: string | null
+          id?: string
+          offset_days: number
+          seq: number
+          status?: string
+          token_qty: number
+          updated_at?: string
+        }
+        Update: {
+          allocation_id?: string
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          due_at?: string | null
+          id?: string
+          offset_days?: number
+          seq?: number
+          status?: string
+          token_qty?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "presale_distribution_schedules_allocation_id_fkey"
+            columns: ["allocation_id"]
+            isOneToOne: false
+            referencedRelation: "presale_allocations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      presale_orders: {
+        Row: {
+          admin_note: string | null
+          campaign_id: string
+          country_code: string
+          created_at: string
+          customer_reference: string | null
+          customer_reference_at: string | null
+          expires_at: string
+          id: string
+          idempotency_key: string
+          order_no: number
+          payment_method_id: string
+          phase_id: string
+          price_currency: string
+          sandbox: boolean
+          status: string
+          token_id: string
+          token_qty: number
+          total_amount: number
+          unit_price: number
+          updated_at: string
+          user_id: string
+          verification_status: string
+        }
+        Insert: {
+          admin_note?: string | null
+          campaign_id: string
+          country_code: string
+          created_at?: string
+          customer_reference?: string | null
+          customer_reference_at?: string | null
+          expires_at: string
+          id?: string
+          idempotency_key: string
+          order_no?: never
+          payment_method_id: string
+          phase_id: string
+          price_currency: string
+          sandbox?: boolean
+          status?: string
+          token_id: string
+          token_qty: number
+          total_amount: number
+          unit_price: number
+          updated_at?: string
+          user_id: string
+          verification_status?: string
+        }
+        Update: {
+          admin_note?: string | null
+          campaign_id?: string
+          country_code?: string
+          created_at?: string
+          customer_reference?: string | null
+          customer_reference_at?: string | null
+          expires_at?: string
+          id?: string
+          idempotency_key?: string
+          order_no?: never
+          payment_method_id?: string
+          phase_id?: string
+          price_currency?: string
+          sandbox?: boolean
+          status?: string
+          token_id?: string
+          token_qty?: number
+          total_amount?: number
+          unit_price?: number
+          updated_at?: string
+          user_id?: string
+          verification_status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "presale_orders_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "presale_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "presale_orders_payment_method_id_fkey"
+            columns: ["payment_method_id"]
+            isOneToOne: false
+            referencedRelation: "payment_methods"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "presale_orders_phase_id_fkey"
+            columns: ["phase_id"]
+            isOneToOne: false
+            referencedRelation: "presale_phases"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "presale_orders_token_id_fkey"
+            columns: ["token_id"]
+            isOneToOne: false
+            referencedRelation: "tokens"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      presale_payment_verifications: {
+        Row: {
+          amount_received: number
+          asset: string
+          created_at: string
+          evidence_url: string | null
+          external_reference: string
+          id: string
+          network: string | null
+          notes: string | null
+          order_id: string
+          result: string
+          source: string
+          verified_by: string
+        }
+        Insert: {
+          amount_received: number
+          asset: string
+          created_at?: string
+          evidence_url?: string | null
+          external_reference: string
+          id?: string
+          network?: string | null
+          notes?: string | null
+          order_id: string
+          result: string
+          source: string
+          verified_by: string
+        }
+        Update: {
+          amount_received?: number
+          asset?: string
+          created_at?: string
+          evidence_url?: string | null
+          external_reference?: string
+          id?: string
+          network?: string | null
+          notes?: string | null
+          order_id?: string
+          result?: string
+          source?: string
+          verified_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "presale_payment_verifications_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "presale_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      presale_phase_payment_methods: {
+        Row: {
+          created_at: string
+          method_id: string
+          phase_id: string
+        }
+        Insert: {
+          created_at?: string
+          method_id: string
+          phase_id: string
+        }
+        Update: {
+          created_at?: string
+          method_id?: string
+          phase_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "presale_phase_payment_methods_method_id_fkey"
+            columns: ["method_id"]
+            isOneToOne: false
+            referencedRelation: "payment_methods"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "presale_phase_payment_methods_phase_id_fkey"
+            columns: ["phase_id"]
+            isOneToOne: false
+            referencedRelation: "presale_phases"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      presale_phases: {
+        Row: {
+          admin_notes: string | null
+          allocation: number | null
+          campaign_id: string
+          created_at: string
+          description_en: string | null
+          description_fa: string | null
+          eligibility_en: string | null
+          eligibility_fa: string | null
+          ends_at: string | null
+          id: string
+          max_purchase: number | null
+          min_kyc_level: number | null
+          min_purchase: number | null
+          name_en: string
+          name_fa: string
+          per_user_max: number | null
+          phase_no: number
+          price_per_token: number | null
+          starts_at: string | null
+          status: string
+          updated_at: string
+          vesting_schedule_id: string | null
+          visible: boolean
+        }
+        Insert: {
+          admin_notes?: string | null
+          allocation?: number | null
+          campaign_id: string
+          created_at?: string
+          description_en?: string | null
+          description_fa?: string | null
+          eligibility_en?: string | null
+          eligibility_fa?: string | null
+          ends_at?: string | null
+          id?: string
+          max_purchase?: number | null
+          min_kyc_level?: number | null
+          min_purchase?: number | null
+          name_en: string
+          name_fa?: string
+          per_user_max?: number | null
+          phase_no: number
+          price_per_token?: number | null
+          starts_at?: string | null
+          status?: string
+          updated_at?: string
+          vesting_schedule_id?: string | null
+          visible?: boolean
+        }
+        Update: {
+          admin_notes?: string | null
+          allocation?: number | null
+          campaign_id?: string
+          created_at?: string
+          description_en?: string | null
+          description_fa?: string | null
+          eligibility_en?: string | null
+          eligibility_fa?: string | null
+          ends_at?: string | null
+          id?: string
+          max_purchase?: number | null
+          min_kyc_level?: number | null
+          min_purchase?: number | null
+          name_en?: string
+          name_fa?: string
+          per_user_max?: number | null
+          phase_no?: number
+          price_per_token?: number | null
+          starts_at?: string | null
+          status?: string
+          updated_at?: string
+          vesting_schedule_id?: string | null
+          visible?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "presale_phases_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "presale_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "presale_phases_vesting_schedule_id_fkey"
+            columns: ["vesting_schedule_id"]
+            isOneToOne: false
+            referencedRelation: "vesting_schedules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      presale_settings: {
+        Row: {
+          id: number
+          order_expiry_hours: number
+          require_distinct_approver: boolean
+          updated_at: string
+        }
+        Insert: {
+          id?: number
+          order_expiry_hours?: number
+          require_distinct_approver?: boolean
+          updated_at?: string
+        }
+        Update: {
+          id?: number
+          order_expiry_hours?: number
+          require_distinct_approver?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           active: boolean
@@ -1577,6 +2311,56 @@ export type Database = {
         }
         Relationships: []
       }
+      vesting_schedules: {
+        Row: {
+          active: boolean
+          cliff_days: number
+          created_at: string
+          id: string
+          interval_days: number
+          name_en: string
+          name_fa: string
+          tge_percent: number
+          token_id: string | null
+          updated_at: string
+          vesting_days: number
+        }
+        Insert: {
+          active?: boolean
+          cliff_days?: number
+          created_at?: string
+          id?: string
+          interval_days?: number
+          name_en: string
+          name_fa?: string
+          tge_percent?: number
+          token_id?: string | null
+          updated_at?: string
+          vesting_days?: number
+        }
+        Update: {
+          active?: boolean
+          cliff_days?: number
+          created_at?: string
+          id?: string
+          interval_days?: number
+          name_en?: string
+          name_fa?: string
+          tge_percent?: number
+          token_id?: string | null
+          updated_at?: string
+          vesting_days?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vesting_schedules_token_id_fkey"
+            columns: ["token_id"]
+            isOneToOne: false
+            referencedRelation: "tokens"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       waitlist_regions: {
         Row: {
           key: string
@@ -1688,6 +2472,97 @@ export type Database = {
           _sku: string
         }
         Returns: string
+      }
+      place_presale_order: {
+        Args: {
+          _country: string
+          _idempotency: string
+          _method: string
+          _phase: string
+          _qty: number
+        }
+        Returns: string
+      }
+      presale_cancel_order: {
+        Args: { _note?: string; _order: string }
+        Returns: undefined
+      }
+      presale_decide_allocation: {
+        Args: { _approve: boolean; _id: string; _note?: string }
+        Returns: undefined
+      }
+      presale_decide_approval: {
+        Args: { _approve: boolean; _id: string; _note?: string }
+        Returns: undefined
+      }
+      presale_duplicate_campaign: { Args: { _id: string }; Returns: string }
+      presale_duplicate_phase: { Args: { _id: string }; Returns: string }
+      presale_generate_schedule: {
+        Args: { _allocation: string }
+        Returns: number
+      }
+      presale_internal: { Args: never; Returns: boolean }
+      presale_is_live: {
+        Args: { _ends: string; _starts: string; _status: string }
+        Returns: boolean
+      }
+      presale_move_phase: {
+        Args: { _dir: number; _id: string }
+        Returns: undefined
+      }
+      presale_my_orders: { Args: never; Returns: Json }
+      presale_phase_sold: { Args: { _phase: string }; Returns: number }
+      presale_phase_stats: {
+        Args: never
+        Returns: {
+          orders: number
+          phase_id: string
+          reserved: number
+          sold: number
+        }[]
+      }
+      presale_phase_used: {
+        Args: { _exclude_order?: string; _phase: string }
+        Returns: number
+      }
+      presale_public_campaign: {
+        Args: { _slug: string; _symbol: string }
+        Returns: Json
+      }
+      presale_public_list: { Args: { _symbol?: string }; Returns: Json }
+      presale_record_distribution: {
+        Args: { _notes?: string; _schedule: string; _tx_hash: string }
+        Returns: undefined
+      }
+      presale_record_verification: {
+        Args: {
+          _amount: number
+          _asset: string
+          _evidence: string
+          _network: string
+          _notes: string
+          _order: string
+          _reference: string
+          _reject?: boolean
+          _source: string
+        }
+        Returns: string
+      }
+      presale_set_schedule_status: {
+        Args: { _id: string; _status: string }
+        Returns: undefined
+      }
+      presale_set_status: {
+        Args: { _id: string; _note?: string; _status: string; _target: string }
+        Returns: undefined
+      }
+      presale_submit_reference: {
+        Args: { _order: string; _reference: string }
+        Returns: undefined
+      }
+      presale_transition_ok: {
+        Args: { _from: string; _to: string }
+        Returns: boolean
       }
       public_token_contract: {
         Args: never
