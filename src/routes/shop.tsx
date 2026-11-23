@@ -82,7 +82,7 @@ function Shop() {
                 const can = open && max > 0;
                 return (
                   <li key={p.sku} className="flex flex-wrap items-center gap-3 p-3">
-                    {p.image_url && <img src={p.image_url} alt="" loading="lazy" className="size-14 rounded-md object-cover" />}
+                    {p.image_url && <img src={p.image_url} alt={lang === "fa" ? p.name_fa : p.name_en} loading="lazy" className="size-14 rounded-md object-cover" />}
                     <div className="min-w-0 flex-1">
                       <p className="font-semibold">{lang === "fa" ? p.name_fa : p.name_en}</p>
                       <CommercePrice usd={usd[p.sku]} toman={Number(p.buy_price)}/><GiftCardInfo extras={extras[p.sku]} /><Consultation/>
