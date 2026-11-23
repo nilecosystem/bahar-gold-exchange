@@ -151,3 +151,10 @@
 - [x] Shopify: all 109 products migrated (gold computed from live spot), physical gold deactivated on our site, site default language switched to English
 - [x] All real payment methods listed (off until admin enables; coming-soon/licence labels)
 - [x] NILE token contract (BSC): admin field + public toggle, copy + BscScan link
+
+## 2026-11-23 requests
+- [ ] Persian Google visibility: Persian digital-products page (/fa) with hreflang, homepage metadata focused on digital products
+- [ ] Phase 0: centralized payment architecture (providers, methods, networks/assets, payments, events, admin Payment Management, PayPal sandbox, verified crypto)
+- [ ] AI-generated on-brand photo for each catalog product, shown on product pages and checkout
+- [ ] "You may also like" AI recommendations from the catalog on each product page
+- [ ] Phase 1 UI/UX redesign brief (uploaded PHASE_1 file) — held until Phase 0 is reviewed; conflicts with saved "visual-only, never layout" preference, needs owner confirmation

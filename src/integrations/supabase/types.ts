@@ -188,6 +188,83 @@ export type Database = {
         }
         Relationships: []
       }
+      crypto_network_assets: {
+        Row: {
+          asset: string
+          contract_address: string | null
+          decimals: number | null
+          enabled: boolean
+          id: string
+          is_native: boolean
+          is_stable_usd: boolean
+          network_id: string
+          updated_at: string
+        }
+        Insert: {
+          asset: string
+          contract_address?: string | null
+          decimals?: number | null
+          enabled?: boolean
+          id?: string
+          is_native?: boolean
+          is_stable_usd?: boolean
+          network_id: string
+          updated_at?: string
+        }
+        Update: {
+          asset?: string
+          contract_address?: string | null
+          decimals?: number | null
+          enabled?: boolean
+          id?: string
+          is_native?: boolean
+          is_stable_usd?: boolean
+          network_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "crypto_network_assets_network_id_fkey"
+            columns: ["network_id"]
+            isOneToOne: false
+            referencedRelation: "crypto_networks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      crypto_networks: {
+        Row: {
+          enabled: boolean
+          explorer_tx_url: string | null
+          family: string
+          id: string
+          min_confirmations: number
+          name: string
+          sort: number
+          updated_at: string
+        }
+        Insert: {
+          enabled?: boolean
+          explorer_tx_url?: string | null
+          family: string
+          id: string
+          min_confirmations?: number
+          name: string
+          sort?: number
+          updated_at?: string
+        }
+        Update: {
+          enabled?: boolean
+          explorer_tx_url?: string | null
+          family?: string
+          id?: string
+          min_confirmations?: number
+          name?: string
+          sort?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       crypto_orders: {
         Row: {
           amount_usd: number
@@ -918,6 +995,7 @@ export type Database = {
       orders: {
         Row: {
           address: string | null
+          amount_usd: number | null
           branch: string
           city: string | null
           created_at: string
@@ -935,6 +1013,7 @@ export type Database = {
           postal_code: string | null
           province: string | null
           qty: number
+          reference: string | null
           region: string | null
           ship_name: string | null
           ship_phone: string | null
@@ -948,6 +1027,7 @@ export type Database = {
         }
         Insert: {
           address?: string | null
+          amount_usd?: number | null
           branch: string
           city?: string | null
           created_at?: string
@@ -965,6 +1045,7 @@ export type Database = {
           postal_code?: string | null
           province?: string | null
           qty: number
+          reference?: string | null
           region?: string | null
           ship_name?: string | null
           ship_phone?: string | null
@@ -978,6 +1059,7 @@ export type Database = {
         }
         Update: {
           address?: string | null
+          amount_usd?: number | null
           branch?: string
           city?: string | null
           created_at?: string
@@ -995,6 +1077,7 @@ export type Database = {
           postal_code?: string | null
           province?: string | null
           qty?: number
+          reference?: string | null
           region?: string | null
           ship_name?: string | null
           ship_phone?: string | null
@@ -1013,6 +1096,56 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "products"
             referencedColumns: ["sku"]
+          },
+        ]
+      }
+      payment_events: {
+        Row: {
+          actor: string | null
+          created_at: string
+          detail: Json
+          event_type: string
+          from_status: Database["public"]["Enums"]["payment_status"] | null
+          id: number
+          payment_id: string | null
+          provider_event_id: string | null
+          provider_id: string | null
+          source: string
+          to_status: Database["public"]["Enums"]["payment_status"] | null
+        }
+        Insert: {
+          actor?: string | null
+          created_at?: string
+          detail?: Json
+          event_type: string
+          from_status?: Database["public"]["Enums"]["payment_status"] | null
+          id?: number
+          payment_id?: string | null
+          provider_event_id?: string | null
+          provider_id?: string | null
+          source: string
+          to_status?: Database["public"]["Enums"]["payment_status"] | null
+        }
+        Update: {
+          actor?: string | null
+          created_at?: string
+          detail?: Json
+          event_type?: string
+          from_status?: Database["public"]["Enums"]["payment_status"] | null
+          id?: number
+          payment_id?: string | null
+          provider_event_id?: string | null
+          provider_id?: string | null
+          source?: string
+          to_status?: Database["public"]["Enums"]["payment_status"] | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_events_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1055,71 +1188,344 @@ export type Database = {
         }
         Relationships: []
       }
+      payment_method_categories: {
+        Row: {
+          category_id: string
+          method_id: string
+        }
+        Insert: {
+          category_id: string
+          method_id: string
+        }
+        Update: {
+          category_id?: string
+          method_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_method_categories_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payment_method_categories_method_id_fkey"
+            columns: ["method_id"]
+            isOneToOne: false
+            referencedRelation: "payment_methods"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payment_methods: {
         Row: {
           asset: string | null
           coming_soon: boolean
+          confirmations_required: number | null
           currency: string
+          description_en: string | null
+          description_fa: string | null
           enabled: boolean
+          expiry_minutes: number | null
+          fee_fixed_usd: number
+          fee_percent: number
           id: string
           instructions_en: string | null
           instructions_fa: string | null
           invest_enabled: boolean
           kind: string
+          max_amount_usd: number | null
+          min_amount_usd: number | null
           min_kyc_level: number
           name_en: string
           name_fa: string
           network: string | null
           provider: string | null
+          provider_id: string | null
           recipient_card: string | null
           recipient_name: string | null
           requires_license: boolean
           sort: number
+          visible: boolean
           wallet_address: string | null
         }
         Insert: {
           asset?: string | null
           coming_soon?: boolean
+          confirmations_required?: number | null
           currency?: string
+          description_en?: string | null
+          description_fa?: string | null
           enabled?: boolean
+          expiry_minutes?: number | null
+          fee_fixed_usd?: number
+          fee_percent?: number
           id: string
           instructions_en?: string | null
           instructions_fa?: string | null
           invest_enabled?: boolean
           kind?: string
+          max_amount_usd?: number | null
+          min_amount_usd?: number | null
           min_kyc_level?: number
           name_en: string
           name_fa: string
           network?: string | null
           provider?: string | null
+          provider_id?: string | null
           recipient_card?: string | null
           recipient_name?: string | null
           requires_license?: boolean
           sort?: number
+          visible?: boolean
           wallet_address?: string | null
         }
         Update: {
           asset?: string | null
           coming_soon?: boolean
+          confirmations_required?: number | null
           currency?: string
+          description_en?: string | null
+          description_fa?: string | null
           enabled?: boolean
+          expiry_minutes?: number | null
+          fee_fixed_usd?: number
+          fee_percent?: number
           id?: string
           instructions_en?: string | null
           instructions_fa?: string | null
           invest_enabled?: boolean
           kind?: string
+          max_amount_usd?: number | null
+          min_amount_usd?: number | null
           min_kyc_level?: number
           name_en?: string
           name_fa?: string
           network?: string | null
           provider?: string | null
+          provider_id?: string | null
           recipient_card?: string | null
           recipient_name?: string | null
           requires_license?: boolean
           sort?: number
+          visible?: boolean
           wallet_address?: string | null
         }
+        Relationships: [
+          {
+            foreignKeyName: "payment_methods_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "payment_providers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payment_providers: {
+        Row: {
+          adapter: string
+          config: Json
+          description_en: string | null
+          description_fa: string | null
+          enabled: boolean
+          id: string
+          mode: string
+          name_en: string
+          name_fa: string
+          sort: number
+          updated_at: string
+        }
+        Insert: {
+          adapter: string
+          config?: Json
+          description_en?: string | null
+          description_fa?: string | null
+          enabled?: boolean
+          id: string
+          mode?: string
+          name_en: string
+          name_fa: string
+          sort?: number
+          updated_at?: string
+        }
+        Update: {
+          adapter?: string
+          config?: Json
+          description_en?: string | null
+          description_fa?: string | null
+          enabled?: boolean
+          id?: string
+          mode?: string
+          name_en?: string
+          name_fa?: string
+          sort?: number
+          updated_at?: string
+        }
         Relationships: []
+      }
+      payment_settings: {
+        Row: {
+          customer_note_en: string | null
+          customer_note_fa: string | null
+          default_expiry_minutes: number
+          id: number
+          live_payments_allowed: boolean
+          max_payments_per_hour: number
+          updated_at: string
+        }
+        Insert: {
+          customer_note_en?: string | null
+          customer_note_fa?: string | null
+          default_expiry_minutes?: number
+          id?: number
+          live_payments_allowed?: boolean
+          max_payments_per_hour?: number
+          updated_at?: string
+        }
+        Update: {
+          customer_note_en?: string | null
+          customer_note_fa?: string | null
+          default_expiry_minutes?: number
+          id?: number
+          live_payments_allowed?: boolean
+          max_payments_per_hour?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      payments: {
+        Row: {
+          adapter: string
+          amount_due: number
+          amount_usd: number
+          asset: string | null
+          capture_ref: string | null
+          completed_at: string | null
+          confirmations: number | null
+          contract_address: string | null
+          created_at: string
+          currency: string
+          expires_at: string | null
+          failure_reason: string | null
+          fee_usd: number
+          id: string
+          idempotency_key: string
+          method_id: string
+          mode: string
+          network: string | null
+          order_id: string
+          pay_to_address: string | null
+          provider_id: string
+          provider_ref: string | null
+          quote_rate_usd: number | null
+          received_amount: number | null
+          reference: string
+          status: Database["public"]["Enums"]["payment_status"]
+          total_usd: number
+          txid: string | null
+          txid_submitted_at: string | null
+          updated_at: string
+          user_id: string
+          verification_method: string | null
+          verified_at: string | null
+          verified_by: string | null
+        }
+        Insert: {
+          adapter: string
+          amount_due: number
+          amount_usd: number
+          asset?: string | null
+          capture_ref?: string | null
+          completed_at?: string | null
+          confirmations?: number | null
+          contract_address?: string | null
+          created_at?: string
+          currency: string
+          expires_at?: string | null
+          failure_reason?: string | null
+          fee_usd?: number
+          id?: string
+          idempotency_key: string
+          method_id: string
+          mode: string
+          network?: string | null
+          order_id: string
+          pay_to_address?: string | null
+          provider_id: string
+          provider_ref?: string | null
+          quote_rate_usd?: number | null
+          received_amount?: number | null
+          reference?: string
+          status?: Database["public"]["Enums"]["payment_status"]
+          total_usd: number
+          txid?: string | null
+          txid_submitted_at?: string | null
+          updated_at?: string
+          user_id: string
+          verification_method?: string | null
+          verified_at?: string | null
+          verified_by?: string | null
+        }
+        Update: {
+          adapter?: string
+          amount_due?: number
+          amount_usd?: number
+          asset?: string | null
+          capture_ref?: string | null
+          completed_at?: string | null
+          confirmations?: number | null
+          contract_address?: string | null
+          created_at?: string
+          currency?: string
+          expires_at?: string | null
+          failure_reason?: string | null
+          fee_usd?: number
+          id?: string
+          idempotency_key?: string
+          method_id?: string
+          mode?: string
+          network?: string | null
+          order_id?: string
+          pay_to_address?: string | null
+          provider_id?: string
+          provider_ref?: string | null
+          quote_rate_usd?: number | null
+          received_amount?: number | null
+          reference?: string
+          status?: Database["public"]["Enums"]["payment_status"]
+          total_usd?: number
+          txid?: string | null
+          txid_submitted_at?: string | null
+          updated_at?: string
+          user_id?: string
+          verification_method?: string | null
+          verified_at?: string | null
+          verified_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_method_id_fkey"
+            columns: ["method_id"]
+            isOneToOne: false
+            referencedRelation: "payment_methods"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payments_provider_id_fkey"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "payment_providers"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       presale_allocations: {
         Row: {
@@ -2426,7 +2832,57 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      _payment_complete: {
+        Args: {
+          _actor: string
+          _capture_ref: string
+          _detail: Json
+          _payment: string
+          _source: string
+          _verification: string
+        }
+        Returns: boolean
+      }
+      _payment_set_status: {
+        Args: {
+          _actor: string
+          _detail?: Json
+          _event: string
+          _failure?: string
+          _payment: string
+          _source: string
+          _to: Database["public"]["Enums"]["payment_status"]
+        }
+        Returns: undefined
+      }
       admin_token_contract: { Args: never; Returns: string }
+      checkout_methods: {
+        Args: { _sku: string }
+        Returns: {
+          adapter: string
+          asset: string
+          description_en: string
+          description_fa: string
+          fee_fixed_usd: number
+          fee_percent: number
+          id: string
+          instructions_en: string
+          instructions_fa: string
+          is_live: boolean
+          kind: string
+          max_amount_usd: number
+          min_amount_usd: number
+          min_kyc_level: number
+          name_en: string
+          name_fa: string
+          network: string
+          sort: number
+        }[]
+      }
+      create_payment: {
+        Args: { _key: string; _method: string; _order: string }
+        Returns: string
+      }
       current_prices: {
         Args: never
         Returns: {
@@ -2459,6 +2915,73 @@ export type Database = {
       issue_invoice: { Args: { _order: string }; Returns: string }
       launch_ready: { Args: never; Returns: boolean }
       mark_digital_delivered: { Args: { _order: string }; Returns: boolean }
+      payment_admin_set_status: {
+        Args: {
+          _payment: string
+          _reason: string
+          _status: Database["public"]["Enums"]["payment_status"]
+        }
+        Returns: undefined
+      }
+      payment_admin_verify_crypto: {
+        Args: {
+          _confirmations: number
+          _note?: string
+          _payment: string
+          _received: number
+        }
+        Returns: undefined
+      }
+      payment_cancel_mine: { Args: { _payment: string }; Returns: undefined }
+      payment_method_ok: {
+        Args: { _method: string; _sku: string }
+        Returns: boolean
+      }
+      payment_provider_complete: {
+        Args: {
+          _amount: number
+          _capture_ref: string
+          _currency: string
+          _detail?: Json
+          _payment: string
+          _provider_ref: string
+          _source: string
+        }
+        Returns: boolean
+      }
+      payment_provider_update: {
+        Args: {
+          _detail?: Json
+          _event: string
+          _failure?: string
+          _payment: string
+          _provider_ref: string
+          _status: Database["public"]["Enums"]["payment_status"]
+        }
+        Returns: undefined
+      }
+      payment_submit_txid: {
+        Args: { _payment: string; _txid: string }
+        Returns: undefined
+      }
+      payment_transition_ok: {
+        Args: {
+          _from: Database["public"]["Enums"]["payment_status"]
+          _to: Database["public"]["Enums"]["payment_status"]
+        }
+        Returns: boolean
+      }
+      payment_webhook_seen: {
+        Args: {
+          _detail?: Json
+          _event_id: string
+          _event_type: string
+          _payment: string
+          _provider: string
+        }
+        Returns: boolean
+      }
+      payments_expire_stale: { Args: never; Returns: number }
       place_crypto_order: {
         Args: {
           _amount_usd: number
@@ -2627,6 +3150,10 @@ export type Database = {
           total: number
         }[]
       }
+      txid_format_ok: {
+        Args: { _family: string; _txid: string }
+        Returns: boolean
+      }
       upcoming_payment_methods: {
         Args: never
         Returns: {
@@ -2661,6 +3188,16 @@ export type Database = {
         | "ready"
         | "handed_over"
         | "cancelled"
+      payment_status:
+        | "created"
+        | "pending"
+        | "awaiting_payment"
+        | "processing"
+        | "completed"
+        | "failed"
+        | "expired"
+        | "cancelled"
+        | "refunded"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -2796,6 +3333,17 @@ export const Constants = {
         "ready",
         "handed_over",
         "cancelled",
+      ],
+      payment_status: [
+        "created",
+        "pending",
+        "awaiting_payment",
+        "processing",
+        "completed",
+        "failed",
+        "expired",
+        "cancelled",
+        "refunded",
       ],
     },
   },

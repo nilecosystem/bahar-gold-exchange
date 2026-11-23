@@ -1,0 +1,2 @@
+-- The content of this migration cannot be applied: it was an accidental empty placeholder; the real change is 0046_payment_architecture_core.
+-- SELECT 1;
