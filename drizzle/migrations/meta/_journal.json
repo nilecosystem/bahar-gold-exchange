@@ -295,6 +295,20 @@
       "when": 1795376821907,
       "tag": "0041_phase3_presale_engine",
       "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1795398429272,
+      "tag": "0042_security_hardening_roles_presale_files",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1795398634904,
+      "tag": "0043_has_role_never_null",
+      "breakpoints": true
     }
   ]
 }

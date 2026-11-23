@@ -10,14 +10,17 @@ import { formatDate, useI18n, type DictKey } from "@/lib/i18n";
 import { useUser } from "@/lib/auth";
 import { pick } from "@/lib/landing";
 import { TokenArt } from "@/components/NileToken";
+import { useSiteFileSrc } from "@/lib/uploads";
 import {
   REGION_COUNTRIES, contractView, countryName, explorerUrl, formatSupply, myWaitlistQuery, networkLabel,
   waitlistErrorKey, waitlistRegionsQuery, type PublicToken, type RoadmapItem, type TokenDocument,
 } from "@/lib/tokens";
 
 /** Token artwork: the token's own image, the owner's NILE art for the featured token, otherwise a monogram. */
-export function TokenImage({ token, featured, className }: { token: Pick<PublicToken, "symbol" | "image_url">; featured?: boolean; className?: string }) {
-  if (token.image_url) return <img src={token.image_url} alt={token.symbol} loading="lazy" className={`object-contain ${className ?? ""}`} />;
+/** `adminPreview` signs the file for admins so hidden tokens still show their logo in the panel. */
+export function TokenImage({ token, featured, className, adminPreview = false }: { token: Pick<PublicToken, "symbol" | "image_url">; featured?: boolean; className?: string; adminPreview?: boolean }) {
+  const src = useSiteFileSrc(token.image_url, adminPreview);
+  if (src) return <img src={src} alt={token.symbol} loading="lazy" className={`object-contain ${className ?? ""}`} />;
   if (featured) return <TokenArt className={`object-contain ${className ?? ""}`} />;
   return (
     <div aria-hidden className={`grid aspect-square place-items-center rounded-full border-4 border-primary/50 bg-gradient-to-br from-primary/25 to-emerald/20 font-black text-primary ${className ?? ""}`}>

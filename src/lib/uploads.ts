@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
 export const SITE_FILES_BUCKET = "site-files";
@@ -27,15 +28,41 @@ export function uploadPath(folder: string, name: string, now = Date.now(), rand 
   return `${dir}/${now}-${rand}-${base}.${ext || "bin"}`;
 }
 
-/** ~10 years: the storage is private, so published files are shared through a long-lived signed link. */
-const LINK_SECONDS = 60 * 60 * 24 * 365 * 10;
+/** Site link for an uploaded file; it only opens while published content uses the file. */
+export const SITE_FILE_PREFIX = "/api/public/file/";
+export const siteFileUrl = (path: string) => `${SITE_FILE_PREFIX}${path}`;
+const PATH_RE = /^[A-Za-z0-9_-]+\/[A-Za-z0-9._-]+$/;
+/** Storage path of a site-file link, or null for any other link. */
+export function siteFilePath(url: string | null | undefined): string | null {
+  if (!url?.startsWith(SITE_FILE_PREFIX)) return null;
+  const path = url.slice(SITE_FILE_PREFIX.length);
+  return PATH_RE.test(path) && !path.includes("..") ? path : null;
+}
+export const isSiteFilePath = (path: string) => PATH_RE.test(path) && !path.includes("..");
 
-/** Admin-only upload (enforced by storage policies). Returns a public https link to the file. */
+/** Admin-only upload (enforced by storage policies). Returns the site link to the file. */
 export async function uploadSiteFile(file: File, folder: string): Promise<string> {
   const path = uploadPath(folder, file.name);
   const { error } = await supabase.storage.from(SITE_FILES_BUCKET).upload(path, file, { contentType: file.type, upsert: false });
   if (error) throw error;
-  const { data, error: signError } = await supabase.storage.from(SITE_FILES_BUCKET).createSignedUrl(path, LINK_SECONDS);
-  if (signError || !data?.signedUrl) throw signError ?? new Error("no_link");
-  return data.signedUrl;
+  return siteFileUrl(path);
+}
+
+/**
+ * For admin previews of unpublished content: swaps a site-file link for a one-hour signed link
+ * (storage policies only allow admins). Other links, and non-admin callers, keep the given link.
+ */
+export function useSiteFileSrc(url: string | null | undefined, enabled = true) {
+  const [src, setSrc] = useState(url ?? null);
+  useEffect(() => {
+    setSrc(url ?? null);
+    const path = siteFilePath(url);
+    if (!enabled || !path) return;
+    let live = true;
+    void supabase.storage.from(SITE_FILES_BUCKET).createSignedUrl(path, 3600).then(({ data }) => {
+      if (live && data?.signedUrl) setSrc(data.signedUrl);
+    });
+    return () => { live = false; };
+  }, [url, enabled]);
+  return src;
 }

@@ -36,7 +36,7 @@ use the editor.
 - Coin prices are computed only in the database function `current_prices()`; orders go through `place_order()` so the client never sets a price.
 - KYC status changes are guarded by the `profiles_guard` trigger; users can only submit (pending), admins approve/reject.
 - UI strings live in `src/lib/i18n.tsx` (fa default, en) — add every new string in both languages.
-- First account to sign up becomes admin (handle_new_user trigger); further admins are added in user_roles.
+- Sign-up never grants admin (handle_new_user only adds the user role); admins are added in user_roles by an existing admin, and has_role() only answers for the calling user, because caller-timed or caller-chosen privilege checks are exploitable.
 - Live reference rates are pulled by the throttled public route `/api/public/refresh-prices` (pinged by visitors, ≤1 fetch/5 min, live mode only) and stored on `market` (incl. `board` snapshot); no cron needed.
 - Payment gateway credentials live in `payment_gateways` with admin-only RLS; payment eligibility (enabled method + KYC level) is enforced inside `place_order()`.
 - Invoices are created only via the admin-only `issue_invoice()` function for paid orders; numbering comes from a DB sequence.
@@ -49,7 +49,7 @@ use the editor.
 - Header/footer links live in menu_items (admin-editable, public read of visible rows); account/admin links stay in code because they depend on sign-in and role.
 - Crypto prices come from OKX spot USDT tickers via the throttled public route `/api/public/refresh-crypto` (≤1 fetch/min) into `crypto_assets`; first run seeds all OKX pairs, afterwards only admin-listed symbols are priced.
 - Online card payment uses Zarinpal: `startPayment` server fn creates the request; `/api/public/pay/zarinpal` verifies with the gateway (and the stored authority) before marking the order paid and recording paid_amount.
-- OKX staking plan APYs refresh via throttled public route `/api/public/refresh-invest` (≤1 fetch/6h, pinged from /invest and admin) from OKX's public Simple Earn rate summary; no cron needed.
+- OKX staking plan APYs refresh via `/api/public/refresh-invest` (throttled, ~6h) from OKX's public Simple Earn rate summary; only the managed cron schedule or a signed-in admin may call it.
 - Ecosystem informational/legal pages use a validated `/ecosystem/$page` registry and bilingual site_content overrides; footer attachments and channel URLs use menu_items.footer_group so existing admin-only RLS protects edits without fabricated documents.
 - Investment detail editing uses existing invest_plans fields with draft validation; displayed descriptions fall back to type-specific risk explanations, and investment requests must not be represented as a connected payment or custody service.
 - Commerce display settings are public-read/admin-write; the USD-only flag hides equivalents without changing checkout amounts or historical prices.
@@ -63,9 +63,12 @@ use the editor.
 - Tokens live in `tokens` (contract_address column-revoked, read via token_contracts()); geo_rules sets per-country allowed/waitlist/blocked; launch tables log to commerce_audit.
 - Token pages read only `tokens` + `roadmap_items`/`token_documents` (null token_id = platform), so new tokens need no code; first visible token is featured.
 - `token_waitlist` is interest-only, separate from eligibility; `geo_rules.sale_enabled` is DB-guarded (Allowed + legal reference), check it server-side.
-- Admin file uploads (documents, whitepapers, token/site logos) go to the private `site-files` bucket via `uploadSiteFile`, with admin-only storage policies and long-lived signed links stored on the row, because public buckets are blocked in this workspace.
+- Admin file uploads go to the private `site-files` bucket via `uploadSiteFile`, which stores a `/api/public/file/<path>` link; that route issues a short signed link only while `site_file_is_public()` finds published content using the file, and admin previews sign client-side via `useSiteFileSrc`, so unpublishing or replacing a file revokes access.
 - Token sales live in presale_* tables (campaigns → phases → orders → verifications → allocations → distribution schedules/records, plus vesting_schedules and presale_approvals); status changes, approvals, orders, payment verification and distribution go only through PRESALE_* definer RPCs and guard triggers, because price, caps, supply, KYC, country legal approval and the launch switch must be enforced in PostgreSQL.
 - Public presale pages read only presale_public_list()/presale_public_campaign() and customers read presale_my_orders(); presale tables are admin-only RLS so admin notes and unpublished data never leak.
 - Sandbox (test) campaigns are immutable test-only: never public, admin-only orders, excluded from supply caps and never distributable, so QA never touches real sale data.
 - Token-sale UI strings live in src/lib/i18n-presale.ts (spread into the i18n dict) to keep i18n.tsx manageable; every key still needs fa + en.
 - The attached design-system copy under src/design-system/ is excluded from the project typecheck because its components link to the library app's own routes, which this app does not have; if app code starts importing those components, their links must first match real routes here.
+- The coin assistant forwards only the newest customer message as a message; browser-held earlier turns go in as one quoted, unverified customer note, never with the assistant role.
+- Admin CSV exports neutralize formula-leading text cells (toCsv), because exported fields include customer-entered text.
+- The Zarinpal callback origin must be an approved site origin or the request's own origin (resolveCallbackOrigin), never an arbitrary browser value.

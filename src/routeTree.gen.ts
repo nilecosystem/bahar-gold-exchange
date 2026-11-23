@@ -44,6 +44,7 @@ import { Route as ApiPublicRefreshInvestRouteImport } from './routes/api/public/
 import { Route as ApiPublicRefreshPricesRouteImport } from './routes/api/public/refresh-prices'
 import { Route as PresaleSymbolIndexRouteImport } from './routes/presale.$symbol.index'
 import { Route as PresaleSymbolCampaignRouteImport } from './routes/presale.$symbol.$campaign'
+import { Route as ApiPublicFileSplatRouteImport } from './routes/api/public/file.$'
 import { Route as ApiPublicPayZarinpalRouteImport } from './routes/api/public/pay/zarinpal'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
@@ -223,6 +224,11 @@ const PresaleSymbolCampaignRoute = PresaleSymbolCampaignRouteImport.update({
   path: '/presale/$symbol/$campaign',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicFileSplatRoute = ApiPublicFileSplatRouteImport.update({
+  id: '/api/public/file/$',
+  path: '/api/public/file/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicPayZarinpalRoute = ApiPublicPayZarinpalRouteImport.update({
   id: '/api/public/pay/zarinpal',
   path: '/api/public/pay/zarinpal',
@@ -280,6 +286,7 @@ export interface FileRoutesByFullPath {
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
   '/presale/$symbol/$campaign': typeof PresaleSymbolCampaignRoute
   '/presale/$symbol/': typeof PresaleSymbolIndexRoute
+  '/api/public/file/$': typeof ApiPublicFileSplatRoute
   '/api/public/pay/zarinpal': typeof ApiPublicPayZarinpalRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -320,6 +327,7 @@ export interface FileRoutesByTo {
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
   '/presale/$symbol/$campaign': typeof PresaleSymbolCampaignRoute
   '/presale/$symbol': typeof PresaleSymbolIndexRoute
+  '/api/public/file/$': typeof ApiPublicFileSplatRoute
   '/api/public/pay/zarinpal': typeof ApiPublicPayZarinpalRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -362,6 +370,7 @@ export interface FileRoutesById {
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
   '/presale/$symbol/$campaign': typeof PresaleSymbolCampaignRoute
   '/presale/$symbol/': typeof PresaleSymbolIndexRoute
+  '/api/public/file/$': typeof ApiPublicFileSplatRoute
   '/api/public/pay/zarinpal': typeof ApiPublicPayZarinpalRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -404,6 +413,7 @@ export interface FileRouteTypes {
     | '/api/public/refresh-prices'
     | '/presale/$symbol/$campaign'
     | '/presale/$symbol/'
+    | '/api/public/file/$'
     | '/api/public/pay/zarinpal'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -444,6 +454,7 @@ export interface FileRouteTypes {
     | '/api/public/refresh-prices'
     | '/presale/$symbol/$campaign'
     | '/presale/$symbol'
+    | '/api/public/file/$'
     | '/api/public/pay/zarinpal'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -485,6 +496,7 @@ export interface FileRouteTypes {
     | '/api/public/refresh-prices'
     | '/presale/$symbol/$campaign'
     | '/presale/$symbol/'
+    | '/api/public/file/$'
     | '/api/public/pay/zarinpal'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -519,6 +531,7 @@ export interface RootRouteChildren {
   ApiPublicRefreshPricesRoute: typeof ApiPublicRefreshPricesRoute
   PresaleSymbolCampaignRoute: typeof PresaleSymbolCampaignRoute
   PresaleSymbolIndexRoute: typeof PresaleSymbolIndexRoute
+  ApiPublicFileSplatRoute: typeof ApiPublicFileSplatRoute
   ApiPublicPayZarinpalRoute: typeof ApiPublicPayZarinpalRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
@@ -772,6 +785,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PresaleSymbolCampaignRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/file/$': {
+      id: '/api/public/file/$'
+      path: '/api/public/file/$'
+      fullPath: '/api/public/file/$'
+      preLoaderRoute: typeof ApiPublicFileSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/pay/zarinpal': {
       id: '/api/public/pay/zarinpal'
       path: '/api/public/pay/zarinpal'
@@ -866,6 +886,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicRefreshPricesRoute: ApiPublicRefreshPricesRoute,
   PresaleSymbolCampaignRoute: PresaleSymbolCampaignRoute,
   PresaleSymbolIndexRoute: PresaleSymbolIndexRoute,
+  ApiPublicFileSplatRoute: ApiPublicFileSplatRoute,
   ApiPublicPayZarinpalRoute: ApiPublicPayZarinpalRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,

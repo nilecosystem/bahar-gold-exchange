@@ -8,6 +8,7 @@ import { countryName, tokenSlug } from "@/lib/tokens";
 import { TokenFactsCard, TokenImage } from "@/components/TokenCards";
 import { currentPhase, displayStatus, formatAmount, type PublicCampaign } from "@/lib/presale";
 import { PurchasePanel } from "./PurchasePanel";
+import { useSiteFileSrc } from "@/lib/uploads";
 
 const sec = "border-b border-border py-10 md:py-12";
 const H = ({ children, id }: { children: React.ReactNode; id?: string }) => <h2 id={id} className="text-gold-gradient scroll-mt-24 text-2xl font-extrabold md:text-3xl">{children}</h2>;
@@ -22,6 +23,7 @@ export function CampaignView({ data }: { data: PublicCampaign }) {
   const totalSold = phases.reduce((s, p) => s + Number(p.sold ?? 0), 0);
   const kycLevel = Math.max(c.kyc_required ? c.min_kyc_level : 0, phase?.min_kyc_level ?? 0);
   const text = (fa: string | null | undefined, en: string | null | undefined) => pick(lang, fa, en);
+  const imageSrc = useSiteFileSrc(c.image_url, !!data.preview);
   return (
     <main>
       {data.preview && (
@@ -41,7 +43,7 @@ export function CampaignView({ data }: { data: PublicCampaign }) {
             <h1 className="text-gold-gradient text-4xl font-black md:text-5xl">{text(c.title_fa, c.title_en)}</h1>
             {(c.summary_fa || c.summary_en) && <p className="text-lg text-muted-foreground">{text(c.summary_fa, c.summary_en)}</p>}
             <div className="flex justify-center md:justify-start">
-              {c.image_url ? <img src={c.image_url} alt="" className="max-h-64 rounded-2xl object-contain" /> : <TokenImage token={token} featured={false} className="w-40 drop-shadow-2xl md:w-56" />}
+              {imageSrc ? <img src={imageSrc} alt="" className="max-h-64 rounded-2xl object-contain" /> : <TokenImage token={token} featured={false} className="w-40 drop-shadow-2xl md:w-56" adminPreview={!!data.preview} />}
             </div>
             {(c.description_fa || c.description_en) && <p className="whitespace-pre-line text-start leading-8 text-muted-foreground">{text(c.description_fa, c.description_en)}</p>}
           </div>

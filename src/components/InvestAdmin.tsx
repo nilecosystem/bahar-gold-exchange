@@ -16,7 +16,12 @@ type Plan = { id: string; kind: string; asset: string; name_fa: string; name_en:
 export function InvestAdmin() {
   const { t } = useI18n();
   const qc = useQueryClient();
-  useEffect(() => { fetch("/api/public/refresh-invest", { method: "POST" }).catch(() => {}); }, []);
+  useEffect(() => {
+    void supabase.auth.getSession().then(({ data }) => {
+      const token = data.session?.access_token;
+      if (token) fetch("/api/public/refresh-invest", { method: "POST", headers: { Authorization: `Bearer ${token}` } }).catch(() => {});
+    });
+  }, []);
   const [kind, setKind] = useState<string>("staking");
   const [q, setQ] = useState("");
   const [n, setN] = useState({ asset: "", name_fa: "", name_en: "", apy: "", lock: "0", min: "", platform: "", note_fa: "", note_en: "", sort: "999" });

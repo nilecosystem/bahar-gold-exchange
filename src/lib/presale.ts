@@ -153,12 +153,18 @@ export function presaleErrorKey(message: string | undefined): DictKey {
   return "genericError";
 }
 
-/** RFC 4180 CSV for admin exports. */
+/** Text that a spreadsheet would run as a formula gets a leading apostrophe; plain numbers stay as they are. */
+export function neutralizeFormula(s: string) {
+  if (/^-?\d+(\.\d+)?$/.test(s)) return s;
+  return /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+}
+
+/** RFC 4180 CSV for admin exports, safe to open in spreadsheet apps. */
 export function toCsv(rows: Record<string, unknown>[]) {
   if (!rows.length) return "";
   const cols = Object.keys(rows[0]!);
   const cell = (v: unknown) => {
-    const s = v == null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v);
+    const s = neutralizeFormula(v == null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v));
     return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   return [cols.join(","), ...rows.map((r) => cols.map((c) => cell(r[c])).join(","))].join("\r\n");

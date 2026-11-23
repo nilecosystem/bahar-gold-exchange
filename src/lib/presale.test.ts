@@ -92,4 +92,9 @@ describe("errors and exports", () => {
   it("escapes CSV cells", () => {
     expect(toCsv([{ a: 'x,"y"', b: 1 }])).toBe('a,b\r\n"x,""y""",1');
   });
+  it("stops customer text from running as a spreadsheet formula", () => {
+    expect(toCsv([{ ref: "=HYPERLINK(\"http://x\")" }])).toBe('ref\r\n"\'=HYPERLINK(""http://x"")"');
+    expect(toCsv([{ a: "+1+1", b: "@SUM(A1)", c: "-2+3" }])).toBe("a,b,c\r\n'+1+1,'@SUM(A1),'-2+3");
+    expect(toCsv([{ qty: -5, amt: "-12.5", txt: "abc" }])).toBe("qty,amt,txt\r\n-5,-12.5,abc");
+  });
 });

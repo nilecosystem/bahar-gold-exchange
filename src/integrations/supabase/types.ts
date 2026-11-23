@@ -2571,6 +2571,7 @@ export type Database = {
           network: string
         }[]
       }
+      site_file_is_public: { Args: { _path: string }; Returns: boolean }
       submit_crypto_tx: {
         Args: { _id: string; _tx: string }
         Returns: undefined

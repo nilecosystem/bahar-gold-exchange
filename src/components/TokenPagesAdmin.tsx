@@ -12,6 +12,7 @@ import type { TablesUpdate } from "@/integrations/supabase/types";
 import { formatDate, useI18n, type DictKey } from "@/lib/i18n";
 import { tokensAdminQuery, launchAuditQuery } from "@/lib/launch";
 import { FileUploadButton } from "@/components/FileUploadButton";
+import { siteFilePath, useSiteFileSrc } from "@/lib/uploads";
 import { DOC_KINDS, ROADMAP_STATUSES, countryName, documentsQuery, roadmapQuery, waitlistRegionsQuery } from "@/lib/tokens";
 
 const card = "space-y-4 rounded-xl border border-border bg-card p-5";
@@ -120,7 +121,7 @@ function DocsAdmin({ tokenId }: { tokenId: string | null }) {
   const rows = all.filter((d) => d.token_id === tokenId);
   const [title, setTitle] = useState(""); const [kind, setKind] = useState<string>("whitepaper");
   const patch = async (id: string, p: TablesUpdate<"token_documents">) => {
-    if (typeof p.url === "string" && !/^https:\/\//.test(p.url)) { toast.error(t("lcHttps")); return; }
+    if (typeof p.url === "string" && !/^https:\/\//.test(p.url) && !siteFilePath(p.url)) { toast.error(t("lcHttps")); return; }
     const { error } = await supabase.from("token_documents").update(p).eq("id", id);
     if (error) { toast.error(error.message.includes("check") ? t("docNeedUrl") : t("genericError")); refresh(documentsQuery.queryKey); return; }
     toast.success(t("saved")); refresh(documentsQuery.queryKey);
@@ -157,7 +158,7 @@ function DocsAdmin({ tokenId }: { tokenId: string | null }) {
           <div className="grid gap-2 sm:grid-cols-2">
             <Field label={t("tpTitleEn")}><Input dir="ltr" defaultValue={d.title_en} onBlur={(e) => e.target.value.trim() && e.target.value !== d.title_en && patch(d.id, { title_en: e.target.value.trim() })} /></Field>
             <Field label={t("tpTitleFa")}><Input dir="rtl" defaultValue={d.title_fa} onBlur={(e) => e.target.value !== d.title_fa && patch(d.id, { title_fa: e.target.value })} /></Field>
-            <Field label={t("docUrl")}><div className="flex gap-2"><Input key={d.url ?? ""} dir="ltr" placeholder="https://…" defaultValue={d.url ?? ""} onBlur={(e) => { const v = e.target.value.trim(); if (v !== (d.url ?? "")) patch(d.id, v ? { url: v } : { url: null, published: false }); }} />{d.url && <a href={d.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 shrink-0 items-center rounded-md border border-input px-3 text-sm text-primary">{t("docOpenFile")}</a>}</div><FileUploadButton kind="document" folder="documents" onUploaded={(url) => patch(d.id, { url })} /></Field>
+            <Field label={t("docUrl")}><div className="flex gap-2"><Input key={d.url ?? ""} dir="ltr" placeholder="https://…" defaultValue={d.url ?? ""} onBlur={(e) => { const v = e.target.value.trim(); if (v !== (d.url ?? "")) patch(d.id, v ? { url: v } : { url: null, published: false }); }} />{d.url && <AdminFileLink url={d.url} label={t("docOpenFile")} />}</div><FileUploadButton kind="document" folder="documents" onUploaded={(url) => patch(d.id, { url })} /></Field>
             <Field label={t("docVersion")}><Input dir="ltr" placeholder="1.0" defaultValue={d.version ?? ""} onBlur={(e) => e.target.value !== (d.version ?? "") && patch(d.id, { version: e.target.value.trim() || null })} /></Field>
             <Field label={t("tpBodyEn")}><Textarea dir="ltr" defaultValue={d.summary_en ?? ""} onBlur={(e) => e.target.value !== (d.summary_en ?? "") && patch(d.id, { summary_en: e.target.value || null })} /></Field>
             <Field label={t("tpBodyFa")}><Textarea dir="rtl" defaultValue={d.summary_fa ?? ""} onBlur={(e) => e.target.value !== (d.summary_fa ?? "") && patch(d.id, { summary_fa: e.target.value || null })} /></Field>
@@ -250,4 +251,10 @@ function WaitlistAdmin() {
       )}
     </section>
   );
+}
+
+/** Opens a document from the panel; signed for admins so unpublished documents still open here. */
+function AdminFileLink({ url, label }: { url: string; label: string }) {
+  const href = useSiteFileSrc(url) ?? url;
+  return <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 shrink-0 items-center rounded-md border border-input px-3 text-sm text-primary">{label}</a>;
 }

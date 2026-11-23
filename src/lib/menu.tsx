@@ -16,7 +16,8 @@ export function MenuLink({ item, className, activeClassName }: { item: MenuItem;
   const { lang } = useI18n();
   const router = useRouter();
   const path = useRouterState({ select: (s) => s.location.pathname });
-  const external = /^https?:\/\//.test(item.href);
+  // Uploaded files (/api/public/file/…) are served by the server, so they open like external links.
+  const external = /^https?:\/\//.test(item.href) || item.href.startsWith("/api/");
   const active = !external && (item.href === "/" ? path === "/" : path.startsWith(item.href));
   return (
     <a

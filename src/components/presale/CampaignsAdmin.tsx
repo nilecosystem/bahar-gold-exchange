@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { FileUploadButton } from "@/components/FileUploadButton";
+import { useSiteFileSrc } from "@/lib/uploads";
 import { supabase } from "@/integrations/supabase/client";
 import type { TablesUpdate } from "@/integrations/supabase/types";
 import { formatDate, useI18n, type DictKey } from "@/lib/i18n";
@@ -182,7 +183,7 @@ function CampaignForm({ c }: { c: CampaignRow }) {
         <label className="flex items-center gap-2"><Switch checked={c.visible} disabled={c.sandbox} onCheckedChange={(v) => patchNow({ visible: v })} aria-label={t("slPublished")} />{t("slPublishToggle")}</label>
         {c.sandbox && <span className="text-xs text-muted-foreground">{t("slSandboxNever")}</span>}
         <div className="flex flex-wrap items-center gap-2">
-          {c.image_url && <img src={c.image_url} alt="" className="size-10 rounded-md object-cover" />}
+          {c.image_url && <AdminFileImage url={c.image_url} />}
           <FileUploadButton kind="logo" folder="presale" label={t("slUploadImage")} onUploaded={(url) => { void patchNow({ image_url: url }); }} />
           {c.image_url && <Button size="sm" variant="ghost" onClick={() => patchNow({ image_url: null })}><X />{t("reset")}</Button>}
         </div>
@@ -289,4 +290,10 @@ function FaqEditor({ campaignId }: { campaignId: string }) {
       </div>
     </section>
   );
+}
+
+/** Campaign image preview; signed for admins so unpublished or test campaigns still show it. */
+function AdminFileImage({ url }: { url: string }) {
+  const src = useSiteFileSrc(url);
+  return src ? <img src={src} alt="" className="size-10 rounded-md object-cover" /> : null;
 }

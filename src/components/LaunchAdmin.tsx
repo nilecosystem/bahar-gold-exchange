@@ -144,7 +144,7 @@ function TokensCard() {
         <div key={tk.id} className="space-y-3 rounded-lg border border-border p-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="flex items-center gap-2 font-semibold">
-              <TokenImage token={tk} featured={i === 0} className="size-10" />
+              <TokenImage token={tk} featured={i === 0} className="size-10" adminPreview />
               {tk.symbol} · {tk.name}
               {tk.visible && <Link to="/tokens/$symbol" params={{ symbol: tokenSlug(tk.symbol) }} target="_blank" className="text-primary" aria-label={t("lcOpenPage")}><ExternalLink className="size-4" /></Link>}
             </span>

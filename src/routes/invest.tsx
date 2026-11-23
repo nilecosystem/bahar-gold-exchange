@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,7 +33,6 @@ function InvestPage() {
   const { t } = useI18n();
   const {user}=useUser();
   const {data:mine=[]}=useQuery({queryKey:['my-invest',user?.id],enabled:!!user,queryFn:async()=>{const {data,error}=await supabase.from('invest_requests').select('*,invest_plans(name_en,name_fa)').order('created_at',{ascending:false});if(error)throw error;return data??[];}});
-  useEffect(() => { fetch("/api/public/refresh-invest", { method: "POST" }).catch(() => {}); }, []);
   const { data: plans = [] } = useQuery({ queryKey: ["invest-plans"], queryFn: async () => (await supabase.from("invest_plans").select("*").eq("active", true).order("sort")).data ?? [] });
   return (
     <main className="mx-auto max-w-5xl px-4 py-10">

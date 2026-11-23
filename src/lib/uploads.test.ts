@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { uploadPath, uploadProblem } from "./uploads";
+import { siteFilePath, siteFileUrl, uploadPath, uploadProblem } from "./uploads";
 
 describe("admin uploads", () => {
   it("accepts a PDF whitepaper up to 25 MB", () => {
@@ -18,5 +18,11 @@ describe("admin uploads", () => {
   it("builds a safe storage path from any file name", () => {
     expect(uploadPath("docs", "وایت پیپر NILE v1.PDF", 1, "abc")).toBe("docs/1-abc-nile-v1.pdf");
     expect(uploadPath("../x", "../../evil.pdf", 1, "abc")).toBe("x/1-abc-evil.pdf");
+  });
+  it("site-file links map back only to safe storage paths", () => {
+    expect(siteFilePath(siteFileUrl("documents/1-abc-nile-v1.pdf"))).toBe("documents/1-abc-nile-v1.pdf");
+    expect(siteFilePath("/api/public/file/../secret.pdf")).toBeNull();
+    expect(siteFilePath("/api/public/file/a/b/c.pdf")).toBeNull();
+    expect(siteFilePath("https://example.com/x.pdf")).toBeNull();
   });
 });
