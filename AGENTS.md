@@ -68,3 +68,4 @@ use the editor.
 - Public presale pages read only presale_public_list()/presale_public_campaign() and customers read presale_my_orders(); presale tables are admin-only RLS so admin notes and unpublished data never leak.
 - Sandbox (test) campaigns are immutable test-only: never public, admin-only orders, excluded from supply caps and never distributable, so QA never touches real sale data.
 - Token-sale UI strings live in src/lib/i18n-presale.ts (spread into the i18n dict) to keep i18n.tsx manageable; every key still needs fa + en.
+- The attached design-system copy under src/design-system/ is excluded from the project typecheck because its components link to the library app's own routes, which this app does not have; if app code starts importing those components, their links must first match real routes here.
