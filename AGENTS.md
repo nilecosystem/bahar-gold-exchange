@@ -48,7 +48,7 @@ use the editor.
 - UI text overrides live in site_content (admin-only writes); I18nProvider merges them over src/lib/i18n.tsx defaults so admins can edit any string.
 - Header/footer links live in menu_items (admin-editable, public read of visible rows); account/admin links stay in code because they depend on sign-in and role.
 - Crypto prices come from OKX spot USDT tickers via the throttled public route `/api/public/refresh-crypto` (≤1 fetch/min) into `crypto_assets`; first run seeds all OKX pairs, afterwards only admin-listed symbols are priced.
-- Online card payment uses Zarinpal: `startPayment` server fn creates the request; `/api/public/pay/zarinpal` verifies with the gateway (and the stored authority) before marking the order paid and recording paid_amount.
+- Legacy Zarinpal callback verifies the stored authority with the gateway; payment callback origins come only from resolveCallbackOrigin (approved or request origin).
 - OKX staking plan APYs refresh via `/api/public/refresh-invest` (throttled, ~6h) from OKX's public Simple Earn rate summary; only the managed cron schedule or a signed-in admin may call it.
 - Ecosystem informational/legal pages use a validated `/ecosystem/$page` registry and bilingual site_content overrides; footer attachments and channel URLs use menu_items.footer_group so existing admin-only RLS protects edits without fabricated documents.
 - Investment detail editing uses existing invest_plans fields with draft validation; displayed descriptions fall back to type-specific risk explanations, and investment requests must not be represented as a connected payment or custody service.
@@ -71,8 +71,7 @@ use the editor.
 - The attached design-system copy under src/design-system/ is excluded from the project typecheck because its components link to the library app's own routes, which this app does not have; if app code starts importing those components, their links must first match real routes here.
 - The platform assistant forwards only the newest customer message as a message; browser-held earlier turns go in as one quoted, unverified customer note, never with the assistant role.
 - Admin CSV exports neutralize formula-leading text cells (toCsv), because exported fields include customer-entered text.
-- The Zarinpal callback origin must be an approved site origin or the request's own origin (resolveCallbackOrigin), never an arbitrary browser value.
 - Digital-only: place_order() requires an active gift_card_regions code for requires_region products and stores it on the order (server-validated; same price for all regions).
 - Redeem guides are `redeem-*` ecosystem pages referenced by products.redeem_guide (admin-editable, indexable).
 - Every route sets staticData.sitemap; /sitemap.xml adds ecosystem pages and visible tokens.
-- Payments use one provider-adapter flow: create_payment()/beginPayment start every payment, only definer RPCs change payment status, and an order becomes paid only through a completed payment (orders_payment_guard), so no screen can mark money received without provider or explorer verification.
+- Payments: create_payment()/beginPayment start all payments; only definer RPCs change payment status; orders become paid only via a completed payment (orders_payment_guard), so nothing marks money received unverified.
