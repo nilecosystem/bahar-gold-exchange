@@ -13,7 +13,8 @@ import shotShop from "@/assets/app-shots/shop.png";
 import shotRates from "@/assets/app-shots/rates.png";
 
 export const Route = createFileRoute("/app")({
-  head: () => storePageHead("برنامهٔ موبایل NUshop", "معرفی برنامهٔ NUshop و راهنمای نصب آن روی صفحهٔ اصلی گوشی اندروید، آیفون و کامپیوتر."),
+  staticData: { sitemap: true },
+  head: () => storePageHead("NILE Ecosystem Mobile App", "Install the NILE Ecosystem app on Android, iPhone or desktop and follow the home-screen setup guide."),
   component: AppPage,
 });
 

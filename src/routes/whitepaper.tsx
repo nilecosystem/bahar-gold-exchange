@@ -5,6 +5,7 @@ import { documentsQuery, publicTokensQuery, tokenSlug } from "@/lib/tokens";
 import { DocumentList } from "@/components/TokenCards";
 
 export const Route = createFileRoute("/whitepaper")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Whitepaper & Documents | NILE Ecosystem" },

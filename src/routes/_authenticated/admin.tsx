@@ -1,4 +1,3 @@
-import { ShipmentAdmin } from "@/components/ShipmentAdmin";
 import { CommerceSettingsAdmin } from '@/components/CommerceSettingsAdmin';
 import { InvestmentPaymentsAdmin } from '@/components/InvestmentPaymentsAdmin';
 import { validNetworkAsset } from '@/lib/commerce-rules';
@@ -31,11 +30,13 @@ import { useIsAdmin } from "@/lib/auth";
 import { formatDate, formatMoney, useI18n, type DictKey } from "@/lib/i18n";
 import { draftListing } from "@/lib/listing.functions";
 import { InstallApp } from "@/components/InstallApp";
-import { ShippingAdmin } from "@/components/ShippingAdmin";
+import { RegionsAdmin } from "@/components/RegionsAdmin";
+import { ecosystemPages, redeemGuidePages } from "@/lib/ecosystem";
 import { categoryGroup, groupLabels, storefrontGroups, type StorefrontGroup } from "@/lib/storefront";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => storePageHead("مدیریت فروشگاه", "مدیریت محصولات، دسته‌ها، قیمت‌ها، پرداخت و سفارش‌های فروشگاه NileEcosystem.com."),
+  staticData: { sitemap: false },
+  head: () => storePageHead("Admin", "Manage products, regions, prices, payments, orders and site content of NileEcosystem.com."),
   component: Admin,
 });
 
@@ -58,10 +59,7 @@ function Admin() {
           <TabsTrigger value="catalog">{t("admProducts")}</TabsTrigger>
           <TabsTrigger value="market">{t("admMarket")}</TabsTrigger>
           <TabsTrigger value="payments">{t("admPayments")}</TabsTrigger>
-          <TabsTrigger value="delivery">{t("admDelivery")}</TabsTrigger>
-          <TabsTrigger value="shipping">{t("admShipping")}</TabsTrigger>
           <TabsTrigger value="kyc">{t("admKyc")}</TabsTrigger>
-          <TabsTrigger value="shipments">{t("admShipments")}</TabsTrigger>
           <TabsTrigger value="crypto">{t("admCrypto")}</TabsTrigger>
           <TabsTrigger value="cryptoOrders">{t("admDev")}</TabsTrigger>
           <TabsTrigger value="invest">{t("admInvest")}</TabsTrigger>
@@ -72,14 +70,11 @@ function Admin() {
         <TabsContent value="launch"><LaunchAdmin /></TabsContent>
         <TabsContent value="tokenPages"><TokenPagesAdmin /></TabsContent>
         <TabsContent value="tokenSales"><PresaleAdmin /></TabsContent>
-        <TabsContent value="catalog"><CatalogAdmin /></TabsContent>
+        <TabsContent value="catalog"><CatalogAdmin /><RegionsAdmin /></TabsContent>
         <TabsContent value="market"><AnnouncementAdmin /><MarketAdmin /></TabsContent>
         <TabsContent value="payments"><PaymentsAdmin /></TabsContent>
-        <TabsContent value="delivery"><DeliveryAdmin /></TabsContent>
-        <TabsContent value="shipping"><ShippingAdmin /></TabsContent>
         <TabsContent value="sitetext"><div className="space-y-6"><MenuAdmin /><SiteTextAdmin /></div></TabsContent>
         <TabsContent value="kyc"><KycAdmin /></TabsContent>
-        <TabsContent value="shipments"><ShipmentAdmin /></TabsContent>
         <TabsContent value="crypto"><CryptoAdmin /></TabsContent>
         <TabsContent value="cryptoOrders"><CryptoOrdersAdmin /></TabsContent>
         <TabsContent value="invest"><InvestAdmin /></TabsContent>
@@ -138,6 +133,11 @@ function OrdersAdmin() {
     if (!ok) { toast.error(t("wrongCode")); return; }
     toast.success(t("done")); refresh();
   };
+  const markDelivered = async (id: string) => {
+    const { data: ok, error } = await supabase.rpc("mark_digital_delivered", { _order: id });
+    if (error || !ok) { toast.error(t("genericError")); return; }
+    toast.success(t("done")); refresh();
+  };
   const navigate = useNavigate();
   const issue = async (id: string) => {
     const { data: iid, error } = await supabase.rpc("issue_invoice", { _order: id });
@@ -181,15 +181,18 @@ function OrdersAdmin() {
           <p className="mt-1 text-sm">{users[o.user_id]?.full_name ?? users[o.user_id]?.email} · <span dir="ltr">{users[o.user_id]?.mobile}</span></p>
           <p className="tabular text-sm text-primary">{formatMoney(o.total, lang)} {t("toman")} · {formatDate(o.created_at, lang)}{o.paid_amount != null && <> · {t("paidAmount")}: {formatMoney(o.paid_amount, lang)}{o.pay_ref && ` (${o.pay_ref})`}</>}</p>
           <p className="text-sm text-muted-foreground">
-            {o.delivery_method === "post"
+            {o.delivery_method === "digital"
+              ? `${t("deliveryDigital")}${o.region ? ` · ${t("giftRegion")}: ${o.region}` : ""}`
+              : o.delivery_method === "post"
               ? `${t("deliveryPost")}: ${o.province} – ${o.city} – ${o.address} (${o.postal_code}) · ${formatMoney(o.eta_min, lang)}–${formatMoney(o.eta_max, lang)} ${t("days")}`
               : `${t("deliveryPickup")}: ${o.branch}`}
             {o.payment_method ? ` · ${t("payment")}: ${o.payment_method}` : ""}
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {o.status === "pending_payment" && <Button size="sm" onClick={() => setStatus(o.id, "paid")}>{t("markPaid")}</Button>}
-            {o.status === "paid" && <Button size="sm" onClick={() => setStatus(o.id, "ready")}>{t("markReady")}</Button>}
-            {o.status === "ready" && (
+            {o.status === "paid" && o.delivery_method === "digital" && <Button size="sm" variant="gold" onClick={() => markDelivered(o.id)}>{t("markDelivered")}</Button>}
+            {o.status === "paid" && o.delivery_method !== "digital" && <Button size="sm" onClick={() => setStatus(o.id, "ready")}>{t("markReady")}</Button>}
+            {o.status === "ready" && o.delivery_method !== "digital" && (
               <div className="flex gap-2">
                 <Input dir="ltr" inputMode="numeric" maxLength={6} placeholder="000000" className="w-28" value={codes[o.id] ?? ""} onChange={(e) => setCodes({ ...codes, [o.id]: e.target.value })} />
                 <Button size="sm" variant="gold" onClick={() => handOver(o.id)}>{t("handOver")}</Button>
@@ -374,8 +377,8 @@ function MarketAdmin() {
   );
 }
 
-type ProductForm = { sku: string; name_fa: string; name_en: string; description_fa: string; description_en: string; weight_g: string; fineness: string; premium: string; stock: string; category_id: string; image_url: string; fixed_price: string; price_usd: string; validity: string; delivery_method: string; restrictions_fa: string; restrictions_en: string; refund_fa: string; refund_en: string };
-const emptyProduct: ProductForm = { sku: "", name_fa: "", name_en: "", description_fa: "", description_en: "", weight_g: "", fineness: "0.995", premium: "0", stock: "0", category_id: "", image_url: "", fixed_price: "", price_usd: "", validity: "", delivery_method: "", restrictions_fa: "", restrictions_en: "", refund_fa: "", refund_en: "" };
+type ProductForm = { sku: string; name_fa: string; name_en: string; description_fa: string; description_en: string; stock: string; requires_region: boolean; redeem_guide: string; category_id: string; image_url: string; fixed_price: string; price_usd: string; validity: string; delivery_method: string; restrictions_fa: string; restrictions_en: string; refund_fa: string; refund_en: string };
+const emptyProduct: ProductForm = { sku: "", name_fa: "", name_en: "", description_fa: "", description_en: "", stock: "0", requires_region: false, redeem_guide: "", category_id: "", image_url: "", fixed_price: "", price_usd: "", validity: "", delivery_method: "", restrictions_fa: "", restrictions_en: "", refund_fa: "", refund_en: "" };
 
 function CatalogAdmin() {
   const { t, lang } = useI18n();
@@ -390,7 +393,6 @@ function CatalogAdmin() {
   const [editing, setEditing] = useState<string | null>(null);
   const [row, setRow] = useState("");
   const [aiBusy, setAiBusy] = useState(false);
-  const [prem, setPrem] = useState<Record<string, string>>({});
 
   const addCat = async () => {
     if (!cat.fa.trim() || !cat.en.trim()) return;
@@ -404,7 +406,7 @@ function CatalogAdmin() {
     if (!window.confirm(t("confirmDelete"))) return;
     const { error } = await supabase.from("categories").delete().eq("id", id); if (error) toast.error(t("genericError")); else refresh();
   };
-  const patchProduct = async (sku: string, patch: { stock?: number; active?: boolean; premium?: number; category_id?: string | null }) => {
+  const patchProduct = async (sku: string, patch: { stock?: number; active?: boolean; category_id?: string | null }) => {
     const { error } = await supabase.from("products").update(patch).eq("sku", sku);
     if (error) toast.error(t("genericError")); else refresh();
   };
@@ -416,12 +418,12 @@ function CatalogAdmin() {
   const addProduct = async () => {
     const usd = form.price_usd.trim() ? Number(form.price_usd) : null;
     const fixed = usd !== null ? usd : form.fixed_price.trim() ? Number(form.fixed_price) : null;
-    const weight = fixed ? Number(form.weight_g) || 0 : Number(form.weight_g), fin = fixed ? Number(form.fineness) || 0 : Number(form.fineness);
-    if (!/^[a-z0-9-]{2,40}$/.test(form.sku) || !form.name_fa.trim() || !form.name_en.trim() || (fixed !== null && !(fixed > 0)) || (fixed === null && (!(weight > 0) || !(fin > 0 && fin <= 1)))) { toast.error(t("invalidProduct")); return; }
+    // Digital products only: every product needs a USD or fixed toman price.
+    if (!/^[a-z0-9-]{2,40}$/.test(form.sku) || !form.name_fa.trim() || !form.name_en.trim() || fixed === null || !(fixed > 0)) { toast.error(t("invalidProduct")); return; }
     const fields = {
       name_fa: form.name_fa.trim(), name_en: form.name_en.trim(),
       description_fa: form.description_fa || null, description_en: form.description_en || null,
-      weight_g: weight, fineness: fin, premium: Number(form.premium) || 0, stock: Math.max(0, Number(form.stock) || 0),
+      weight_g: 0, stock: Math.max(0, Number(form.stock) || 0), requires_region: form.requires_region, redeem_guide: form.redeem_guide || null,
       category_id: form.category_id || null, image_url: form.image_url || null, fixed_price: usd !== null ? null : fixed, price_usd: usd,
       validity: form.validity || null, delivery_method: form.delivery_method || null,
       restrictions_fa: form.restrictions_fa || null, restrictions_en: form.restrictions_en || null,
@@ -436,8 +438,7 @@ function CatalogAdmin() {
     setAiBusy(true);
     try {
       const d = await draft({ data: { imageDataUrl, row: imageDataUrl ? undefined : row } });
-      setForm((f) => ({ ...f, name_fa: d.name_fa, name_en: d.name_en, description_fa: d.description_fa, description_en: d.description_en,
-        weight_g: d.weight_g ? String(d.weight_g) : f.weight_g, fineness: d.fineness ? String(d.fineness) : f.fineness }));
+      setForm((f) => ({ ...f, name_fa: d.name_fa, name_en: d.name_en, description_fa: d.description_fa, description_en: d.description_en }));
       toast.success(t("aiDrafted"));
     } catch (e) {
       const msg = e instanceof Error ? e.message : "";
@@ -449,7 +450,7 @@ function CatalogAdmin() {
     if (file.size > 5_000_000 || !/^image\/(png|jpeg|webp)$/.test(file.type)) { toast.error(t("photoInvalid")); return; }
     const r = new FileReader(); r.onload = () => runAi(String(r.result)); r.readAsDataURL(file);
   };
-  const f = (k: keyof ProductForm) => ({ value: form[k], onChange: (e: { target: { value: string } }) => setForm({ ...form, [k]: e.target.value }) });
+  const f = (k: Exclude<keyof ProductForm, "requires_region">) => ({ value: form[k], onChange: (e: { target: { value: string } }) => setForm({ ...form, [k]: e.target.value }) });
 
   return (
     <div className="mt-4 space-y-6">
@@ -496,7 +497,7 @@ function CatalogAdmin() {
           <div key={p.sku} className={`${card} space-y-2 ${p.active ? "" : "opacity-60"}`}>
             <div className="flex items-start justify-between gap-2">
               {p.image_url && <img src={p.image_url} alt="" className="size-12 rounded-md object-cover" />}
-              <div className="flex-1"><b>{lang === "fa" ? p.name_fa : p.name_en}</b><p className="text-xs text-muted-foreground" dir="ltr">{p.sku} · {Number(p.weight_g)} g · {Number(p.fineness)}</p></div>
+              <div className="flex-1"><b>{lang === "fa" ? p.name_fa : p.name_en}</b><p className="text-xs text-muted-foreground" dir="ltr">{p.sku}{p.price_usd != null ? ` · $${Number(p.price_usd)}` : ""}{p.requires_region ? ` · ${t("giftRegion")} ✓` : ""}</p></div>
               <label className="flex items-center gap-1 text-xs"><Switch checked={p.active} onCheckedChange={(v) => patchProduct(p.sku, { active: v })} />{t("visible")}</label>
             </div>
             <div className="flex items-center gap-2">
@@ -511,12 +512,9 @@ function CatalogAdmin() {
               {cats?.map((c) => <option key={c.id} value={c.id}>{lang === "fa" ? c.name_fa : c.name_en}</option>)}
             </select>
             <div className="flex gap-2">
-              <Input dir="ltr" type="number" aria-label={t("premium")} placeholder={t("premium")} value={prem[p.sku] ?? String(p.premium)} onChange={(e) => setPrem({ ...prem, [p.sku]: e.target.value })} />
-              <Button size="sm" variant="gold" onClick={() => patchProduct(p.sku, { premium: Number(prem[p.sku] ?? p.premium) })}>{t("save")}</Button>
-              <Button size="sm" variant="outline" onClick={() => { setEditing(p.sku); setForm({ sku: p.sku, name_fa: p.name_fa, name_en: p.name_en, description_fa: p.description_fa ?? "", description_en: p.description_en ?? "", weight_g: String(p.weight_g), fineness: String(p.fineness), premium: String(p.premium), stock: String(p.stock), category_id: p.category_id ?? "", image_url: p.image_url ?? "", fixed_price: p.fixed_price != null ? String(p.fixed_price) : "", price_usd: p.price_usd != null ? String(p.price_usd) : "", validity: p.validity ?? "", delivery_method: p.delivery_method ?? "", restrictions_fa: p.restrictions_fa ?? "", restrictions_en: p.restrictions_en ?? "", refund_fa: p.refund_fa ?? "", refund_en: p.refund_en ?? "" }); document.getElementById("product-form")?.scrollIntoView({ behavior: "smooth" }); }}>{t("edit")}</Button>
+              <Button size="sm" variant="outline" onClick={() => { setEditing(p.sku); setForm({ sku: p.sku, name_fa: p.name_fa, name_en: p.name_en, description_fa: p.description_fa ?? "", description_en: p.description_en ?? "", stock: String(p.stock), requires_region: p.requires_region, redeem_guide: p.redeem_guide ?? "", category_id: p.category_id ?? "", image_url: p.image_url ?? "", fixed_price: p.fixed_price != null ? String(p.fixed_price) : "", price_usd: p.price_usd != null ? String(p.price_usd) : "", validity: p.validity ?? "", delivery_method: p.delivery_method ?? "", restrictions_fa: p.restrictions_fa ?? "", restrictions_en: p.restrictions_en ?? "", refund_fa: p.refund_fa ?? "", refund_en: p.refund_en ?? "" }); document.getElementById("product-form")?.scrollIntoView({ behavior: "smooth" }); }}>{t("edit")}</Button>
               <Button size="icon" variant="outline" aria-label={t("delete")} onClick={() => delProduct(p.sku)}><Trash2 className="size-4 text-destructive" /></Button>
             </div>
-            <p className="text-xs text-muted-foreground">{t("premium")}</p>
           </div>
         ))}
       </section>
@@ -547,9 +545,13 @@ function CatalogAdmin() {
           <div className="space-y-1"><Label>{t("nameEn")}</Label><Input dir="ltr" {...f("name_en")} /></div>
           <div className="space-y-1"><Label>{t("descFa")}</Label><Textarea rows={2} {...f("description_fa")} /></div>
           <div className="space-y-1"><Label>{t("descEn")}</Label><Textarea dir="ltr" rows={2} {...f("description_en")} /></div>
-          <div className="space-y-1"><Label>{t("weightG")}</Label><Input dir="ltr" type="number" step="0.001" {...f("weight_g")} /></div>
-          <div className="space-y-1"><Label>{t("fineness")}</Label><Input dir="ltr" type="number" step="0.001" {...f("fineness")} /></div>
-          <div className="space-y-1"><Label>{t("premium")}</Label><Input dir="ltr" type="number" {...f("premium")} /></div>
+          <label className="flex items-center gap-2 text-sm sm:col-span-2"><Switch checked={form.requires_region} onCheckedChange={(v) => setForm({ ...form, requires_region: v })} />{t("requiresRegion")}</label>
+          <div className="space-y-1"><Label>{t("redeemGuideLabel")}</Label>
+            <select className="w-full rounded-md border border-input bg-background p-2 text-sm" value={form.redeem_guide} onChange={(e) => setForm({ ...form, redeem_guide: e.target.value })}>
+              <option value="">—</option>
+              {redeemGuidePages.map((k) => <option key={k} value={k}>{t(ecosystemPages[k].title)}</option>)}
+            </select>
+          </div>
           <div className="space-y-1"><Label>{t("priceUsd")}</Label><Input dir="ltr" type="number" step="0.01" {...f("price_usd")} /><p className="text-xs text-muted-foreground">{t("priceUsdHint")}</p></div>
           <div className="space-y-1"><Label>{t("fixedPrice")}</Label><Input dir="ltr" type="number" {...f("fixed_price")} /><p className="text-xs text-muted-foreground">{t("fixedPriceHint")}</p></div>
           <div className="space-y-1"><Label>{t("stock")}</Label><Input dir="ltr" type="number" {...f("stock")} /></div>
@@ -751,39 +753,6 @@ function PaymentsAdmin() {
         </div>
         <Button variant="gold" onClick={addGw}><Plus className="size-4" />{t("addGateway")}</Button>
       </section>
-    </div>
-  );
-}
-
-function DeliveryAdmin() {
-  const { t, lang } = useI18n();
-  const qc = useQueryClient();
-  const { data } = useQuery({ queryKey: ["zones"], queryFn: async () => (await supabase.from("delivery_zones").select("*").order("sort")).data ?? [] });
-  const patch = async (province: string, k: "capital_min" | "capital_max" | "other_min" | "other_max", v: string) => {
-    const n = Math.floor(Number(v)); if (!(n >= 1 && n <= 60)) return;
-    const { error } = await supabase.from("delivery_zones").update({ [k]: n } as { capital_min?: number }).eq("province", province);
-    if (error) toast.error(t("genericError")); else qc.invalidateQueries({ queryKey: ["zones"] });
-  };
-  return (
-    <div className={`${card} mt-4 overflow-x-auto`}>
-      <p className="mb-3 text-sm text-muted-foreground">{t("deliveryHelp")}</p>
-      <table className="w-full text-sm">
-        <thead><tr className="text-muted-foreground"><th className="p-1 text-start">{t("province")}</th><th>{t("capitalDays")}</th><th>{t("otherDays")}</th></tr></thead>
-        <tbody>
-          {data?.map((z) => (
-            <tr key={z.province} className="border-t border-border">
-              <td className="p-1">{z.province}</td>
-              {(["capital", "other"] as const).map((k) => (
-                <td key={k} className="p-1"><div className="flex items-center justify-center gap-1" dir="ltr">
-                  <Input className="h-8 w-14" type="number" defaultValue={z[`${k}_min`]} onBlur={(e) => patch(z.province, `${k}_min`, e.target.value)} />–
-                  <Input className="h-8 w-14" type="number" defaultValue={z[`${k}_max`]} onBlur={(e) => patch(z.province, `${k}_max`, e.target.value)} />
-                </div></td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <span className="sr-only">{lang}</span>
     </div>
   );
 }

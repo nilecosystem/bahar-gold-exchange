@@ -4,15 +4,13 @@ import { createThread, readThreads, writeThreads } from "@/lib/chat-history";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/assistant")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
-      { title: "دستیار سکه و تحویل | NileEcosystem.com" },
-      { name: "description", content: "پرسش درباره سکه‌های بهار آزادی، احراز هویت و تحویل حضوری." },
-      { property: "og:title", content: "دستیار NileEcosystem.com" },
-      {
-        property: "og:description",
-        content: "پاسخ به پرسش‌های سکه و تحویل بر اساس اطلاعات فروشگاه.",
-      },
+      { title: "Platform & Support Assistant | NileEcosystem.com" },
+      { name: "description", content: "Ask the NILE Ecosystem assistant about gift card regions, prices, orders, account verification, tokens and support." },
+      { property: "og:title", content: "Platform & Support Assistant | NileEcosystem.com" },
+      { property: "og:description", content: "Ask the NILE Ecosystem assistant about gift card regions, prices, orders, account verification, tokens and support." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

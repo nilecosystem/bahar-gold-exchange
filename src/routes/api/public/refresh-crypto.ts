@@ -5,6 +5,7 @@ const MIN_INTERVAL_MS = 60 * 1000;
 /** Public, input-free, throttled: pulls OKX spot USDT tickers and updates crypto_assets prices.
  *  On the very first run (empty table) it seeds every OKX USDT pair; afterwards only admin-listed coins are priced. */
 export const Route = createFileRoute("/api/public/refresh-crypto")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       POST: async () => {

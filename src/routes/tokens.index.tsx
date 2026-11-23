@@ -7,6 +7,7 @@ import { publicTokensQuery, networkLabel, tokenSlug, formatSupply } from "@/lib/
 import { TokenImage, TokenStatusBadge } from "@/components/TokenCards";
 
 export const Route = createFileRoute("/tokens/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Token Directory | NILE Ecosystem" },

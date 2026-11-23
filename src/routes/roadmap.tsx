@@ -5,6 +5,7 @@ import { publicTokensQuery, roadmapQuery, tokenSlug } from "@/lib/tokens";
 import { RoadmapTimeline } from "@/components/TokenCards";
 
 export const Route = createFileRoute("/roadmap")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Roadmap — NILE Platform & Tokens | NILE Ecosystem" },

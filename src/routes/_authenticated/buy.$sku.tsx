@@ -5,18 +5,18 @@ import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { UpcomingPayMethods } from "@/components/UpcomingPayMethods";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { errorText, formatMoney, useI18n, type DictKey } from "@/lib/i18n";
-import { BRANCHES, deliveryEstimate, useLivePrices } from "@/lib/prices";
-import { normalizeDigits } from "@/lib/validators";
+import { useLivePrices } from "@/lib/prices";
 import { DEFAULT_REFUND, DELIVERY, VALIDITY, usdBreakdown, type DeliveryMethod, type Validity } from "@/lib/digital-terms";
 import { CommercePrice, Consultation } from '@/components/CommercePrice';
+import { GiftCardInfo } from '@/components/GiftCardInfo';
+import { regionsQuery, tomanToRial, useProductExtras } from '@/lib/gift-cards';
 
 export const Route = createFileRoute("/_authenticated/buy/$sku")({
-  head: () => storePageHead("خرید سکه و شمش", "انتخاب تعداد، روش تحویل و پرداخت و ثبت سفارش با قیمت فروشگاه NileEcosystem.com."),
+  staticData: { sitemap: false },
+  head: () => storePageHead("Checkout", "Choose the region, quantity and payment method for your digital product and review the price breakdown before ordering."),
   validateSearch: (s: Record<string, unknown>): { qty?: number } => (Number(s["qty"]) > 0 ? { qty: Math.floor(Number(s["qty"])) } : {}),
   component: Buy,
 });
@@ -31,12 +31,11 @@ function Buy() {
   const { data } = useLivePrices();
   const p = data?.find((x) => x.sku === sku);
   const { data: methods } = useQuery({ queryKey: ["methods"], queryFn: async () => (await supabase.from("payment_methods").select("*").eq("enabled", true).order("sort")).data ?? [] });
-  const { data: zones } = useQuery({ queryKey: ["zones"], queryFn: async () => (await supabase.from("delivery_zones").select("*").order("sort")).data ?? [] });
+  const { data: regions = [] } = useQuery(regionsQuery);
+  const extras = useProductExtras()[sku];
   const { qty: initialQty } = Route.useSearch();
   const [qty, setQty] = useState(initialQty ?? 1);
-  const [delivery, setDelivery] = useState<"pickup" | "post">("pickup");
-  const [branch, setBranch] = useState(BRANCHES[0]!.id);
-  const [addr, setAddr] = useState({ province: "", city: "", address: "", postal: "", capital: true });
+  const [region, setRegion] = useState("");
   const [payment, setPayment] = useState("");
   const [kyc, setKyc] = useState<{ status: string; level: number } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -51,15 +50,17 @@ function Buy() {
   }, [user.id]);
 
   const level = kyc?.status === "approved" ? Math.max(1, kyc.level) : 0;
-  const zone = zones?.find((z) => z.province === addr.province);
-  const eta = deliveryEstimate(zone, addr.capital);
+  const needsRegion = extras?.requires_region ?? false;
+  const activeRegions = regions.filter((x) => x.active);
+  const chosenRegion = activeRegions.find((x) => x.code === region);
+  const regionName = chosenRegion ? (lang === "fa" ? chosenRegion.name_fa : chosenRegion.name_en) : "";
 
   const order = async () => {
+    if (needsRegion && !chosenRegion) { toast.error(t("giftRegionRequired")); return; }
     if (!payment) { toast.error(t("choosePayment")); return; }
     setBusy(true);
     const { error } = await supabase.rpc("place_order", {
-      _sku: sku, _qty: qty, _delivery: delivery, _branch: branch, _payment: payment,
-      ...(delivery === "post" ? { _province: addr.province, _city: addr.city, _address: addr.address, _postal: normalizeDigits(addr.postal), _capital: addr.capital } : {}),
+      _sku: sku, _qty: qty, _payment: payment, ...(needsRegion ? { _region: region } : {}),
     });
     setBusy(false);
     if (error) { toast.error(errorText(error.message, t)); return; }
@@ -73,7 +74,7 @@ function Buy() {
     <main className="mx-auto max-w-lg px-4 py-10">
       {p.image_url && <img src={p.image_url} alt={lang === "fa" ? p.name_fa : p.name_en} width={560} height={560} className="mb-5 aspect-square w-full rounded-xl border border-border object-cover shadow-gold" />}
       <h1 className="text-2xl font-bold">{lang === "fa" ? p.name_fa : p.name_en}</h1>
-      <CommercePrice usd={terms?.price_usd} toman={Number(p.buy_price)}/><Consultation/>
+      <CommercePrice usd={terms?.price_usd} toman={Number(p.buy_price)}/><GiftCardInfo extras={extras} /><Consultation/>
       {terms?.price_usd != null && rate ? (() => {
         const b = usdBreakdown(Number(terms.price_usd), rate);
         const row = (k: DictKey, v: string) => <div className="flex justify-between gap-3"><span className="text-muted-foreground">{t(k)}</span><span className="tabular">{v}</span></div>;
@@ -115,44 +116,22 @@ function Buy() {
             </div>
           </div>
 
-          <div className="space-y-2">
-            <Label>{t("deliveryMethod")}</Label>
-            <div className="grid grid-cols-2 gap-2">
-              <label className={opt(delivery === "pickup")}><input type="radio" className="accent-primary" checked={delivery === "pickup"} onChange={() => setDelivery("pickup")} />{t("deliveryPickup")}</label>
-              <label className={opt(delivery === "post")}><input type="radio" className="accent-primary" checked={delivery === "post"} onChange={() => setDelivery("post")} />{t("deliveryPost")}</label>
-            </div>
-          </div>
-
-          {delivery === "pickup" ? (
+          {needsRegion && (
             <div className="space-y-2">
-              <Label>{t("branch")}</Label>
-              <div className="grid gap-2">
-                {BRANCHES.map((b) => (
-                  <label key={b.id} className={opt(branch === b.id)}>
-                    <input type="radio" name="branch" checked={branch === b.id} onChange={() => setBranch(b.id)} className="accent-primary" />
-                    {lang === "fa" ? b.fa : b.en}
-                  </label>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              <div className="space-y-1"><Label>{t("province")}</Label>
-                <select className="w-full rounded-md border border-input bg-background p-2 text-sm" value={addr.province} onChange={(e) => setAddr({ ...addr, province: e.target.value })}>
-                  <option value="">—</option>
-                  {zones?.map((z) => <option key={z.province} value={z.province}>{z.province}</option>)}
-                </select>
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                <label className={opt(addr.capital)}><input type="radio" className="accent-primary" checked={addr.capital} onChange={() => setAddr({ ...addr, capital: true })} />{t("cityCapital")}</label>
-                <label className={opt(!addr.capital)}><input type="radio" className="accent-primary" checked={!addr.capital} onChange={() => setAddr({ ...addr, capital: false })} />{t("cityOther")}</label>
-              </div>
-              <div className="space-y-1"><Label>{t("city")}</Label><Input value={addr.city} onChange={(e) => setAddr({ ...addr, city: e.target.value })} /></div>
-              <div className="space-y-1"><Label>{t("address")}</Label><Textarea rows={2} value={addr.address} onChange={(e) => setAddr({ ...addr, address: e.target.value })} /></div>
-              <div className="space-y-1"><Label>{t("postalCode")}</Label><Input dir="ltr" inputMode="numeric" maxLength={10} value={addr.postal} onChange={(e) => setAddr({ ...addr, postal: e.target.value })} /></div>
-              {eta && <p className="rounded-md bg-muted p-2 text-sm">{t("eta")}: {formatMoney(eta.min, lang)} {t("to")} {formatMoney(eta.max, lang)} {t("workingDays")} <span className="block text-xs text-muted-foreground">{t("etaNote")}</span></p>}
+              <Label htmlFor="gift-region">{t("giftChooseRegion")}</Label>
+              <select id="gift-region" className="w-full rounded-md border border-input bg-background p-2 text-sm" value={region} onChange={(e) => setRegion(e.target.value)}>
+                <option value="">—</option>
+                {activeRegions.map((x) => <option key={x.code} value={x.code}>{lang === "fa" ? x.name_fa : x.name_en} ({x.code})</option>)}
+              </select>
+              <p className="text-xs text-muted-foreground">{t("giftRegionWarn")}</p>
+              <p className="text-xs"><span className="text-muted-foreground">{t("giftSamePrice")}: </span><span className="tabular">{formatMoney(Number(p.buy_price), lang)} {t("toman")} · {t("giftRialEq")}: {formatMoney(tomanToRial(Number(p.buy_price)), lang)} {t("rialUnit")}</span></p>
             </div>
           )}
+
+          <div className="space-y-1">
+            <Label>{t("deliveryMethod")}</Label>
+            <p className="rounded-md border border-border p-3 text-sm">{t("digitalOnlyDelivery")}</p>
+          </div>
 
           <div className="space-y-2">
             <Label>{t("payment")}</Label>
@@ -199,7 +178,7 @@ function Buy() {
           </div>
           <p className="text-xs text-muted-foreground">{t("priceLockNote")}</p>
           <label className="flex items-start gap-2 text-sm"><input type="checkbox" className="mt-1 accent-primary" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} /><span>{t("agreeRules")} — <Link to="/rules" className="text-primary underline">{t("readRules")}</Link></span></label>
-          <Button variant="gold" size="lg" className="w-full" disabled={busy || !p.sales_open || !payment || !agreed} onClick={() => setReview(true)}>{t("reviewOrder")}</Button>
+          <Button variant="gold" size="lg" className="w-full" disabled={busy || !p.sales_open || !payment || !agreed || (needsRegion && !chosenRegion)} onClick={() => setReview(true)}>{t("reviewOrder")}</Button>
           {review && (() => {
             const m = methods?.find((x) => x.id === payment);
             const row = (k: DictKey, v: string) => <div className="flex justify-between gap-3"><span className="text-muted-foreground">{t(k)}</span><span className="text-end">{v}</span></div>;
@@ -208,7 +187,8 @@ function Buy() {
                 <p className="font-bold text-primary">{t("reviewTitle")}</p>
                 {row("product", lang === "fa" ? p.name_fa : p.name_en)}
                 {row("quantity", formatMoney(qty, lang))}
-                {row("deliveryMethod", delivery === "pickup" ? t("deliveryPickup") : `${t("deliveryPost")} · ${addr.province} ${addr.city}`)}
+                {needsRegion && row("giftRegion", `${regionName} (${region})`)}
+                {row("deliveryMethod", t("deliveryDigital"))}
                 {row("payment", m ? (lang === "fa" ? m.name_fa : m.name_en) : "—")}
                 {row("total", `${formatMoney(Number(p.buy_price) * qty, lang)} ${t("toman")}`)}
                 <p className="rounded-md bg-muted p-2 text-xs">{m?.currency === "IRR" ? t("bankRedirectNote") : t("manualPayNote")}</p>

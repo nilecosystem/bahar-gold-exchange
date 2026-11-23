@@ -1,4 +1,13 @@
 # Roadmap
+## Visibility & digital-only store (2026-11-23)
+- [ ] Google visibility: sitemap, robots Sitemap line, English page titles/descriptions without old coin text, Search Console verify + submit sitemap
+- [ ] Publish latest changes (tokens page live)
+- [x] Remove physical products from this site (gold page, shipping, pickup/post checkout, admin shipping tabs); digital delivery only
+- [x] Gift card regions: every card sold in all market regions; customer picks region at checkout (stored on order, DB-validated); same price formula; rial/toman equivalent shown; admin-editable region list
+- [x] Price formula + rates link on every card; Persian/English redeem guides per brand
+- [x] Coin assistant -> platform & support assistant
+- [x] Ready-to-send outreach message for 10 contacts (owner sends it)
+- [ ] Delete physical products from the Shopify store (owner approved 2026-11-23)
 ## NILE build phases (report and wait for review after each)
 - [x] Phase 1: Infrastructure, database and admin panel — launch switches locked by legal checklist, multi-token registry, country rules, change history
 - [x] Phase 2: Site, homepage and token pages (token directory, token pages, roadmap, whitepaper, waitlist, country legal gating) — waiting for owner review before Phase 3

@@ -12,7 +12,8 @@ import { errorText, useI18n, type DictKey } from "@/lib/i18n";
 import { isValidCard, isValidMobile, isValidNationalId, normalizeDigits } from "@/lib/validators";
 
 export const Route = createFileRoute("/_authenticated/account")({
-  head: () => storePageHead("حساب و احراز هویت", "اطلاعات حساب و بررسی هویت برای خرید سکه بهار آزادی."),
+  staticData: { sitemap: false },
+  head: () => storePageHead("Account & Verification", "Your NILE Ecosystem account details and identity verification for buying digital products."),
   component: Account,
 });
 

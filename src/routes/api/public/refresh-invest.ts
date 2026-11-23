@@ -30,6 +30,7 @@ async function isAdminRequest(request: Request) {
 
 /** Scheduled job or signed-in admin only; throttled. Updates APY of OKX Simple Earn staking plans from OKX's public lending-rate summary. */
 export const Route = createFileRoute("/api/public/refresh-invest")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       POST: async ({ request }) => {

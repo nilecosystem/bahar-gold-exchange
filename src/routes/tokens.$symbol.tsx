@@ -8,6 +8,7 @@ import { documentsQuery, publicTokensQuery, roadmapQuery, tokenQuery, tokenSlug 
 import { DocumentList, RoadmapTimeline, TokenFactsCard, TokenImage, TokenStatusBadge, WaitlistPanel } from "@/components/TokenCards";
 
 export const Route = createFileRoute("/tokens/$symbol")({
+  staticData: { sitemap: true },
   head: ({ params }) => {
     const sym = params.symbol.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
     const title = `${sym} Token — Facts, Roadmap & Documents | NILE Ecosystem`;

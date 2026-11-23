@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-export const Route = createFileRoute('/api/public/display-quotes')({ server: { handlers: { GET: async () => {
+export const Route = createFileRoute('/api/public/display-quotes')({ staticData: { sitemap: false }, server: { handlers: { GET: async () => {
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
   const { data: stored, error } = await supabaseAdmin.from('currency_quotes').select('*');
   if(error) return Response.json({error:error.message},{status:500});

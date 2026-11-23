@@ -51,7 +51,8 @@ async function toModelHistory(messages: UIMessage[]): Promise<ModelMessage[]> {
   return [note, ...current];
 }
 
-export const Route = createFileRoute("/api/coin-chat")({
+export const Route = createFileRoute("/api/assistant-chat")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       POST: async ({ request }) => {
@@ -104,19 +105,41 @@ export const Route = createFileRoute("/api/coin-chat")({
           const messages = await validateUIMessages({ messages: parsed.messages });
           if (messages.at(-1)?.role !== "user")
             return fail(400, "پرسش معتبر نیست.", "Invalid question.");
-          const { data: catalog, error } = await db.rpc("current_prices");
-          if (error)
+          const [prices, extras, regions, tokens, sales] = await Promise.all([
+            db.rpc("current_prices"),
+            db.from("products").select("sku, price_usd, requires_region, redeem_guide").eq("active", true),
+            db.from("gift_card_regions").select("code, name_en").eq("active", true).order("sort"),
+            db.from("tokens").select("symbol, name, network, standard, max_supply, status, contract_status").eq("visible", true).order("sort"),
+            db.rpc("presale_public_list"),
+          ]);
+          if (prices.error || extras.error || regions.error)
             return fail(503, "اطلاعات فروشگاه در دسترس نیست.", "Store information unavailable.");
+          const extra = new Map((extras.data ?? []).map((e) => [e.sku, e]));
+          const rows = (prices.data ?? []) as Array<{ sku: string; name_en: string; name_fa: string; buy_price: number; stock: number; sales_open: boolean }>;
+          const catalog = rows.map((p) => {
+            const e = extra.get(p.sku);
+            return {
+              sku: p.sku, name_en: p.name_en, name_fa: p.name_fa, toman: Number(p.buy_price),
+              usd: e?.price_usd ?? null, in_stock: p.stock > 0, sales_open: p.sales_open,
+              requires_region: e?.requires_region ?? false, redeem_guide: e?.redeem_guide ?? null,
+            };
+          });
+          const facts = {
+            catalog,
+            regions: regions.data ?? [],
+            tokens: tokens.error ? "unavailable" : (tokens.data ?? []),
+            publicSales: sales.error ? "unavailable" : (sales.data ?? []),
+          };
           const apiKey = process.env["LOVABLE_API_KEY"];
           if (!apiKey)
             return fail(503, "دستیار هنوز تنظیم نشده است.", "Assistant is not configured.");
           const { createResponsesCall } = await import("@/lib/ai/responses");
-          const { storeInstructions } = await import("@/lib/coin-policy.server");
+          const { platformInstructions } = await import("@/lib/platform-assistant.server");
           const call = createResponsesCall(
             request,
             { baseURL: "https://ai.gateway.lovable.dev/v1", apiKey, model: "openai/gpt-6-astra" },
             await toModelHistory(messages),
-            storeInstructions(catalog, parsed.lang),
+            platformInstructions(facts, parsed.lang),
           );
           const response = await call.result.toUIMessageStreamResponse({
             originalMessages: messages,

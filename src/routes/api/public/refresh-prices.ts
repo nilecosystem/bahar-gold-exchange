@@ -41,6 +41,7 @@ async function buildBoard(goldUsd: number, usdToman: number): Promise<BoardItem[
  * dollar rate (TGJU, rial → toman) at most once every 5 minutes, only in live mode.
  */
 export const Route = createFileRoute("/api/public/refresh-prices")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       POST: async () => {

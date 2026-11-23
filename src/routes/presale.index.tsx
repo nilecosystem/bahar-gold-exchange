@@ -12,6 +12,7 @@ import { landingSettingsQuery, pick, useLandingItems, useSectionOrder } from "@/
 import { CampaignCards } from "@/components/presale/CampaignCards";
 
 export const Route = createFileRoute("/presale/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "NILE Token Presale — Coming Soon | NILE Ecosystem" },

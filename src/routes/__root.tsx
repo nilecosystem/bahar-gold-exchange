@@ -80,16 +80,18 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "NileEcosystem.com | Your Digital Value Store" },
-      { name: "description", content: "خرید امن سکه بهار آزادی با قیمت لحظه‌ای" },
+      { name: "description", content: "NILE Ecosystem: gift cards in every region, AI subscriptions, software licences, crypto prices and the NILE token — one international digital platform." },
       { property: "og:type", content: "website" },
       { name: "theme-color", content: "#0b1222" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-title", content: "NUshop" },
+      { name: "apple-mobile-web-app-title", content: "NILE" },
+      { name: "google-site-verification", content: "_JcbN6p203LUg8mjTsflQjACLN2Mln57vMc28UyfZqg" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [

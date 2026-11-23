@@ -23,13 +23,14 @@ import { Route as RatesRouteImport } from './routes/rates'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as RulesRouteImport } from './routes/rules'
 import { Route as ShopRouteImport } from './routes/shop'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WhitepaperRouteImport } from './routes/whitepaper'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedMyPresaleRouteImport } from './routes/_authenticated/my-presale'
 import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
 import { Route as AuthenticatedSupportRouteImport } from './routes/_authenticated/support'
-import { Route as ApiCoinChatRouteImport } from './routes/api/coin-chat'
+import { Route as ApiAssistantChatRouteImport } from './routes/api/assistant-chat'
 import { Route as AssistantThreadIdRouteImport } from './routes/assistant.$threadId'
 import { Route as EcosystemPageRouteImport } from './routes/ecosystem.$page'
 import { Route as PresaleIndexRouteImport } from './routes/presale.index'
@@ -119,6 +120,11 @@ const ShopRoute = ShopRouteImport.update({
   path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WhitepaperRoute = WhitepaperRouteImport.update({
   id: '/whitepaper',
   path: '/whitepaper',
@@ -149,9 +155,9 @@ const AuthenticatedSupportRoute = AuthenticatedSupportRouteImport.update({
   path: '/support',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const ApiCoinChatRoute = ApiCoinChatRouteImport.update({
-  id: '/api/coin-chat',
-  path: '/api/coin-chat',
+const ApiAssistantChatRoute = ApiAssistantChatRouteImport.update({
+  id: '/api/assistant-chat',
+  path: '/api/assistant-chat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AssistantThreadIdRoute = AssistantThreadIdRouteImport.update({
@@ -265,13 +271,14 @@ export interface FileRoutesByFullPath {
   '/roadmap': typeof RoadmapRoute
   '/rules': typeof RulesRoute
   '/shop': typeof ShopRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/whitepaper': typeof WhitepaperRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/my-presale': typeof AuthenticatedMyPresaleRoute
   '/orders': typeof AuthenticatedOrdersRoute
   '/support': typeof AuthenticatedSupportRoute
-  '/api/coin-chat': typeof ApiCoinChatRoute
+  '/api/assistant-chat': typeof ApiAssistantChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/ecosystem/$page': typeof EcosystemPageRoute
   '/shipping/$id': typeof ShippingIdRoute
@@ -306,13 +313,14 @@ export interface FileRoutesByTo {
   '/roadmap': typeof RoadmapRoute
   '/rules': typeof RulesRoute
   '/shop': typeof ShopRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/whitepaper': typeof WhitepaperRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/my-presale': typeof AuthenticatedMyPresaleRoute
   '/orders': typeof AuthenticatedOrdersRoute
   '/support': typeof AuthenticatedSupportRoute
-  '/api/coin-chat': typeof ApiCoinChatRoute
+  '/api/assistant-chat': typeof ApiAssistantChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/ecosystem/$page': typeof EcosystemPageRoute
   '/shipping/$id': typeof ShippingIdRoute
@@ -349,13 +357,14 @@ export interface FileRoutesById {
   '/roadmap': typeof RoadmapRoute
   '/rules': typeof RulesRoute
   '/shop': typeof ShopRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/whitepaper': typeof WhitepaperRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/my-presale': typeof AuthenticatedMyPresaleRoute
   '/_authenticated/orders': typeof AuthenticatedOrdersRoute
   '/_authenticated/support': typeof AuthenticatedSupportRoute
-  '/api/coin-chat': typeof ApiCoinChatRoute
+  '/api/assistant-chat': typeof ApiAssistantChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/ecosystem/$page': typeof EcosystemPageRoute
   '/shipping/$id': typeof ShippingIdRoute
@@ -392,13 +401,14 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/rules'
     | '/shop'
+    | '/sitemap.xml'
     | '/whitepaper'
     | '/account'
     | '/admin'
     | '/my-presale'
     | '/orders'
     | '/support'
-    | '/api/coin-chat'
+    | '/api/assistant-chat'
     | '/assistant/$threadId'
     | '/ecosystem/$page'
     | '/shipping/$id'
@@ -433,13 +443,14 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/rules'
     | '/shop'
+    | '/sitemap.xml'
     | '/whitepaper'
     | '/account'
     | '/admin'
     | '/my-presale'
     | '/orders'
     | '/support'
-    | '/api/coin-chat'
+    | '/api/assistant-chat'
     | '/assistant/$threadId'
     | '/ecosystem/$page'
     | '/shipping/$id'
@@ -475,13 +486,14 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/rules'
     | '/shop'
+    | '/sitemap.xml'
     | '/whitepaper'
     | '/_authenticated/account'
     | '/_authenticated/admin'
     | '/_authenticated/my-presale'
     | '/_authenticated/orders'
     | '/_authenticated/support'
-    | '/api/coin-chat'
+    | '/api/assistant-chat'
     | '/assistant/$threadId'
     | '/ecosystem/$page'
     | '/shipping/$id'
@@ -518,8 +530,9 @@ export interface RootRouteChildren {
   RoadmapRoute: typeof RoadmapRoute
   RulesRoute: typeof RulesRoute
   ShopRoute: typeof ShopRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WhitepaperRoute: typeof WhitepaperRoute
-  ApiCoinChatRoute: typeof ApiCoinChatRoute
+  ApiAssistantChatRoute: typeof ApiAssistantChatRoute
   EcosystemPageRoute: typeof EcosystemPageRoute
   ShippingIdRoute: typeof ShippingIdRoute
   TokensSymbolRoute: typeof TokensSymbolRoute
@@ -638,6 +651,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/whitepaper': {
       id: '/whitepaper'
       path: '/whitepaper'
@@ -680,11 +700,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSupportRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/api/coin-chat': {
-      id: '/api/coin-chat'
-      path: '/api/coin-chat'
-      fullPath: '/api/coin-chat'
-      preLoaderRoute: typeof ApiCoinChatRouteImport
+    '/api/assistant-chat': {
+      id: '/api/assistant-chat'
+      path: '/api/assistant-chat'
+      fullPath: '/api/assistant-chat'
+      preLoaderRoute: typeof ApiAssistantChatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/assistant/$threadId': {
@@ -873,8 +893,9 @@ const rootRouteChildren: RootRouteChildren = {
   RoadmapRoute: RoadmapRoute,
   RulesRoute: RulesRoute,
   ShopRoute: ShopRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   WhitepaperRoute: WhitepaperRoute,
-  ApiCoinChatRoute: ApiCoinChatRoute,
+  ApiAssistantChatRoute: ApiAssistantChatRoute,
   EcosystemPageRoute: EcosystemPageRoute,
   ShippingIdRoute: ShippingIdRoute,
   TokensSymbolRoute: TokensSymbolRoute,

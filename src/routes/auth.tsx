@@ -10,12 +10,13 @@ import { useI18n } from "@/lib/i18n";
 import { KycLadder } from "@/components/KycLadder";
 
 export const Route = createFileRoute("/auth")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
-      { title: "ورود و ثبت‌نام | NileEcosystem.com" },
-      { name: "description", content: "ورود یا ساخت حساب برای خرید سکه بهار آزادی." },
-      { property: "og:title", content: "ورود و ثبت‌نام | NileEcosystem.com" },
-      { property: "og:description", content: "ورود یا ساخت حساب برای خرید سکه بهار آزادی." },
+      { title: "Sign In or Create Account | NileEcosystem.com" },
+      { name: "description", content: "Sign in or create your NILE Ecosystem account to buy gift cards and digital products, track orders and get support." },
+      { property: "og:title", content: "Sign In or Create Account | NileEcosystem.com" },
+      { property: "og:description", content: "Sign in or create your NILE Ecosystem account to buy gift cards and digital products, track orders and get support." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

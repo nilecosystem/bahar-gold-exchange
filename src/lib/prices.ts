@@ -38,22 +38,6 @@ export function useLivePrices() {
   return useQuery(pricesQuery);
 }
 
-export const BRANCHES = [
-  { id: "tehran-vanak", fa: "تهران – ونک", en: "Tehran – Vanak" },
-  { id: "tehran-bazaar", fa: "تهران – بازار", en: "Tehran – Bazaar" },
-  { id: "isfahan", fa: "اصفهان – چهارباغ", en: "Isfahan – Chaharbagh" },
-  { id: "mashhad", fa: "مشهد – احمدآباد", en: "Mashhad – Ahmadabad" },
-];
-
-/** Delivery-day estimate for insured post: province capital vs other cities. */
-export function deliveryEstimate(
-  zone: { capital_min: number; capital_max: number; other_min: number; other_max: number } | undefined,
-  capital: boolean,
-) {
-  if (!zone) return null;
-  return capital ? { min: zone.capital_min, max: zone.capital_max } : { min: zone.other_min, max: zone.other_max };
-}
-
 /** sku → official USD price, for showing dollar prices beside toman. */
 export const usdPricesQuery = queryOptions({
   queryKey: ["usd-prices"],

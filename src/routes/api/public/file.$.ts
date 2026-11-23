@@ -7,6 +7,7 @@ import { isSiteFilePath, SITE_FILES_BUCKET } from "@/lib/uploads";
  * so unpublishing or replacing a file stops it opening.
  */
 export const Route = createFileRoute("/api/public/file/$")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       GET: async ({ params }) => {

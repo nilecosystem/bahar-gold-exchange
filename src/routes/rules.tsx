@@ -4,6 +4,7 @@ import { useI18n } from "@/lib/i18n";
 import { DELIVERY, VALIDITY } from "@/lib/digital-terms";
 
 export const Route = createFileRoute("/rules")({
+  staticData: { sitemap: true },
   head: () => storePageHead("قوانین فروش محصولات دیجیتال", "شرایط خرید، مدت اعتبار، روش تحویل، بازگشت وجه، اصالت و شفافیت قیمت در NileEcosystem.com."),
   component: Rules,
 });

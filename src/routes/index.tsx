@@ -16,6 +16,7 @@ import goldImg from "@/assets/hero-vault.jpg";
 import fxImg from "@/assets/store-collection.jpg";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "NILE Ecosystem | The Future of Digital Finance" },

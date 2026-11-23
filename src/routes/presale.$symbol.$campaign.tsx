@@ -6,6 +6,7 @@ import { publicCampaignQuery } from "@/lib/presale";
 import { CampaignView } from "@/components/presale/CampaignView";
 
 export const Route = createFileRoute("/presale/$symbol/$campaign")({
+  staticData: { sitemap: false },
   head: ({ params }) => {
     const sym = params.symbol.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
     const name = params.campaign.replace(/[^a-z0-9-]/gi, " ").slice(0, 60);

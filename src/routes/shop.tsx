@@ -8,18 +8,21 @@ import { categoriesQuery, useLivePrices, useUsdPrices } from "@/lib/prices";
 import { categoryGroup, groupLabels, storefrontSections } from "@/lib/storefront";
 import { CommercePrice, Consultation } from '@/components/CommercePrice';
 import { useCommerce } from '@/lib/commerce';
+import { GiftCardInfo } from '@/components/GiftCardInfo';
+import { useProductExtras } from '@/lib/gift-cards';
 
 export const Route = createFileRoute("/shop")({
+  staticData: { sitemap: true },
   validateSearch: (s: Record<string, unknown>) => {
     const cat = typeof s["cat"] === "string" && s["cat"] ? (s["cat"] as string) : undefined;
     return cat ? { cat } : {};
   },
   head: () => ({
     meta: [
-      { title: "محصولات مجازی و فیزیکی | NileEcosystem.com" },
-      { name: "description", content: "دسته‌های گیفت کارت، لایسنس نرم‌افزار، طلا و سکه و ارز فیزیکی در NileEcosystem.com؛ شرایط عرضه و محصولات موجود." },
-      { property: "og:title", content: "فروشگاه محصولات مجازی و فیزیکی NileEcosystem.com" },
-      { property: "og:description", content: "گیفت کارت، نرم‌افزار، طلا و سکه و ارز فیزیکی؛ مشاهده دسته‌ها و شرایط عرضه." },
+      { title: "Gift Cards, AI Subscriptions & Software | NileEcosystem.com" },
+      { name: "description", content: "Apple, Google Play, PlayStation, Xbox, Steam and more gift cards in every region, plus AI subscriptions and software licences — transparent USD-based pricing." },
+      { property: "og:title", content: "Gift Cards & Digital Products in Every Region | NileEcosystem.com" },
+      { property: "og:description", content: "Choose your gift card region at checkout, see the price formula and follow step-by-step redeem guides." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -33,6 +36,7 @@ function Shop() {
   const { data, isLoading } = useLivePrices();
   const usd = useUsdPrices();
   const display = useCommerce();
+  const extras = useProductExtras();
   const { data: cats } = useQuery(categoriesQuery);
   const [qty, setQty] = useState<Record<string, number>>({});
   const open = data?.[0]?.sales_open ?? true;
@@ -81,7 +85,7 @@ function Shop() {
                     {p.image_url && <img src={p.image_url} alt="" loading="lazy" className="size-14 rounded-md object-cover" />}
                     <div className="min-w-0 flex-1">
                       <p className="font-semibold">{lang === "fa" ? p.name_fa : p.name_en}</p>
-                      <CommercePrice usd={usd[p.sku]} toman={Number(p.buy_price)}/><Consultation/>
+                      <CommercePrice usd={usd[p.sku]} toman={Number(p.buy_price)}/><GiftCardInfo extras={extras[p.sku]} /><Consultation/>
                       {!can && <p className="text-xs text-muted-foreground">{t("outOfStock")}</p>}
                     </div>
                     <div className="flex items-center gap-1">

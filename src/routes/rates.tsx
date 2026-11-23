@@ -6,12 +6,13 @@ import { formatDate, formatMoney, useI18n } from "@/lib/i18n";
 import { useLivePrices, useUsdPrices } from "@/lib/prices";
 
 export const Route = createFileRoute("/rates")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "نرخ زنده دلار و تاریخچه | NileEcosystem.com" },
-      { name: "description", content: "نرخ لحظه‌ای دلار و تاریخچهٔ تغییرات آن در فروشگاه NileEcosystem.com؛ مبنای محاسبهٔ قیمت تومانی محصولات." },
-      { property: "og:title", content: "نرخ زنده دلار و تاریخچه | NileEcosystem.com" },
-      { property: "og:description", content: "نرخ لحظه‌ای دلار و تاریخچهٔ نرخ‌ها، مبنای قیمت تومانی محصولات NileEcosystem.com." },
+      { title: "Live USD Rate & History | NileEcosystem.com" },
+      { name: "description", content: "Today's USD reference rate and its change history — the base for every toman price of NILE digital products and gift cards." },
+      { property: "og:title", content: "Live USD Rate & History | NileEcosystem.com" },
+      { property: "og:description", content: "Today's USD reference rate and its change history — the base for every toman price of NILE digital products and gift cards." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

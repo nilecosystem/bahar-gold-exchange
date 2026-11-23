@@ -309,6 +309,13 @@
       "when": 1795398634904,
       "tag": "0043_has_role_never_null",
       "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1795400395289,
+      "tag": "0044_digital_only_gift_card_regions",
+      "breakpoints": true
     }
   ]
 }

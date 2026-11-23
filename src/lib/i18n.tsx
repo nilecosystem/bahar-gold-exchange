@@ -1,11 +1,13 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { presaleDict } from "@/lib/i18n-presale";
+import { storeDict } from "@/lib/i18n-store";
 
 export type Lang = "fa" | "en";
 
 const dict = {
   ...presaleDict,
+  ...storeDict,
   documentLinks: { fa: "اسناد و لینک‌های انتشار", en: "Documents & publication links" },
   documentPublish: { fa: "انتشار برای مشتریان", en: "Publish for customers" },
   documentDraft: { fa: "منتشرنشده", en: "Unpublished" },
@@ -151,24 +153,24 @@ const dict = {
   catPending: { fa: "در انتظار تأمین", en: "Pending supply" },
   catActivateHint: { fa: "برای فعال کردن دسته‌ای که «در انتظار تأمین» است: پایین همین صفحه محصولش را ثبت یا ویرایش کنید، قیمت (دلاری یا ثابت) و موجودی بیشتر از صفر بگذارید و «نمایش» را روشن کنید. دسته خودکار «در حال عرضه» می‌شود و دکمهٔ خرید در سایت ظاهر می‌شود.", en: "To activate a “pending supply” category: add or edit its product below, set a price (USD or fixed) and stock above zero, and turn on “visible”. The category switches to “on sale” and the buy button appears on the site." },
   pendingSupply: { fa: "در انتظار تأمین و تأیید شرایط عرضه", en: "Pending supply and availability approval" },
-  assistant: { fa: "دستیار سکه", en: "Coin assistant" },
-  askAssistant: { fa: "پرسش درباره سکه و تحویل", en: "Ask about coins & pickup" },
+  assistant: { fa: "دستیار پلتفرم و پشتیبانی", en: "Platform & support assistant" },
+  askAssistant: { fa: "پرسش از دستیار پلتفرم", en: "Ask the platform assistant" },
   newChat: { fa: "گفت‌وگوی جدید", en: "New conversation" },
   deleteChat: { fa: "حذف گفت‌وگو", en: "Delete conversation" },
   chatQuestion: { fa: "پرسش شما", en: "Your question" },
-  chatPlaceholder: { fa: "درباره سکه‌ها یا تحویل بپرسید…", en: "Ask about coins or pickup…" },
-  chatEmpty: { fa: "چه پرسشی درباره سکه‌ها دارید؟", en: "What would you like to know about coins?" },
+  chatPlaceholder: { fa: "درباره گیفت کارت، سفارش، حساب یا پلتفرم بپرسید…", en: "Ask about gift cards, orders, your account or the platform…" },
+  chatEmpty: { fa: "چطور می‌توانم کمکتان کنم؟", en: "How can I help you today?" },
   chatThinking: { fa: "در حال بررسی…", en: "Considering your question…" },
   chatReasoning: { fa: "خلاصه بررسی", en: "Reasoning summary" },
   chatStop: { fa: "توقف پاسخ", en: "Stop response" },
   chatStopped: { fa: "پاسخ متوقف شد", en: "Response stopped" },
-  chatPrivacy: { fa: "تاریخچه فقط در این مرورگر نگه‌داری می‌شود. اطلاعات بانکی و کد تحویل را وارد نکنید.", en: "History stays in this browser. Do not share bank details or pickup codes." },
+  chatPrivacy: { fa: "تاریخچه فقط در این مرورگر نگه‌داری می‌شود. اطلاعات بانکی، رمز عبور یا کد گیفت کارت را وارد نکنید.", en: "History stays in this browser. Do not share bank details, passwords or gift card codes." },
   chatDisclaimer: { fa: "پاسخ هوش مصنوعی ممکن است خطا داشته باشد؛ شرایط نهایی را با پشتیبانی تأیید کنید.", en: "AI answers can be mistaken; confirm final arrangements with support." },
   chatStorageError: { fa: "ذخیره تاریخچه در این مرورگر ممکن نیست.", en: "History could not be saved in this browser." },
   chatSignIn: { fa: "برای دریافت پاسخ وارد حساب شوید.", en: "Sign in to receive an answer." },
-  chatDelivery: { fa: "برای تحویل سکه چه مدارکی لازم است؟", en: "What do I need for coin pickup?" },
-  chatDifference: { fa: "تفاوت سکه تمام، نیم و ربع چیست؟", en: "How do full, half and quarter coins differ?" },
-  chatPayment: { fa: "پرداخت آنلاین فعال است؟", en: "Is online payment available?" },
+  chatDelivery: { fa: "کدام ریجن گیفت کارت به حساب من می‌خورد؟", en: "Which gift card region fits my account?" },
+  chatDifference: { fa: "قیمت محصولات چطور محاسبه می‌شود؟", en: "How are prices calculated?" },
+  chatPayment: { fa: "سفارشم کی تحویل می‌شود و چطور تیکت پشتیبانی ثبت کنم؟", en: "When is my order delivered and how do I open a support ticket?" },
   chatUnavailable: { fa: "دستیار فعلاً در دسترس نیست.", en: "The assistant is currently unavailable." },
   brand: { fa: "NileEcosystem.com", en: "NileEcosystem.com" },
   navPrices: { fa: "قیمت‌ها", en: "Prices" },
@@ -252,8 +254,8 @@ const dict = {
   },
   st_pending_payment: { fa: "در انتظار پرداخت", en: "Awaiting payment" },
   st_paid: { fa: "پرداخت شد", en: "Paid" },
-  st_ready: { fa: "آماده تحویل", en: "Ready for pickup" },
-  st_handed_over: { fa: "تحویل داده شد", en: "Handed over" },
+  st_ready: { fa: "آماده تحویل", en: "Ready for delivery" },
+  st_handed_over: { fa: "تحویل داده شد", en: "Delivered" },
   st_cancelled: { fa: "لغو شد", en: "Cancelled" },
   paymentNote: {
     fa: "پرداخت آنلاین هنوز فعال نیست. پس از ثبت سفارش، تیم ما برای پرداخت با شما تماس می‌گیرد.",
@@ -397,7 +399,7 @@ const dict = {
   installIos: { fa: "برای نصب: دکمهٔ اشتراک‌گذاری سافاری ← Add to Home Screen", en: "To install: Safari Share → Add to Home Screen" },
   installHint: { fa: "برای نصب روی گوشی، از منوی مرورگر «نصب برنامه» یا «افزودن به صفحه اصلی» را بزنید.", en: "To install, use the browser menu: Install app / Add to Home Screen." },
   shopTitle: { fa: "فروشگاه", en: "Shop" },
-  shopSub: { fa: "تعداد را انتخاب کنید و به پرداخت بروید. قیمت هنگام ثبت سفارش قفل می‌شود.", en: "Pick a quantity and continue to payment. The price locks when you place the order." },
+  shopSub: { fa: "تعداد را انتخاب کنید و به پرداخت بروید؛ ریجن گیفت کارت را هنگام خرید انتخاب می‌کنید. قیمت هنگام ثبت سفارش قفل می‌شود.", en: "Pick a quantity and continue to payment; you choose the gift card region at checkout. The price locks when you place the order." },
   buyAndPay: { fa: "خرید و پرداخت", en: "Buy & pay" },
   navGold: { fa: "طلا و سکه", en: "Gold & coins" },
   storeTitle: { fa: "NileEcosystem.com — فروشگاه ارزش دیجیتال شما", en: "NileEcosystem.com — Your Digital Value Store" },
@@ -1069,7 +1071,7 @@ export function formatDate(d: string, lang: Lang) {
 
 /** Map a database error message to a translated, user-friendly string. */
 export function errorText(message: string | undefined, t: Ctx["t"]) {
-  const known: DictKey[] = ["invalid_national_id", "invalid_card", "invalid_mobile", "invalid_name", "kyc_required", "out_of_stock", "sales_closed", "invalid_qty", "kyc_level_low", "payment_unavailable", "invalid_address"];
+  const known: DictKey[] = ["invalid_national_id", "invalid_card", "invalid_mobile", "invalid_name", "kyc_required", "out_of_stock", "sales_closed", "invalid_qty", "kyc_level_low", "payment_unavailable", "invalid_address", "invalid_region"];
   const hit = known.find((k) => message?.includes(k));
   return hit ? t(hit) : t("genericError");
 }

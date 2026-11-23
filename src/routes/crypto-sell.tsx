@@ -11,12 +11,13 @@ import { useUser } from "@/lib/auth";
 import { formatMoney, useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/crypto-sell")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "فروش ارز دیجیتال و دریافت تومان | NileEcosystem.com" },
-      { name: "description", content: "ارز دیجیتال خود را بفروشید و مبلغ تومانی را به شماره شبا دریافت کنید." },
-      { property: "og:title", content: "فروش ارز دیجیتال | NileEcosystem.com" },
-      { property: "og:description", content: "ثبت درخواست فروش ارز دیجیتال و واریز تومان به حساب بانکی." },
+      { title: "Sell Crypto for Toman | NileEcosystem.com" },
+      { name: "description", content: "Submit a request to sell your crypto and receive toman to your bank account (IBAN) after review." },
+      { property: "og:title", content: "Sell Crypto for Toman | NileEcosystem.com" },
+      { property: "og:description", content: "Submit a request to sell your crypto and receive toman to your bank account (IBAN) after review." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

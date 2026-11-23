@@ -1,14 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { categoryGroup, storefrontSections } from "@/lib/storefront";
+import { categoryGroup, storefrontGroups, storefrontSections } from "@/lib/storefront";
 
-describe("storefront section assignment", () => {
-  it("places gift cards and software in digital products", () => {
-    expect(storefrontSections.find((s) => s.id === "digital")?.groups).toEqual(["gift_cards", "software"]);
+describe("storefront section assignment (digital products only)", () => {
+  it("has a single digital section with gift cards, software and other", () => {
+    expect(storefrontSections.map((s) => s.id)).toEqual(["digital"]);
+    expect(storefrontSections[0]?.groups).toEqual(["gift_cards", "software", "other"]);
   });
-  it("places gold and physical currencies in physical products", () => {
-    expect(storefrontSections.find((s) => s.id === "physical")?.groups).toEqual(["gold", "currency", "other"]);
+  it("offers no physical groups such as gold or currency", () => {
+    expect(storefrontGroups).not.toContain("gold");
+    expect(storefrontGroups).not.toContain("currency");
   });
-  it("keeps new unassigned categories visible as physical other", () => {
+  it("maps old physical or unassigned groups to other", () => {
+    expect(categoryGroup("gold")).toBe("other");
     expect(categoryGroup(undefined)).toBe("other");
   });
 });

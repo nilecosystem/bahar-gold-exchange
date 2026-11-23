@@ -14,6 +14,7 @@ import { formatAmount, myPresaleOrdersQuery, presaleErrorKey, type MyPresaleOrde
 import { ConfirmAction, StatusBadge, usePresaleRefresh } from "@/components/presale/shared";
 
 export const Route = createFileRoute("/_authenticated/my-presale")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [
     { title: "My Token Sale Orders | NILE Ecosystem" }, { name: "description", content: "Your token sale orders, payment instructions, verification status and internal allocation records." },
     { property: "og:title", content: "My Token Sale Orders | NILE Ecosystem" }, { property: "og:description", content: "Track token sale orders, verification and allocations." },

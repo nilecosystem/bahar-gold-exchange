@@ -9,6 +9,7 @@ import { TokenImage } from "@/components/TokenCards";
 import { CampaignCards } from "@/components/presale/CampaignCards";
 
 export const Route = createFileRoute("/presale/$symbol/")({
+  staticData: { sitemap: false },
   head: ({ params }) => {
     const sym = params.symbol.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
     const title = `${sym} Token Sale Campaigns | NILE Ecosystem`;

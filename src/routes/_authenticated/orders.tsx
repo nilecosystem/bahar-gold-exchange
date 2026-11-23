@@ -9,10 +9,10 @@ import { startPayment } from "@/lib/payment.functions";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { formatDate, formatMoney, useI18n, type DictKey } from "@/lib/i18n";
-import { BRANCHES } from "@/lib/prices";
 
 export const Route = createFileRoute("/_authenticated/orders")({
-  head: () => storePageHead("سفارش‌های من", "پیگیری سفارش سکه، وضعیت پرداخت و تحویل حضوری در NileEcosystem.com."),
+  staticData: { sitemap: false },
+  head: () => storePageHead("My Orders", "Track your digital product orders, payment status, delivery and invoices on NileEcosystem.com."),
   component: Orders,
 });
 
@@ -49,8 +49,8 @@ function Orders() {
       {data?.length === 0 && <p className="text-muted-foreground">{t("noOrders")}</p>}
       <div className="space-y-4">
         {data?.map((o) => {
-          const b = BRANCHES.find((x) => x.id === o.branch);
-          const showCode = o.status === "paid" || o.status === "ready";
+          const digital = o.delivery_method === "digital";
+          const showCode = !digital && (o.status === "paid" || o.status === "ready");
           return (
             <article key={o.id} className="rounded-xl border border-border bg-card p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -58,12 +58,14 @@ function Orders() {
                 <Badge variant={o.status === "handed_over" ? "default" : "secondary"}>{t(`st_${o.status}` as DictKey)}</Badge>
               </div>
               <p className="tabular mt-2 text-lg font-bold text-primary">{formatMoney(o.total, lang)} {t("toman")}</p>
-              <p className="mt-1 text-xs text-muted-foreground">{o.delivery_method === "post"
-                ? `${t("deliveryPost")} · ${o.province} – ${o.city} · ${t("eta")}: ${formatMoney(o.eta_min, lang)}–${formatMoney(o.eta_max, lang)} ${t("days")}`
-                : b ? (lang === "fa" ? b.fa : b.en) : o.branch} · {formatDate(o.created_at, lang)}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{digital
+                ? `${t("deliveryDigital")}${o.region ? ` · ${t("giftRegion")}: ${o.region}` : ""}`
+                : o.delivery_method === "post"
+                ? `${t("deliveryPost")} · ${o.province} – ${o.city}`
+                : o.branch} · {formatDate(o.created_at, lang)}</p>
               {o.invoices?.id && <Link to="/invoice/$id" params={{ id: o.invoices.id }} className="mt-2 inline-block text-sm text-primary underline">{t("viewInvoice")}</Link>}
               {o.tracking_code && <p className="mt-2 text-xs">{t("trackingCode")}: <b dir="ltr">{o.tracking_code}</b></p>}
-              <Track status={o.status} invoiced={!!o.invoices?.id} />
+              <Track status={o.status} invoiced={!!o.invoices?.id} digital={digital} />
               {o.paid_amount != null && <p className="mt-2 text-xs text-muted-foreground">{t("paidAmount")}: <b className="text-foreground">{formatMoney(o.paid_amount, lang)} {t("toman")}</b>{o.pay_ref && <> · {t("payRef")}: <span dir="ltr">{o.pay_ref}</span></>}</p>}
               {o.status === "pending_payment" && (
                 <div className="mt-3 space-y-2">
@@ -86,7 +88,7 @@ function Orders() {
   );
 }
 
-function Track({ status, invoiced }: { status: string; invoiced: boolean }) {
+function Track({ status, invoiced, digital }: { status: string; invoiced: boolean; digital: boolean }) {
   const { t } = useI18n();
   if (status === "cancelled") return null;
   const paid = status !== "pending_payment";
@@ -94,7 +96,7 @@ function Track({ status, invoiced }: { status: string; invoiced: boolean }) {
     ["trackOrdered", true],
     ["trackPaid", paid],
     ["trackInvoice", invoiced],
-    ["trackReady", status === "ready" || status === "handed_over"],
+    ...(digital ? [] : [["trackReady", status === "ready" || status === "handed_over"] as [DictKey, boolean]]),
     ["trackDone", status === "handed_over"],
   ];
   return (

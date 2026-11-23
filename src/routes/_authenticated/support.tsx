@@ -11,7 +11,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { formatDate, useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/_authenticated/support")({
-  head: () => storePageHead("پشتیبانی", "ارسال درخواست و پیگیری پاسخ پشتیبانی فروشگاه NileEcosystem.com."),
+  staticData: { sitemap: false },
+  head: () => storePageHead("Support", "Open a support ticket, report an activation problem or request a refund or replacement for your NILE Ecosystem order."),
   component: Support,
 });
 

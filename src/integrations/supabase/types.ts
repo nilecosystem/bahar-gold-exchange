@@ -463,6 +463,33 @@ export type Database = {
         }
         Relationships: []
       }
+      gift_card_regions: {
+        Row: {
+          active: boolean
+          code: string
+          created_at: string
+          name_en: string
+          name_fa: string
+          sort: number
+        }
+        Insert: {
+          active?: boolean
+          code: string
+          created_at?: string
+          name_en: string
+          name_fa: string
+          sort?: number
+        }
+        Update: {
+          active?: boolean
+          code?: string
+          created_at?: string
+          name_en?: string
+          name_fa?: string
+          sort?: number
+        }
+        Relationships: []
+      }
       invest_plans: {
         Row: {
           active: boolean
@@ -908,6 +935,7 @@ export type Database = {
           postal_code: string | null
           province: string | null
           qty: number
+          region: string | null
           ship_name: string | null
           ship_phone: string | null
           shipped_at: string | null
@@ -937,6 +965,7 @@ export type Database = {
           postal_code?: string | null
           province?: string | null
           qty: number
+          region?: string | null
           ship_name?: string | null
           ship_phone?: string | null
           shipped_at?: string | null
@@ -966,6 +995,7 @@ export type Database = {
           postal_code?: string | null
           province?: string | null
           qty?: number
+          region?: string | null
           ship_name?: string | null
           ship_phone?: string | null
           shipped_at?: string | null
@@ -1840,8 +1870,10 @@ export type Database = {
           name_fa: string
           premium: number
           price_usd: number | null
+          redeem_guide: string | null
           refund_en: string | null
           refund_fa: string | null
+          requires_region: boolean
           restrictions_en: string | null
           restrictions_fa: string | null
           sku: string
@@ -1864,8 +1896,10 @@ export type Database = {
           name_fa: string
           premium?: number
           price_usd?: number | null
+          redeem_guide?: string | null
           refund_en?: string | null
           refund_fa?: string | null
+          requires_region?: boolean
           restrictions_en?: string | null
           restrictions_fa?: string | null
           sku: string
@@ -1888,8 +1922,10 @@ export type Database = {
           name_fa?: string
           premium?: number
           price_usd?: number | null
+          redeem_guide?: string | null
           refund_en?: string | null
           refund_fa?: string | null
+          requires_region?: boolean
           restrictions_en?: string | null
           restrictions_fa?: string | null
           sku?: string
@@ -2422,6 +2458,7 @@ export type Database = {
       }
       issue_invoice: { Args: { _order: string }; Returns: string }
       launch_ready: { Args: never; Returns: boolean }
+      mark_digital_delivered: { Args: { _order: string }; Returns: boolean }
       place_crypto_order: {
         Args: {
           _amount_usd: number
@@ -2459,18 +2496,7 @@ export type Database = {
         Returns: string
       }
       place_order: {
-        Args: {
-          _address?: string
-          _branch: string
-          _capital?: boolean
-          _city?: string
-          _delivery: string
-          _payment: string
-          _postal?: string
-          _province?: string
-          _qty: number
-          _sku: string
-        }
+        Args: { _payment: string; _qty: number; _region?: string; _sku: string }
         Returns: string
       }
       place_presale_order: {

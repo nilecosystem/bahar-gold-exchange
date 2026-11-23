@@ -14,12 +14,13 @@ import { submitInvestDeposit } from '@/lib/invest-email.functions';
 import type { Database } from '@/integrations/supabase/types';
 
 export const Route = createFileRoute("/invest")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "سرمایه‌گذاری ارز دیجیتال: استیکینگ، فارمینگ و نقدینگی | NileEcosystem.com" },
-      { name: "description", content: "پلن‌های استیکینگ، فارمینگ و تأمین نقدینگی V2 و V3 با سود سالانه مشخص." },
-      { property: "og:title", content: "سرمایه‌گذاری ارز دیجیتال | NileEcosystem.com" },
-      { property: "og:description", content: "استیکینگ، فارمینگ و استخر نقدینگی V2/V3." },
+      { title: "Crypto Staking, Farming & Liquidity Plans | NileEcosystem.com" },
+      { name: "description", content: "Explore staking, farming and V2/V3 liquidity plans on NILE Ecosystem. Rates are variable and not guaranteed; requests stay pending until verified." },
+      { property: "og:title", content: "Crypto Staking, Farming & Liquidity Plans | NileEcosystem.com" },
+      { property: "og:description", content: "Explore staking, farming and V2/V3 liquidity plans on NILE Ecosystem. Rates are variable and not guaranteed; requests stay pending until verified." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

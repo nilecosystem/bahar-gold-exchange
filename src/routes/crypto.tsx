@@ -8,12 +8,13 @@ import { supabase } from "@/integrations/supabase/client";
 import { formatMoney, useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/crypto")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "خرید ارز دیجیتال با قیمت روز | NileEcosystem.com" },
-      { name: "description", content: "قیمت لحظه‌ای ارزهای دیجیتال فهرست‌شده در OKX به دلار و تومان، همراه با شبکه و قرارداد هر توکن." },
-      { property: "og:title", content: "ارزهای دیجیتال | NileEcosystem.com" },
-      { property: "og:description", content: "قیمت روز ارزهای دیجیتال به دلار و تومان و ثبت درخواست خرید." },
+      { title: "Crypto Prices in USD & Toman | NileEcosystem.com" },
+      { name: "description", content: "Live prices of crypto assets listed on OKX in USD and toman, with each token's network and contract, and buy requests." },
+      { property: "og:title", content: "Crypto Prices in USD & Toman | NileEcosystem.com" },
+      { property: "og:description", content: "Live prices of crypto assets listed on OKX in USD and toman, with each token's network and contract, and buy requests." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

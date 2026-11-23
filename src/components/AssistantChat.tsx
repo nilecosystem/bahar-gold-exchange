@@ -29,9 +29,9 @@ import {
   writeThreads,
   type CoinThread,
 } from "@/lib/chat-history";
-import coinIdentity from "@/assets/coin-assistant.jpg";
+import emblem from "@/assets/nile-logo.jpg.asset.json";
 
-export function CoinChat({ threadId }: { threadId: string }) {
+export function AssistantChat({ threadId }: { threadId: string }) {
   const { t, lang } = useI18n();
   const { user } = useUser();
   const navigate = useNavigate();
@@ -51,7 +51,7 @@ export function CoinChat({ threadId }: { threadId: string }) {
   const transport = useMemo(
     () =>
       new DefaultChatTransport({
-        api: "/api/coin-chat",
+        api: "/api/assistant-chat",
         body: { conversationId: threadId, lang },
         fetch: async (url, options) => {
           const { data } = await supabase.auth.getSession();
@@ -178,7 +178,7 @@ export function CoinChat({ threadId }: { threadId: string }) {
       <section className="flex min-w-0 flex-col">
         <header className="flex items-center gap-3 border-b border-border pb-4">
           <img
-            src={coinIdentity}
+            src={emblem.url}
             width={48}
             height={48}
             loading="lazy"
@@ -198,7 +198,7 @@ export function CoinChat({ threadId }: { threadId: string }) {
                 description=""
                 icon={
                   <img
-                    src={coinIdentity}
+                    src={emblem.url}
                     width={80}
                     height={80}
                     loading="lazy"
