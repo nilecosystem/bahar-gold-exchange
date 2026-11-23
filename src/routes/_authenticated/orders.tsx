@@ -1,11 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { storePageHead } from "@/lib/page-head";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { toast } from "sonner";
-import { useServerFn } from "@tanstack/react-start";
-import { Button } from "@/components/ui/button";
-import { startPayment } from "@/lib/payment.functions";
+import { OrderPayment } from "@/components/payments/OrderPayment";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { formatDate, formatMoney, useI18n, type DictKey } from "@/lib/i18n";
@@ -25,23 +23,13 @@ function Orders() {
     queryFn: async () => (await supabase.from("orders").select("*, products(name_fa,name_en), invoices(id)").eq("user_id", user.id).order("created_at", { ascending: false })).data ?? [],
   });
 
-  const pay = useServerFn(startPayment);
-  const [busy, setBusy] = useState<string | null>(null);
   useEffect(() => {
     const p = new URLSearchParams(window.location.search).get("pay");
     if (p === "ok") toast.success(t("payOk"));
     if (p === "failed") toast.error(t("payFailed"));
+    if (p === "pending") toast(t("payPending"));
+    if (p === "cancelled") toast(t("payCancelledMsg"));
   }, [t]);
-  const goPay = async (id: string) => {
-    setBusy(id);
-    try {
-      const r = await pay({ data: { orderId: id, origin: window.location.origin } });
-      window.location.href = r.url;
-    } catch (e) {
-      setBusy(null);
-      toast.error(String((e as Error).message).includes("no_gateway") ? t("payNoGateway") : t("payFailed"));
-    }
-  };
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-10">
@@ -67,12 +55,7 @@ function Orders() {
               {o.tracking_code && <p className="mt-2 text-xs">{t("trackingCode")}: <b dir="ltr">{o.tracking_code}</b></p>}
               <Track status={o.status} invoiced={!!o.invoices?.id} digital={digital} />
               {o.paid_amount != null && <p className="mt-2 text-xs text-muted-foreground">{t("paidAmount")}: <b className="text-foreground">{formatMoney(o.paid_amount, lang)} {t("toman")}</b>{o.pay_ref && <> · {t("payRef")}: <span dir="ltr">{o.pay_ref}</span></>}</p>}
-              {o.status === "pending_payment" && (
-                <div className="mt-3 space-y-2">
-                  <Button variant="gold" className="w-full" disabled={busy === o.id} onClick={() => goPay(o.id)}>{t("payOnline")}</Button>
-                  <p className="text-xs text-muted-foreground">{t("paymentNote")}</p>
-                </div>
-              )}
+              {(o.status === "pending_payment" || o.status === "paid") && <OrderPayment order={o} />}
               {showCode && (
                 <div className="mt-4 rounded-lg border border-primary/50 p-4 text-center">
                   <p className="text-xs text-muted-foreground">{t("pickupCode")}</p>

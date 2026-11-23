@@ -75,3 +75,4 @@ use the editor.
 - Digital-only: place_order() requires an active gift_card_regions code for requires_region products and stores it on the order (server-validated; same price for all regions).
 - Redeem guides are `redeem-*` ecosystem pages referenced by products.redeem_guide (admin-editable, indexable).
 - Every route sets staticData.sitemap; /sitemap.xml adds ecosystem pages and visible tokens.
+- Payments use one provider-adapter flow: create_payment()/beginPayment start every payment, only definer RPCs change payment status, and an order becomes paid only through a completed payment (orders_payment_guard), so no screen can mark money received without provider or explorer verification.

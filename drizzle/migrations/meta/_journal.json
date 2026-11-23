@@ -330,6 +330,13 @@
       "when": 1795402824557,
       "tag": "0046_payment_architecture_core",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1795403205915,
+      "tag": "0047_orders_paid_requires_verified_payment",
+      "breakpoints": true
     }
   ]
 }

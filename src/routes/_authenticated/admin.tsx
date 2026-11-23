@@ -1,5 +1,4 @@
-import { CommerceSettingsAdmin } from '@/components/CommerceSettingsAdmin';
-import { InvestmentPaymentsAdmin } from '@/components/InvestmentPaymentsAdmin';
+import { PaymentManagement } from '@/components/payments/PaymentManagement';
 import { validNetworkAsset } from '@/lib/commerce-rules';
 import { CryptoOrdersAdmin } from "@/components/CryptoOrdersAdmin";
 import { InvestAdmin } from "@/components/InvestAdmin";
@@ -72,7 +71,7 @@ function Admin() {
         <TabsContent value="tokenSales"><PresaleAdmin /></TabsContent>
         <TabsContent value="catalog"><CatalogAdmin /><RegionsAdmin /></TabsContent>
         <TabsContent value="market"><AnnouncementAdmin /><MarketAdmin /></TabsContent>
-        <TabsContent value="payments"><PaymentsAdmin /></TabsContent>
+        <TabsContent value="payments"><PaymentManagement legacyMethods={<PaymentsAdmin />} /></TabsContent>
         <TabsContent value="sitetext"><div className="space-y-6"><MenuAdmin /><SiteTextAdmin /></div></TabsContent>
         <TabsContent value="kyc"><KycAdmin /></TabsContent>
         <TabsContent value="crypto"><CryptoAdmin /></TabsContent>
@@ -124,7 +123,7 @@ function OrdersAdmin() {
   });
   const users = useProfilesMap();
   const refresh = () => qc.invalidateQueries({ queryKey: ["adm-orders"] });
-  const setStatus = async (id: string, status: "paid" | "ready" | "cancelled") => {
+  const setStatus = async (id: string, status: "ready" | "cancelled") => {
     const { error } = await supabase.from("orders").update({ status }).eq("id", id);
     if (error) toast.error(t("genericError")); else refresh();
   };
@@ -189,7 +188,6 @@ function OrdersAdmin() {
             {o.payment_method ? ` · ${t("payment")}: ${o.payment_method}` : ""}
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
-            {o.status === "pending_payment" && <Button size="sm" onClick={() => setStatus(o.id, "paid")}>{t("markPaid")}</Button>}
             {o.status === "paid" && o.delivery_method === "digital" && <Button size="sm" variant="gold" onClick={() => markDelivered(o.id)}>{t("markDelivered")}</Button>}
             {o.status === "paid" && o.delivery_method !== "digital" && <Button size="sm" onClick={() => setStatus(o.id, "ready")}>{t("markReady")}</Button>}
             {o.status === "ready" && o.delivery_method !== "digital" && (
@@ -647,7 +645,6 @@ function PaymentsAdmin() {
 
   return (
     <div className="mt-4 space-y-6">
-      <CommerceSettingsAdmin/><InvestmentPaymentsAdmin/>
       <section className={`${card} space-y-3`}>
         <div className="rounded-lg border border-primary/30 bg-primary/5 p-3 text-xs leading-6 text-muted-foreground">
           <p className="mb-1 font-bold text-primary">{t("guideTitle")}</p>

@@ -4,6 +4,10 @@ import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { UpcomingPayMethods } from "@/components/UpcomingPayMethods";
+import { useServerFn } from "@tanstack/react-start";
+import { beginPayment } from "@/lib/payments.functions";
+import { checkoutMethodsQuery, newPaymentKey } from "@/lib/payments/client";
+import { paymentFee } from "@/lib/payments/rules";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
@@ -30,7 +34,9 @@ function Buy() {
   const navigate = useNavigate();
   const { data } = useLivePrices();
   const p = data?.find((x) => x.sku === sku);
-  const { data: methods } = useQuery({ queryKey: ["methods"], queryFn: async () => (await supabase.from("payment_methods").select("*").eq("enabled", true).order("sort")).data ?? [] });
+  const { data: methods } = useQuery(checkoutMethodsQuery(sku));
+  const begin = useServerFn(beginPayment);
+  const [payKey] = useState(newPaymentKey);
   const { data: regions = [] } = useQuery(regionsQuery);
   const extras = useProductExtras()[sku];
   const { qty: initialQty } = Route.useSearch();
@@ -59,12 +65,19 @@ function Buy() {
     if (needsRegion && !chosenRegion) { toast.error(t("giftRegionRequired")); return; }
     if (!payment) { toast.error(t("choosePayment")); return; }
     setBusy(true);
-    const { error } = await supabase.rpc("place_order", {
+    const { data: orderId, error } = await supabase.rpc("place_order", {
       _sku: sku, _qty: qty, _payment: payment, ...(needsRegion ? { _region: region } : {}),
     });
-    setBusy(false);
-    if (error) { toast.error(errorText(error.message, t)); return; }
+    if (error || !orderId) { setBusy(false); toast.error(errorText(error?.message, t)); return; }
     toast.success(t("orderPlaced"));
+    // Start the payment right away; if it can't start, the order stays payable from My Orders.
+    try {
+      const r = await begin({ data: { orderId, methodId: payment, key: payKey, origin: window.location.origin } });
+      if (r.kind === "redirect") { window.location.href = r.url; return; }
+    } catch (e) {
+      toast.error(errorText((e as Error).message, t));
+    }
+    setBusy(false);
     navigate({ to: "/orders" });
   };
 
@@ -144,26 +157,10 @@ function Buy() {
                     <input type="radio" disabled={locked} className="accent-primary" checked={payment === m.id} onChange={() => setPayment(m.id)} />
                     <span className="flex-1">{lang === "fa" ? m.name_fa : m.name_en}
                       {locked && <span className="block text-xs text-muted-foreground">{t("needsLevel")} {t(`kycL${m.min_kyc_level}` as DictKey)}</span>}
-                      {payment === m.id && m.instructions_fa && lang === "fa" && <span className="block text-xs text-muted-foreground">{m.instructions_fa}</span>}
-                      {payment===m.id&&lang==='en'&&m.instructions_en&&<span className="block text-xs text-muted-foreground">{m.instructions_en}</span>}
-                      {payment===m.id&&m.recipient_card&&<span className="block break-all text-xs" dir="ltr">{m.recipient_card} · {m.recipient_name}</span>}
-                      {payment === m.id && m.wallet_address && (
-                        <span className="mt-2 block rounded-md border border-primary/30 bg-primary/5 p-2 text-xs">
-                          <span className="mb-1 flex items-center gap-2 font-semibold text-primary">
-                            {m.asset && <span dir="ltr">{m.asset}</span>}
-                            {m.network && <span className="text-muted-foreground" dir="ltr">({m.network})</span>}
-                          </span>
-                          <span className="block break-all font-mono" dir="ltr">{m.wallet_address}</span>
-                          <span className="mt-1 block text-muted-foreground">{t("pmWalletNote")}</span>
-                          <button
-                            type="button"
-                            className="mt-1 text-primary underline"
-                            onClick={(e) => { e.preventDefault(); navigator.clipboard.writeText(m.wallet_address ?? ""); toast.success(t("copied")); }}
-                          >
-                            {t("copy")}
-                          </button>
-                        </span>
-                      )}
+                      {payment === m.id && (lang === "fa" ? m.description_fa : m.description_en) && <span className="block text-xs text-muted-foreground">{lang === "fa" ? m.description_fa : m.description_en}</span>}
+                      {payment === m.id && m.network && <span className="block text-xs text-muted-foreground" dir="ltr">{m.asset} · {m.network}</span>}
+                      {payment === m.id && (Number(m.fee_percent) > 0 || Number(m.fee_fixed_usd) > 0) && terms?.price_usd != null && <span className="block text-xs">{t("payFee")}: ${paymentFee(Number(terms.price_usd) * qty, Number(m.fee_percent), Number(m.fee_fixed_usd)).fee.toFixed(2)}</span>}
+                      {payment === m.id && !m.is_live && <span className="mt-1 block rounded-md bg-muted p-2 text-xs">{t("payTestOnly")}</span>}
                     </span>
                   </label>
                 );
@@ -191,7 +188,7 @@ function Buy() {
                 {row("deliveryMethod", t("deliveryDigital"))}
                 {row("payment", m ? (lang === "fa" ? m.name_fa : m.name_en) : "—")}
                 {row("total", `${formatMoney(Number(p.buy_price) * qty, lang)} ${t("toman")}`)}
-                <p className="rounded-md bg-muted p-2 text-xs">{m?.currency === "IRR" ? t("bankRedirectNote") : t("manualPayNote")}</p>
+                <p className="rounded-md bg-muted p-2 text-xs">{m?.adapter === "paypal" ? t("payPaypalGo") : t("payTxidNote")}</p>
                 <div className="flex gap-2 pt-1">
                   <Button variant="gold" className="flex-1" disabled={busy} onClick={order}>{t("confirmOrder")}</Button>
                   <Button variant="outline" onClick={() => setReview(false)}>{t("back")}</Button>

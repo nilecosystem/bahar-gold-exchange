@@ -158,3 +158,5 @@
 - [ ] AI-generated on-brand photo for each catalog product, shown on product pages and checkout
 - [ ] "You may also like" AI recommendations from the catalog on each product page
 - [ ] Phase 1 UI/UX redesign brief (uploaded PHASE_1 file) — held until Phase 0 is reviewed; conflicts with saved "visual-only, never layout" preference, needs owner confirmation
+- [x] Owner asked (2026-11-23): test payments myself, then switch live payments on — crypto tested and live
+- [ ] Owner (2026-11-23): nothing in test mode, everything live — crypto live; PayPal live waits for a live PayPal connection from the owner
