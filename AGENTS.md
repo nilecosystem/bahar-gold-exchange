@@ -48,7 +48,7 @@ use the editor.
 - UI text overrides live in site_content (admin-only writes); I18nProvider merges them over src/lib/i18n.tsx defaults so admins can edit any string.
 - Header/footer links live in menu_items (admin-editable, public read of visible rows); account/admin links stay in code because they depend on sign-in and role.
 - Crypto prices come from OKX spot USDT tickers via the throttled public route `/api/public/refresh-crypto` (≤1 fetch/min) into `crypto_assets`; first run seeds all OKX pairs, afterwards only admin-listed symbols are priced.
-- Legacy Zarinpal callback verifies the stored authority with the gateway; payment callback origins come only from resolveCallbackOrigin (approved or request origin).
+- The legacy Zarinpal redirect flow is removed; no browser return route may settle an order, and payment callback origins come only from resolveCallbackOrigin (approved or request origin).
 - OKX staking plan APYs refresh via `/api/public/refresh-invest` (throttled, ~6h) from OKX's public Simple Earn rate summary; only the managed cron schedule or a signed-in admin may call it.
 - Ecosystem informational/legal pages use a validated `/ecosystem/$page` registry and bilingual site_content overrides; footer attachments and channel URLs use menu_items.footer_group so existing admin-only RLS protects edits without fabricated documents.
 - Investment detail editing uses existing invest_plans fields with draft validation; displayed descriptions fall back to type-specific risk explanations, and investment requests must not be represented as a connected payment or custody service.

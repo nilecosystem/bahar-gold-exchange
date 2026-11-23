@@ -48,7 +48,6 @@ import { Route as PresaleSymbolCampaignRouteImport } from './routes/presale.$sym
 import { Route as ApiPublicFileSplatRouteImport } from './routes/api/public/file.$'
 import { Route as ApiPublicPayPaypalReturnRouteImport } from './routes/api/public/pay/paypal-return'
 import { Route as ApiPublicPayPaypalWebhookRouteImport } from './routes/api/public/pay/paypal-webhook'
-import { Route as ApiPublicPayZarinpalRouteImport } from './routes/api/public/pay/zarinpal'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -249,11 +248,6 @@ const ApiPublicPayPaypalWebhookRoute =
     path: '/api/public/pay/paypal-webhook',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiPublicPayZarinpalRoute = ApiPublicPayZarinpalRouteImport.update({
-  id: '/api/public/pay/zarinpal',
-  path: '/api/public/pay/zarinpal',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
   id: '/lovable/email/auth/preview',
   path: '/lovable/email/auth/preview',
@@ -310,7 +304,6 @@ export interface FileRoutesByFullPath {
   '/api/public/file/$': typeof ApiPublicFileSplatRoute
   '/api/public/pay/paypal-return': typeof ApiPublicPayPaypalReturnRoute
   '/api/public/pay/paypal-webhook': typeof ApiPublicPayPaypalWebhookRoute
-  '/api/public/pay/zarinpal': typeof ApiPublicPayZarinpalRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -354,7 +347,6 @@ export interface FileRoutesByTo {
   '/api/public/file/$': typeof ApiPublicFileSplatRoute
   '/api/public/pay/paypal-return': typeof ApiPublicPayPaypalReturnRoute
   '/api/public/pay/paypal-webhook': typeof ApiPublicPayPaypalWebhookRoute
-  '/api/public/pay/zarinpal': typeof ApiPublicPayZarinpalRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -400,7 +392,6 @@ export interface FileRoutesById {
   '/api/public/file/$': typeof ApiPublicFileSplatRoute
   '/api/public/pay/paypal-return': typeof ApiPublicPayPaypalReturnRoute
   '/api/public/pay/paypal-webhook': typeof ApiPublicPayPaypalWebhookRoute
-  '/api/public/pay/zarinpal': typeof ApiPublicPayZarinpalRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -446,7 +437,6 @@ export interface FileRouteTypes {
     | '/api/public/file/$'
     | '/api/public/pay/paypal-return'
     | '/api/public/pay/paypal-webhook'
-    | '/api/public/pay/zarinpal'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -490,7 +480,6 @@ export interface FileRouteTypes {
     | '/api/public/file/$'
     | '/api/public/pay/paypal-return'
     | '/api/public/pay/paypal-webhook'
-    | '/api/public/pay/zarinpal'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -535,7 +524,6 @@ export interface FileRouteTypes {
     | '/api/public/file/$'
     | '/api/public/pay/paypal-return'
     | '/api/public/pay/paypal-webhook'
-    | '/api/public/pay/zarinpal'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -573,7 +561,6 @@ export interface RootRouteChildren {
   ApiPublicFileSplatRoute: typeof ApiPublicFileSplatRoute
   ApiPublicPayPaypalReturnRoute: typeof ApiPublicPayPaypalReturnRoute
   ApiPublicPayPaypalWebhookRoute: typeof ApiPublicPayPaypalWebhookRoute
-  ApiPublicPayZarinpalRoute: typeof ApiPublicPayZarinpalRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -854,13 +841,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPayPaypalWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/pay/zarinpal': {
-      id: '/api/public/pay/zarinpal'
-      path: '/api/public/pay/zarinpal'
-      fullPath: '/api/public/pay/zarinpal'
-      preLoaderRoute: typeof ApiPublicPayZarinpalRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/lovable/email/auth/preview': {
       id: '/lovable/email/auth/preview'
       path: '/lovable/email/auth/preview'
@@ -952,7 +932,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicFileSplatRoute: ApiPublicFileSplatRoute,
   ApiPublicPayPaypalReturnRoute: ApiPublicPayPaypalReturnRoute,
   ApiPublicPayPaypalWebhookRoute: ApiPublicPayPaypalWebhookRoute,
-  ApiPublicPayZarinpalRoute: ApiPublicPayZarinpalRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
