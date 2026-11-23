@@ -16,6 +16,7 @@ import { errorText, useI18n } from "@/lib/i18n";
 import { adminProviderHealth } from "@/lib/payments.functions";
 import { isPaypalSecretName } from "@/lib/payments/rules";
 import { PaymentMethodsAdmin } from "./PaymentMethodsAdmin";
+import { PaypalWebhookPanel } from "./PaypalWebhookPanel";
 import { PaymentNetworksAdmin, PaymentAssetsAdmin } from "./PaymentNetworksAdmin";
 import { PaymentLogsAdmin, PaymentTransactionsAdmin } from "./PaymentRecordsAdmin";
 
@@ -75,10 +76,10 @@ function PaymentDashboard() {
       </div>
       <section className={`${pmCard} space-y-2 text-sm`}>
         <h2 className="font-bold">{t("pmReadiness")}</h2>
-        <p>{t("pmLiveAllowed")}: <Badge variant={settings?.live_payments_allowed ? "default" : "secondary"}>{settings?.live_payments_allowed ? t("modeLivePay") : t("modeSandbox")}</Badge></p>
+        <div>{t("pmLiveAllowed")}: <Badge variant={settings?.live_payments_allowed ? "default" : "secondary"}>{settings?.live_payments_allowed ? t("modeLivePay") : t("modeSandbox")}</Badge></div>
         {providers.filter((p) => p.adapter !== "none").map((p) => (
-          <p key={p.id}>{lang === "fa" ? p.name_fa : p.name_en}: <Badge variant={p.enabled ? "default" : "secondary"}>{p.enabled ? t("enabled") : t("pmDisabled")}</Badge>{" "}
-            <Badge variant="outline">{p.mode === "live" ? t("modeLivePay") : t("modeSandbox")}</Badge></p>
+          <div key={p.id}>{lang === "fa" ? p.name_fa : p.name_en}: <Badge variant={p.enabled ? "default" : "secondary"}>{p.enabled ? t("enabled") : t("pmDisabled")}</Badge>{" "}
+            <Badge variant="outline">{p.mode === "live" ? t("modeLivePay") : t("modeSandbox")}</Badge></div>
         ))}
       </section>
     </div>
@@ -105,7 +106,6 @@ function ProvidersAdmin() {
     catch (e) { toast.error(errorText((e as Error).message, t)); }
     finally { setTesting(false); }
   };
-  const webhookUrl = typeof window === "undefined" ? "" : `${window.location.origin}/api/public/pay/paypal-webhook`;
   const flag = (ok: boolean | undefined) => <Badge variant={ok ? "default" : "secondary"}>{ok ? t("pmPresent") : t("pmMissing")}</Badge>;
 
   return (
@@ -145,17 +145,9 @@ function ProvidersAdmin() {
                         patch(p.id, { config: { ...cfg, [k]: v || null } });
                       }} /></div>
                   ))}
-                  {(["webhook_id_sandbox", "webhook_id_live"] as const).map((k) => (
-                    <div key={k} className="space-y-1"><Label>{t("pmWebhook")} ({k.endsWith("live") ? t("modeLivePay") : t("modeSandbox")})</Label>
-                      <Input dir="ltr" defaultValue={cfg[k] ?? ""} onBlur={(e) => {
-                        const v = e.target.value.trim();
-                        if (v === (cfg[k] ?? "")) return;
-                        if (v && !/^[A-Z0-9]{8,40}$/.test(v)) { toast.error(t("genericError")); return; }
-                        patch(p.id, { config: { ...cfg, [k]: v || null } });
-                      }} /></div>
-                  ))}
                 </div>
-                <p className="text-xs text-muted-foreground">{t("pmWebhookUrl")}: <span className="break-all font-mono" dir="ltr">{webhookUrl}</span></p>
+                <PaypalWebhookPanel mode="sandbox" />
+                <PaypalWebhookPanel mode="live" />
               </div>
             )}
           </section>

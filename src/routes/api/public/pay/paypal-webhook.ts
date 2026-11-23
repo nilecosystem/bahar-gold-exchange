@@ -21,11 +21,16 @@ export const Route = createFileRoute("/api/public/pay/paypal-webhook")({
         const { data: pr } = await db.from("payment_providers").select("config,mode,enabled").eq("id", "paypal").maybeSingle();
         const cfg = (pr?.config ?? {}) as Record<string, string | null>;
         const mode = (pr?.mode ?? "sandbox") as "sandbox" | "live";
-        const webhookId = mode === "live" ? cfg["webhook_id_live"] : cfg["webhook_id_sandbox"];
-        const { paypalCredentials, paypalVerifyWebhook } = await import("@/lib/payments/paypal.server");
+        const { paypalCredentials, paypalVerifyWebhook, savedWebhookIds } = await import("@/lib/payments/paypal.server");
+        const webhookIds = savedWebhookIds(mode, cfg);
         const creds = paypalCredentials(mode, cfg);
-        if (!creds || !webhookId) return new Response(null, { status: 503 });
-        if (!(await paypalVerifyWebhook(creds, webhookId, request.headers, event))) return new Response(null, { status: 400 });
+        if (!creds || !webhookIds.length) return new Response(null, { status: 503 });
+        // Each registered site address has its own webhook ID; PayPal confirms only the one that signed this event.
+        let verified = false;
+        for (const id of webhookIds) {
+          if (await paypalVerifyWebhook(creds, id, request.headers, event)) { verified = true; break; }
+        }
+        if (!verified) return new Response(null, { status: 400 });
 
         const res = event.resource ?? {};
         const related = (res["supplementary_data"] as { related_ids?: { order_id?: string } } | undefined)?.related_ids?.order_id;
@@ -45,8 +50,8 @@ export const Route = createFileRoute("/api/public/pay/paypal-webhook")({
         try {
           if (event.event_type === "CHECKOUT.ORDER.APPROVED") await syncPaypalPayment(p.id, "provider_webhook", { capture: true });
           else if (event.event_type.startsWith("PAYMENT.CAPTURE.")) {
-            if (event.event_type === "PAYMENT.CAPTURE.REFUNDED" && p.status === "completed") {
-              await db.rpc("payment_provider_update", { _payment: p.id, _status: "refunded", _provider_ref: null as never, _event: "paypal_refunded", _detail: { capture: str(res["id"]) } });
+            if ((event.event_type === "PAYMENT.CAPTURE.REFUNDED" || event.event_type === "PAYMENT.CAPTURE.REVERSED") && p.status === "completed") {
+              await db.rpc("payment_provider_update", { _payment: p.id, _status: "refunded", _provider_ref: null as never, _event: event.event_type === "PAYMENT.CAPTURE.REVERSED" ? "paypal_reversed" : "paypal_refunded", _detail: { capture: str(res["id"]) } });
             } else {
               await syncPaypalPayment(p.id, "provider_webhook", { capture: false });
             }

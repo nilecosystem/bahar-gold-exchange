@@ -1073,7 +1073,7 @@ export function formatDate(d: string, lang: Lang) {
 
 /** Map a database error message to a translated, user-friendly string. */
 export function errorText(message: string | undefined, t: Ctx["t"]) {
-  const known: DictKey[] = ["invalid_national_id", "invalid_card", "invalid_mobile", "invalid_name", "kyc_required", "out_of_stock", "sales_closed", "invalid_qty", "kyc_level_low", "payment_unavailable", "invalid_address", "invalid_region", "payments_not_live", "rate_limited", "order_not_payable", "usd_price_missing", "amount_below_min", "amount_above_max", "payment_in_progress", "address_missing", "contract_missing", "quote_unavailable", "invalid_txid", "txid_used", "payment_expired", "provider_not_configured", "amount_short", "confirmations_low", "txid_required", "reason_required", "live_not_allowed", "live_credential_missing", "provider_not_integrated", "invalid_transition"];
+  const known: DictKey[] = ["invalid_national_id", "invalid_card", "invalid_mobile", "invalid_name", "kyc_required", "out_of_stock", "sales_closed", "invalid_qty", "kyc_level_low", "payment_unavailable", "invalid_address", "invalid_region", "payments_not_live", "rate_limited", "order_not_payable", "usd_price_missing", "amount_below_min", "amount_above_max", "payment_in_progress", "address_missing", "contract_missing", "quote_unavailable", "invalid_txid", "txid_used", "payment_expired", "provider_not_configured", "amount_short", "confirmations_low", "txid_required", "reason_required", "live_not_allowed", "live_credential_missing", "provider_not_integrated", "invalid_transition", "bad_origin"];
   const hit = known.find((k) => message?.includes(k));
   return hit ? t(hit) : t("genericError");
 }

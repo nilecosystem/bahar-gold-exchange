@@ -146,3 +146,34 @@ export async function paypalVerifyCredentials(creds: { lovable: string; key: str
   const body = (await res.json().catch(() => ({}))) as { outcome?: string; error?: string };
   return { ok: res.ok && body.outcome === "verified", outcome: body.outcome ?? `http_${res.status}`, error: body.error ?? null };
 }
+
+type PaypalWebhook = { id: string; url: string; event_types?: { name: string }[] };
+
+export async function paypalListWebhooks(creds: { lovable: string; key: string }) {
+  const r = (await call(creds, "/v1/notifications/webhooks")) as { webhooks?: PaypalWebhook[] };
+  return (r.webhooks ?? []).map((w) => ({ id: w.id, url: w.url, events: (w.event_types ?? []).map((e) => e.name) }));
+}
+
+export async function paypalCreateWebhook(creds: { lovable: string; key: string }, url: string, events: readonly string[]) {
+  const r = (await call(creds, "/v1/notifications/webhooks", { method: "POST", body: { url, event_types: events.map((name) => ({ name })) } })) as { id?: string };
+  if (!r.id) throw new PaypalError(502, "missing webhook id");
+  return r.id;
+}
+
+export async function paypalUpdateWebhookEvents(creds: { lovable: string; key: string }, id: string, events: readonly string[]) {
+  await call(creds, `/v1/notifications/webhooks/${encodeURIComponent(id)}`, {
+    method: "PATCH", body: [{ op: "replace", path: "/event_types", value: events.map((name) => ({ name })) }],
+  });
+}
+
+export async function paypalDeleteWebhook(creds: { lovable: string; key: string }, id: string) {
+  await call(creds, `/v1/notifications/webhooks/${encodeURIComponent(id)}`, { method: "DELETE" });
+}
+
+/** Webhook IDs saved for a mode: the primary one plus any other registered site addresses. */
+export function savedWebhookIds(mode: "sandbox" | "live", config: Record<string, unknown>) {
+  const primary = config[mode === "live" ? "webhook_id_live" : "webhook_id_sandbox"];
+  const list = config[mode === "live" ? "webhook_ids_live" : "webhook_ids_sandbox"];
+  const ids = [primary, ...(Array.isArray(list) ? list : [])].filter((v): v is string => typeof v === "string" && /^[A-Z0-9]{8,40}$/.test(v));
+  return [...new Set(ids)].slice(0, 5);
+}
