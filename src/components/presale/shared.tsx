@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 import {
@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useI18n, type DictKey } from "@/lib/i18n";
 import { presaleErrorKey } from "@/lib/presale";
+import { supabase } from "@/integrations/supabase/client";
 
 export const card = "space-y-4 rounded-xl border border-border bg-card p-4 md:p-5";
 export const sel = "h-9 rounded-md border border-input bg-background px-2 text-sm";
@@ -82,7 +83,7 @@ export function ConfirmAction({ trigger, title, description, confirmLabel, onCon
   );
 }
 
-export function Field({ label, htmlFor, hint, children, className }: { label: string; htmlFor?: string; hint?: string; children: ReactNode; className?: string }) {
+export function Field({ label, htmlFor, hint, children, className }: { label: string; htmlFor?: string | undefined; hint?: string | undefined; children: ReactNode; className?: string | undefined }) {
   return (
     <div className={`space-y-1 ${className ?? ""}`}>
       <Label htmlFor={htmlFor}>{label}</Label>
@@ -93,10 +94,21 @@ export function Field({ label, htmlFor, hint, children, className }: { label: st
 }
 
 /** Parses an optional positive decimal input; undefined = invalid, null = empty. */
+/** Optional RPC note argument (omitted when empty, as exactOptionalPropertyTypes requires). */
+export const noteArg = (note: string | undefined) => (note ? { _note: note } : {});
+
 export function optPositive(v: string): number | null | undefined {
   const s = v.replace(/[,\s]/g, "");
   if (!s) return null;
   if (!/^\d+(\.\d+)?$/.test(s)) return undefined;
   const n = Number(s);
   return n > 0 ? n : undefined;
+}
+
+/** Admin-configured KYC levels (never hardcoded). */
+export function useKycLevels() {
+  return useQuery({
+    queryKey: ["presale", "kyc-levels"],
+    queryFn: async () => (await supabase.from("kyc_levels").select("level,name_fa,name_en").order("level")).data ?? [],
+  }).data ?? [];
 }

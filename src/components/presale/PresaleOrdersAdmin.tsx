@@ -8,12 +8,12 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { formatDate, useI18n, type DictKey } from "@/lib/i18n";
-import { downloadCsv, formatAmount, ordersAdminQuery, profilesMapQuery } from "@/lib/presale";
-import { ConfirmAction, Field, StatusBadge, card, sel, usePresaleRun } from "./shared";
+import { downloadCsv, formatAmount, ordersAdminQuery, profilesMapQuery, type AdminOrderRow } from "@/lib/presale";
+import { ConfirmAction, Field, StatusBadge, card, noteArg, sel, usePresaleRun } from "./shared";
 
 const ORDER_STATUSES = ["pending_payment", "payment_submitted", "payment_verified", "allocated", "rejected", "cancelled", "expired"] as const;
 const SOURCES = ["block_explorer", "bank_statement", "provider_dashboard", "provider_webhook", "other"] as const;
-type OrderRow = Awaited<ReturnType<typeof ordersAdminQuery.queryFn>>[number];
+type OrderRow = AdminOrderRow;
 
 export function PresaleOrdersAdmin() {
   const { t, lang } = useI18n();
@@ -142,7 +142,7 @@ function OrderDetail({ o, email }: { o: OrderRow; email: string }) {
           <div className="flex flex-wrap gap-2">
             <ConfirmAction title={t("slConfirmVerify")} description={t("slConfirmVerifyHint")} onConfirm={(n) => record(false, n)} trigger={<Button size="sm" variant="gold">{t("slRecordVerification")}</Button>} />
             <ConfirmAction requireNote destructive title={t("slRejectPayment")} description={t("slRejectPaymentHint")} onConfirm={(n) => record(true, n)} trigger={<Button size="sm" variant="outline">{t("slRejectPayment")}</Button>} />
-            <ConfirmAction withNote destructive title={t("slCancelOrder")} onConfirm={(n) => run(() => supabase.rpc("presale_cancel_order", { _order: o.id, _note: n || undefined }))} trigger={<Button size="sm" variant="ghost">{t("slCancelOrder")}</Button>} />
+            <ConfirmAction withNote destructive title={t("slCancelOrder")} onConfirm={(n) => run(() => supabase.rpc("presale_cancel_order", { _order: o.id, ...noteArg(n) }))} trigger={<Button size="sm" variant="ghost">{t("slCancelOrder")}</Button>} />
           </div>
         </div>
       )}

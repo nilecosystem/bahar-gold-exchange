@@ -45,7 +45,7 @@ function Orders() {
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-10">
-      <h1 className="mb-6 text-2xl font-bold">{t("navOrders")}</h1>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-2"><h1 className="text-2xl font-bold">{t("navOrders")}</h1><Link to="/my-presale" className="text-sm text-primary underline">{t("slMyOrders")}</Link></div>
       {data?.length === 0 && <p className="text-muted-foreground">{t("noOrders")}</p>}
       <div className="space-y-4">
         {data?.map((o) => {

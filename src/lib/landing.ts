@@ -8,7 +8,7 @@ export type LandingSection = Database["public"]["Tables"]["landing_sections"]["R
 export type LandingPage = "home" | "presale";
 
 export const HOME_SECTIONS = ["hero", "token", "docs", "market", "plans", "staking", "store", "news", "cta"] as const;
-export const PRESALE_SECTIONS = ["hero", "token", "info", "waitlist", "distribution", "roadmap", "faq", "referral", "promo", "levels", "terms"] as const;
+export const PRESALE_SECTIONS = ["hero", "campaigns", "token", "info", "waitlist", "distribution", "roadmap", "faq", "referral", "promo", "levels", "terms"] as const;
 /** Which item lists belong to which page section (used by the admin editor). */
 export const ITEM_GROUPS: Record<LandingPage, readonly string[]> = {
   // Token facts and roadmaps come from the token registry (admin → Token pages), not landing items.

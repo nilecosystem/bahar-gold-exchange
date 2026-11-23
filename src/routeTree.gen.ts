@@ -19,7 +19,6 @@ import { Route as CryptoRouteImport } from './routes/crypto'
 import { Route as CryptoSellRouteImport } from './routes/crypto-sell'
 import { Route as GoldRouteImport } from './routes/gold'
 import { Route as InvestRouteImport } from './routes/invest'
-import { Route as PresaleRouteImport } from './routes/presale'
 import { Route as RatesRouteImport } from './routes/rates'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as RulesRouteImport } from './routes/rules'
@@ -27,11 +26,13 @@ import { Route as ShopRouteImport } from './routes/shop'
 import { Route as WhitepaperRouteImport } from './routes/whitepaper'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedMyPresaleRouteImport } from './routes/_authenticated/my-presale'
 import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
 import { Route as AuthenticatedSupportRouteImport } from './routes/_authenticated/support'
 import { Route as ApiCoinChatRouteImport } from './routes/api/coin-chat'
 import { Route as AssistantThreadIdRouteImport } from './routes/assistant.$threadId'
 import { Route as EcosystemPageRouteImport } from './routes/ecosystem.$page'
+import { Route as PresaleIndexRouteImport } from './routes/presale.index'
 import { Route as ShippingIdRouteImport } from './routes/shipping.$id'
 import { Route as TokensIndexRouteImport } from './routes/tokens.index'
 import { Route as TokensSymbolRouteImport } from './routes/tokens.$symbol'
@@ -41,6 +42,8 @@ import { Route as ApiPublicDisplayQuotesRouteImport } from './routes/api/public/
 import { Route as ApiPublicRefreshCryptoRouteImport } from './routes/api/public/refresh-crypto'
 import { Route as ApiPublicRefreshInvestRouteImport } from './routes/api/public/refresh-invest'
 import { Route as ApiPublicRefreshPricesRouteImport } from './routes/api/public/refresh-prices'
+import { Route as PresaleSymbolIndexRouteImport } from './routes/presale.$symbol.index'
+import { Route as PresaleSymbolCampaignRouteImport } from './routes/presale.$symbol.$campaign'
 import { Route as ApiPublicPayZarinpalRouteImport } from './routes/api/public/pay/zarinpal'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
@@ -95,11 +98,6 @@ const InvestRoute = InvestRouteImport.update({
   path: '/invest',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PresaleRoute = PresaleRouteImport.update({
-  id: '/presale',
-  path: '/presale',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const RatesRoute = RatesRouteImport.update({
   id: '/rates',
   path: '/rates',
@@ -135,6 +133,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedMyPresaleRoute = AuthenticatedMyPresaleRouteImport.update({
+  id: '/my-presale',
+  path: '/my-presale',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedOrdersRoute = AuthenticatedOrdersRouteImport.update({
   id: '/orders',
   path: '/orders',
@@ -158,6 +161,11 @@ const AssistantThreadIdRoute = AssistantThreadIdRouteImport.update({
 const EcosystemPageRoute = EcosystemPageRouteImport.update({
   id: '/ecosystem/$page',
   path: '/ecosystem/$page',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PresaleIndexRoute = PresaleIndexRouteImport.update({
+  id: '/presale/',
+  path: '/presale/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShippingIdRoute = ShippingIdRouteImport.update({
@@ -205,6 +213,16 @@ const ApiPublicRefreshPricesRoute = ApiPublicRefreshPricesRouteImport.update({
   path: '/api/public/refresh-prices',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PresaleSymbolIndexRoute = PresaleSymbolIndexRouteImport.update({
+  id: '/presale/$symbol/',
+  path: '/presale/$symbol/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PresaleSymbolCampaignRoute = PresaleSymbolCampaignRouteImport.update({
+  id: '/presale/$symbol/$campaign',
+  path: '/presale/$symbol/$campaign',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicPayZarinpalRoute = ApiPublicPayZarinpalRouteImport.update({
   id: '/api/public/pay/zarinpal',
   path: '/api/public/pay/zarinpal',
@@ -237,7 +255,6 @@ export interface FileRoutesByFullPath {
   '/crypto-sell': typeof CryptoSellRoute
   '/gold': typeof GoldRoute
   '/invest': typeof InvestRoute
-  '/presale': typeof PresaleRoute
   '/rates': typeof RatesRoute
   '/roadmap': typeof RoadmapRoute
   '/rules': typeof RulesRoute
@@ -245,6 +262,7 @@ export interface FileRoutesByFullPath {
   '/whitepaper': typeof WhitepaperRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/my-presale': typeof AuthenticatedMyPresaleRoute
   '/orders': typeof AuthenticatedOrdersRoute
   '/support': typeof AuthenticatedSupportRoute
   '/api/coin-chat': typeof ApiCoinChatRoute
@@ -252,6 +270,7 @@ export interface FileRoutesByFullPath {
   '/ecosystem/$page': typeof EcosystemPageRoute
   '/shipping/$id': typeof ShippingIdRoute
   '/tokens/$symbol': typeof TokensSymbolRoute
+  '/presale/': typeof PresaleIndexRoute
   '/tokens/': typeof TokensIndexRoute
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/invoice/$id': typeof AuthenticatedInvoiceIdRoute
@@ -259,6 +278,8 @@ export interface FileRoutesByFullPath {
   '/api/public/refresh-crypto': typeof ApiPublicRefreshCryptoRoute
   '/api/public/refresh-invest': typeof ApiPublicRefreshInvestRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
+  '/presale/$symbol/$campaign': typeof PresaleSymbolCampaignRoute
+  '/presale/$symbol/': typeof PresaleSymbolIndexRoute
   '/api/public/pay/zarinpal': typeof ApiPublicPayZarinpalRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -274,7 +295,6 @@ export interface FileRoutesByTo {
   '/crypto-sell': typeof CryptoSellRoute
   '/gold': typeof GoldRoute
   '/invest': typeof InvestRoute
-  '/presale': typeof PresaleRoute
   '/rates': typeof RatesRoute
   '/roadmap': typeof RoadmapRoute
   '/rules': typeof RulesRoute
@@ -282,6 +302,7 @@ export interface FileRoutesByTo {
   '/whitepaper': typeof WhitepaperRoute
   '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/my-presale': typeof AuthenticatedMyPresaleRoute
   '/orders': typeof AuthenticatedOrdersRoute
   '/support': typeof AuthenticatedSupportRoute
   '/api/coin-chat': typeof ApiCoinChatRoute
@@ -289,6 +310,7 @@ export interface FileRoutesByTo {
   '/ecosystem/$page': typeof EcosystemPageRoute
   '/shipping/$id': typeof ShippingIdRoute
   '/tokens/$symbol': typeof TokensSymbolRoute
+  '/presale': typeof PresaleIndexRoute
   '/tokens': typeof TokensIndexRoute
   '/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/invoice/$id': typeof AuthenticatedInvoiceIdRoute
@@ -296,6 +318,8 @@ export interface FileRoutesByTo {
   '/api/public/refresh-crypto': typeof ApiPublicRefreshCryptoRoute
   '/api/public/refresh-invest': typeof ApiPublicRefreshInvestRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
+  '/presale/$symbol/$campaign': typeof PresaleSymbolCampaignRoute
+  '/presale/$symbol': typeof PresaleSymbolIndexRoute
   '/api/public/pay/zarinpal': typeof ApiPublicPayZarinpalRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -313,7 +337,6 @@ export interface FileRoutesById {
   '/crypto-sell': typeof CryptoSellRoute
   '/gold': typeof GoldRoute
   '/invest': typeof InvestRoute
-  '/presale': typeof PresaleRoute
   '/rates': typeof RatesRoute
   '/roadmap': typeof RoadmapRoute
   '/rules': typeof RulesRoute
@@ -321,6 +344,7 @@ export interface FileRoutesById {
   '/whitepaper': typeof WhitepaperRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/my-presale': typeof AuthenticatedMyPresaleRoute
   '/_authenticated/orders': typeof AuthenticatedOrdersRoute
   '/_authenticated/support': typeof AuthenticatedSupportRoute
   '/api/coin-chat': typeof ApiCoinChatRoute
@@ -328,6 +352,7 @@ export interface FileRoutesById {
   '/ecosystem/$page': typeof EcosystemPageRoute
   '/shipping/$id': typeof ShippingIdRoute
   '/tokens/$symbol': typeof TokensSymbolRoute
+  '/presale/': typeof PresaleIndexRoute
   '/tokens/': typeof TokensIndexRoute
   '/_authenticated/buy/$sku': typeof AuthenticatedBuySkuRoute
   '/_authenticated/invoice/$id': typeof AuthenticatedInvoiceIdRoute
@@ -335,6 +360,8 @@ export interface FileRoutesById {
   '/api/public/refresh-crypto': typeof ApiPublicRefreshCryptoRoute
   '/api/public/refresh-invest': typeof ApiPublicRefreshInvestRoute
   '/api/public/refresh-prices': typeof ApiPublicRefreshPricesRoute
+  '/presale/$symbol/$campaign': typeof PresaleSymbolCampaignRoute
+  '/presale/$symbol/': typeof PresaleSymbolIndexRoute
   '/api/public/pay/zarinpal': typeof ApiPublicPayZarinpalRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -352,7 +379,6 @@ export interface FileRouteTypes {
     | '/crypto-sell'
     | '/gold'
     | '/invest'
-    | '/presale'
     | '/rates'
     | '/roadmap'
     | '/rules'
@@ -360,6 +386,7 @@ export interface FileRouteTypes {
     | '/whitepaper'
     | '/account'
     | '/admin'
+    | '/my-presale'
     | '/orders'
     | '/support'
     | '/api/coin-chat'
@@ -367,6 +394,7 @@ export interface FileRouteTypes {
     | '/ecosystem/$page'
     | '/shipping/$id'
     | '/tokens/$symbol'
+    | '/presale/'
     | '/tokens/'
     | '/buy/$sku'
     | '/invoice/$id'
@@ -374,6 +402,8 @@ export interface FileRouteTypes {
     | '/api/public/refresh-crypto'
     | '/api/public/refresh-invest'
     | '/api/public/refresh-prices'
+    | '/presale/$symbol/$campaign'
+    | '/presale/$symbol/'
     | '/api/public/pay/zarinpal'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -389,7 +419,6 @@ export interface FileRouteTypes {
     | '/crypto-sell'
     | '/gold'
     | '/invest'
-    | '/presale'
     | '/rates'
     | '/roadmap'
     | '/rules'
@@ -397,6 +426,7 @@ export interface FileRouteTypes {
     | '/whitepaper'
     | '/account'
     | '/admin'
+    | '/my-presale'
     | '/orders'
     | '/support'
     | '/api/coin-chat'
@@ -404,6 +434,7 @@ export interface FileRouteTypes {
     | '/ecosystem/$page'
     | '/shipping/$id'
     | '/tokens/$symbol'
+    | '/presale'
     | '/tokens'
     | '/buy/$sku'
     | '/invoice/$id'
@@ -411,6 +442,8 @@ export interface FileRouteTypes {
     | '/api/public/refresh-crypto'
     | '/api/public/refresh-invest'
     | '/api/public/refresh-prices'
+    | '/presale/$symbol/$campaign'
+    | '/presale/$symbol'
     | '/api/public/pay/zarinpal'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -427,7 +460,6 @@ export interface FileRouteTypes {
     | '/crypto-sell'
     | '/gold'
     | '/invest'
-    | '/presale'
     | '/rates'
     | '/roadmap'
     | '/rules'
@@ -435,6 +467,7 @@ export interface FileRouteTypes {
     | '/whitepaper'
     | '/_authenticated/account'
     | '/_authenticated/admin'
+    | '/_authenticated/my-presale'
     | '/_authenticated/orders'
     | '/_authenticated/support'
     | '/api/coin-chat'
@@ -442,6 +475,7 @@ export interface FileRouteTypes {
     | '/ecosystem/$page'
     | '/shipping/$id'
     | '/tokens/$symbol'
+    | '/presale/'
     | '/tokens/'
     | '/_authenticated/buy/$sku'
     | '/_authenticated/invoice/$id'
@@ -449,6 +483,8 @@ export interface FileRouteTypes {
     | '/api/public/refresh-crypto'
     | '/api/public/refresh-invest'
     | '/api/public/refresh-prices'
+    | '/presale/$symbol/$campaign'
+    | '/presale/$symbol/'
     | '/api/public/pay/zarinpal'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -466,7 +502,6 @@ export interface RootRouteChildren {
   CryptoSellRoute: typeof CryptoSellRoute
   GoldRoute: typeof GoldRoute
   InvestRoute: typeof InvestRoute
-  PresaleRoute: typeof PresaleRoute
   RatesRoute: typeof RatesRoute
   RoadmapRoute: typeof RoadmapRoute
   RulesRoute: typeof RulesRoute
@@ -476,11 +511,14 @@ export interface RootRouteChildren {
   EcosystemPageRoute: typeof EcosystemPageRoute
   ShippingIdRoute: typeof ShippingIdRoute
   TokensSymbolRoute: typeof TokensSymbolRoute
+  PresaleIndexRoute: typeof PresaleIndexRoute
   TokensIndexRoute: typeof TokensIndexRoute
   ApiPublicDisplayQuotesRoute: typeof ApiPublicDisplayQuotesRoute
   ApiPublicRefreshCryptoRoute: typeof ApiPublicRefreshCryptoRoute
   ApiPublicRefreshInvestRoute: typeof ApiPublicRefreshInvestRoute
   ApiPublicRefreshPricesRoute: typeof ApiPublicRefreshPricesRoute
+  PresaleSymbolCampaignRoute: typeof PresaleSymbolCampaignRoute
+  PresaleSymbolIndexRoute: typeof PresaleSymbolIndexRoute
   ApiPublicPayZarinpalRoute: typeof ApiPublicPayZarinpalRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
@@ -559,13 +597,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InvestRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/presale': {
-      id: '/presale'
-      path: '/presale'
-      fullPath: '/presale'
-      preLoaderRoute: typeof PresaleRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/rates': {
       id: '/rates'
       path: '/rates'
@@ -615,6 +646,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/my-presale': {
+      id: '/_authenticated/my-presale'
+      path: '/my-presale'
+      fullPath: '/my-presale'
+      preLoaderRoute: typeof AuthenticatedMyPresaleRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/orders': {
       id: '/_authenticated/orders'
       path: '/orders'
@@ -648,6 +686,13 @@ declare module '@tanstack/react-router' {
       path: '/ecosystem/$page'
       fullPath: '/ecosystem/$page'
       preLoaderRoute: typeof EcosystemPageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/presale/': {
+      id: '/presale/'
+      path: '/presale'
+      fullPath: '/presale/'
+      preLoaderRoute: typeof PresaleIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shipping/$id': {
@@ -713,6 +758,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicRefreshPricesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/presale/$symbol/': {
+      id: '/presale/$symbol/'
+      path: '/presale/$symbol'
+      fullPath: '/presale/$symbol/'
+      preLoaderRoute: typeof PresaleSymbolIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/presale/$symbol/$campaign': {
+      id: '/presale/$symbol/$campaign'
+      path: '/presale/$symbol/$campaign'
+      fullPath: '/presale/$symbol/$campaign'
+      preLoaderRoute: typeof PresaleSymbolCampaignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/pay/zarinpal': {
       id: '/api/public/pay/zarinpal'
       path: '/api/public/pay/zarinpal'
@@ -747,6 +806,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedMyPresaleRoute: typeof AuthenticatedMyPresaleRoute
   AuthenticatedOrdersRoute: typeof AuthenticatedOrdersRoute
   AuthenticatedSupportRoute: typeof AuthenticatedSupportRoute
   AuthenticatedBuySkuRoute: typeof AuthenticatedBuySkuRoute
@@ -756,6 +816,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAccountRoute: AuthenticatedAccountRoute,
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedMyPresaleRoute: AuthenticatedMyPresaleRoute,
   AuthenticatedOrdersRoute: AuthenticatedOrdersRoute,
   AuthenticatedSupportRoute: AuthenticatedSupportRoute,
   AuthenticatedBuySkuRoute: AuthenticatedBuySkuRoute,
@@ -788,7 +849,6 @@ const rootRouteChildren: RootRouteChildren = {
   CryptoSellRoute: CryptoSellRoute,
   GoldRoute: GoldRoute,
   InvestRoute: InvestRoute,
-  PresaleRoute: PresaleRoute,
   RatesRoute: RatesRoute,
   RoadmapRoute: RoadmapRoute,
   RulesRoute: RulesRoute,
@@ -798,11 +858,14 @@ const rootRouteChildren: RootRouteChildren = {
   EcosystemPageRoute: EcosystemPageRoute,
   ShippingIdRoute: ShippingIdRoute,
   TokensSymbolRoute: TokensSymbolRoute,
+  PresaleIndexRoute: PresaleIndexRoute,
   TokensIndexRoute: TokensIndexRoute,
   ApiPublicDisplayQuotesRoute: ApiPublicDisplayQuotesRoute,
   ApiPublicRefreshCryptoRoute: ApiPublicRefreshCryptoRoute,
   ApiPublicRefreshInvestRoute: ApiPublicRefreshInvestRoute,
   ApiPublicRefreshPricesRoute: ApiPublicRefreshPricesRoute,
+  PresaleSymbolCampaignRoute: PresaleSymbolCampaignRoute,
+  PresaleSymbolIndexRoute: PresaleSymbolIndexRoute,
   ApiPublicPayZarinpalRoute: ApiPublicPayZarinpalRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,

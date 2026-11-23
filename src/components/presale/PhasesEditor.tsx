@@ -15,7 +15,7 @@ import {
   adminActions, adminPaymentMethodsQuery, datesEditable, formatAmount, fromLocalInput, methodMatchesCurrency, methodsEditable, phaseStatsQuery,
   phasesAdminQuery, termsEditable, toLocalInput, vestingQuery, type Campaign, type Phase,
 } from "@/lib/presale";
-import { ConfirmAction, Field, StatusBadge, optPositive, sel, usePresaleRun } from "./shared";
+import { ConfirmAction, Field, StatusBadge, noteArg, optPositive, sel, useKycLevels, usePresaleRun } from "./shared";
 
 type PhaseRow = Phase & { presale_phase_payment_methods: { method_id: string }[] };
 
@@ -51,7 +51,7 @@ function PhaseItem({ p, campaign, first, last, open, toggle }: { p: PhaseRow; ca
   const { data: stats } = useQuery(phaseStatsQuery);
   const s = stats?.get(p.id);
   const sold = Number(s?.sold ?? 0), reserved = Number(s?.reserved ?? 0), alloc = Number(p.allocation ?? 0);
-  const setStatus = (status: string) => (note: string) => run(() => supabase.rpc("presale_set_status", { _target: "phase", _id: p.id, _status: status, _note: note || undefined }));
+  const setStatus = (status: string) => (note: string) => run(() => supabase.rpc("presale_set_status", { _target: "phase", _id: p.id, _status: status, ...noteArg(note) }));
   return (
     <li className="rounded-lg border border-border">
       <div className="flex flex-wrap items-center gap-2 p-3">
@@ -100,6 +100,7 @@ function PhaseForm({ p, campaign }: { p: PhaseRow; campaign: Campaign }) {
   const { t } = useI18n();
   const run = usePresaleRun();
   const { data: vesting = [] } = useQuery(vestingQuery);
+  const levels = useKycLevels();
   const init = () => ({
     name_fa: p.name_fa, name_en: p.name_en, description_fa: p.description_fa ?? "", description_en: p.description_en ?? "",
     price: p.price_per_token?.toString() ?? "", allocation: p.allocation?.toString() ?? "", min: p.min_purchase?.toString() ?? "",
@@ -146,7 +147,7 @@ function PhaseForm({ p, campaign }: { p: PhaseRow; campaign: Campaign }) {
         <Field label={t("slEndsAt")} htmlFor={id("e")}><Input id={id("e")} type="datetime-local" disabled={datesLocked} value={d.ends_at} onChange={set("ends_at")} /></Field>
         <Field label={t("slPhaseKyc")} htmlFor={id("kyc")} hint={t("slPhaseKycHint")}>
           <select id={id("kyc")} className={`${sel} w-full`} disabled={locked} value={d.min_kyc_level} onChange={set("min_kyc_level")}>
-            <option value="">{t("slInherit")}</option>{[0, 1, 2, 3].map((l) => <option key={l} value={l}>{l}</option>)}
+            <option value="">{t("slInherit")}</option>{levels.map((l) => <option key={l.level} value={l.level}>{l.level} · {l.name_en}</option>)}
           </select>
         </Field>
         <Field label={t("slVestingSchedule")} htmlFor={id("v")}>

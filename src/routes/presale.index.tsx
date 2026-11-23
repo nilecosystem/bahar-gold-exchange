@@ -9,8 +9,9 @@ import { TokenArt, TokenFacts, useFeaturedToken } from "@/components/NileToken";
 import { RoadmapTimeline, WaitlistPanel } from "@/components/TokenCards";
 import { roadmapQuery } from "@/lib/tokens";
 import { landingSettingsQuery, pick, useLandingItems, useSectionOrder } from "@/lib/landing";
+import { CampaignCards } from "@/components/presale/CampaignCards";
 
-export const Route = createFileRoute("/presale")({
+export const Route = createFileRoute("/presale/")({
   head: () => ({
     meta: [
       { title: "NILE Token Presale — Coming Soon | NILE Ecosystem" },
@@ -31,7 +32,7 @@ const H = ({ children, id }: { children: React.ReactNode; id?: string }) => <h2 
 function Presale() {
   const order = useSectionOrder("presale");
   const blocks: Record<string, () => React.ReactNode> = {
-    hero: () => <Hero />, token: () => <TokenBlock />, info: () => <Info />, waitlist: () => <Waitlist />, distribution: () => <Distribution />, roadmap: () => <Roadmap />,
+    hero: () => <Hero />, campaigns: () => <Campaigns />, token: () => <TokenBlock />, info: () => <Info />, waitlist: () => <Waitlist />, distribution: () => <Distribution />, roadmap: () => <Roadmap />,
     faq: () => <Faq />, referral: () => <Program kind="referral" />, promo: () => <Program kind="promo" />, levels: () => <Levels />, terms: () => <Terms />,
   };
   return <main>{order.map((k) => <div key={k}>{blocks[k]?.()}</div>)}</main>;
@@ -68,6 +69,11 @@ function Hero() {
       </div>
     </section>
   );
+}
+
+function Campaigns() {
+  const { t } = useI18n();
+  return <section className={sec}><div className={wrap}><H id="campaigns">{t("slPublicCampaigns")}</H><p className="mt-2 text-muted-foreground">{t("slPublicCampaignsSub")}</p><div className="mt-6"><CampaignCards /></div></div></section>;
 }
 
 function TokenBlock() {

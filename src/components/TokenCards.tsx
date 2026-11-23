@@ -32,7 +32,7 @@ export function TokenStatusBadge({ status }: { status: string }) {
 }
 
 /** Glass facts card driven by the token registry. Unknown values read "Not configured", never invented. */
-export function TokenFactsCard({ token }: { token: PublicToken }) {
+export function TokenFactsCard({ token, presale }: { token: PublicToken; presale?: React.ReactNode }) {
   const { t, lang } = useI18n();
   const contract = contractView(token);
   const net = networkLabel(token.network, token.standard);
@@ -42,7 +42,7 @@ export function TokenFactsCard({ token }: { token: PublicToken }) {
     { icon: Layers, label: t("tkMaxSupply"), value: token.max_supply != null ? <span dir="ltr">{formatSupply(token.max_supply, lang)} {token.symbol}</span> : t("tkNotConfigured") },
     { icon: Box, label: t("tkNetwork"), value: net ? <span dir="ltr">{net}</span> : t("tkNotConfigured") },
     { icon: Hash, label: t("tkDecimals"), value: <span dir="ltr">{token.decimals}</span> },
-    { icon: Rocket, label: t("tkPresale"), value: t("tkComingSoon") },
+    { icon: Rocket, label: t("tkPresale"), value: presale ?? t("tkComingSoon") },
   ];
   return (
     <dl className="glass grid gap-x-6 gap-y-5 rounded-2xl border border-emerald/40 p-5 shadow-emerald sm:grid-cols-2 md:p-6">

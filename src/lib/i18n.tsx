@@ -1,9 +1,11 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { presaleDict } from "@/lib/i18n-presale";
 
 export type Lang = "fa" | "en";
 
 const dict = {
+  ...presaleDict,
   documentLinks: { fa: "اسناد و لینک‌های انتشار", en: "Documents & publication links" },
   documentPublish: { fa: "انتشار برای مشتریان", en: "Publish for customers" },
   documentDraft: { fa: "منتشرنشده", en: "Unpublished" },
@@ -899,6 +901,7 @@ const dict = {
   copy: { fa: "کپی", en: "Copy" },
   copied: { fa: "کپی شد", en: "Copied" },
   lnS_waitlist: { fa: "لیست انتظار", en: "Waitlist" },
+  lnS_campaigns: { fa: "کمپین‌های فروش توکن", en: "Token sale campaigns" },
   tpTab: { fa: "صفحات توکن", en: "Token pages" },
   tpIntro: { fa: "نقشهٔ راه، اسناد و لیست انتظار صفحات توکن را از اینجا مدیریت کنید. هر توکنی که در «کنترل راه‌اندازی» اضافه شود، بدون کدنویسی صفحهٔ خودش را می‌گیرد.", en: "Manage roadmaps, documents and the waitlist for token pages here. Any token added under Launch control gets its own page without code changes." },
   tpScope: { fa: "برای:", en: "For:" },

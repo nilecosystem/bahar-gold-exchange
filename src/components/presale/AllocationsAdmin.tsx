@@ -7,11 +7,11 @@ import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { formatDate, useI18n, type DictKey } from "@/lib/i18n";
 import { launchControlsQuery } from "@/lib/launch";
-import { allocationsAdminQuery, downloadCsv, formatAmount, profilesMapQuery } from "@/lib/presale";
-import { ConfirmAction, Field, StatusBadge, card, sel, usePresaleRun } from "./shared";
+import { allocationsAdminQuery, downloadCsv, formatAmount, profilesMapQuery, type AdminAllocationRow } from "@/lib/presale";
+import { ConfirmAction, Field, StatusBadge, card, noteArg, sel, usePresaleRun } from "./shared";
 
 const ALLOC_STATUSES = ["pending_approval", "approved", "on_hold", "scheduled", "partially_distributed", "distributed", "cancelled"] as const;
-type AllocRow = Awaited<ReturnType<typeof allocationsAdminQuery.queryFn>>[number];
+type AllocRow = AdminAllocationRow;
 
 export function AllocationsAdmin() {
   const { t, lang } = useI18n();
@@ -73,7 +73,7 @@ function AllocationDetail({ a }: { a: AllocRow }) {
       {a.note && <p className="text-xs">{a.note}</p>}
       <div className="flex flex-wrap gap-2">
         {(a.status === "pending_approval" || a.status === "on_hold") && (
-          <ConfirmAction withNote title={t("slApproveAllocation")} description={t("slApproveAllocationHint")} onConfirm={(n) => run(() => supabase.rpc("presale_decide_allocation", { _id: a.id, _approve: true, _note: n || undefined }))}
+          <ConfirmAction withNote title={t("slApproveAllocation")} description={t("slApproveAllocationHint")} onConfirm={(n) => run(() => supabase.rpc("presale_decide_allocation", { _id: a.id, _approve: true, ...noteArg(n) }))}
             trigger={<Button size="sm" variant="gold">{t("slApproveAllocation")}</Button>} />
         )}
         {a.status === "pending_approval" && (

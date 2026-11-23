@@ -103,7 +103,7 @@ export function subDecimal(a: string, b: string) {
 
 export type QtyProblem = "invalid" | "decimals" | "min" | "max" | "remaining" | null;
 /** Client-side mirror of the order checks so customers see problems before submitting. */
-export function qtyProblem(qty: string, o: { decimals: number; min?: number | null; max?: number | null; remaining?: string | null }): QtyProblem {
+export function qtyProblem(qty: string, o: { decimals: number; min?: number | null | undefined; max?: number | null | undefined; remaining?: string | null | undefined }): QtyProblem {
   if (!isDecimal(qty) || cmpDecimal(qty, "0") <= 0) return "invalid";
   if (decimalPlaces(qty) > o.decimals) return "decimals";
   if (o.min != null && cmpDecimal(qty, toDecString(o.min)) < 0) return "min";
@@ -288,26 +288,25 @@ export const approvalsQuery = queryOptions({
     return data ?? [];
   },
 });
-export const ordersAdminQuery = queryOptions({
-  queryKey: ["presale", "admin", "orders"],
-  queryFn: async () => {
+async function fetchAdminOrders() {
     const { data, error } = await supabase.from("presale_orders")
       .select("*, presale_campaigns(title_fa,title_en,slug), presale_phases(name_fa,name_en,phase_no), tokens(symbol,decimals), payment_methods(name_fa,name_en,network,asset), presale_payment_verifications(*), presale_allocations(id,status)")
       .order("created_at", { ascending: false }).limit(1000);
     if (error) throw error;
     return data ?? [];
-  },
-});
-export const allocationsAdminQuery = queryOptions({
-  queryKey: ["presale", "admin", "allocations"],
-  queryFn: async () => {
+}
+export type AdminOrderRow = Awaited<ReturnType<typeof fetchAdminOrders>>[number];
+export const ordersAdminQuery = queryOptions({ queryKey: ["presale", "admin", "orders"], queryFn: fetchAdminOrders });
+
+async function fetchAdminAllocations() {
     const { data, error } = await supabase.from("presale_allocations")
       .select("*, presale_orders(order_no), tokens(symbol,contract_status,network), presale_campaigns(title_fa,title_en), presale_phases(name_fa,name_en,phase_no), vesting_schedules(name_fa,name_en), presale_distribution_schedules(*, presale_distribution_records(*))")
       .order("created_at", { ascending: false }).limit(1000);
     if (error) throw error;
     return data ?? [];
-  },
-});
+}
+export type AdminAllocationRow = Awaited<ReturnType<typeof fetchAdminAllocations>>[number];
+export const allocationsAdminQuery = queryOptions({ queryKey: ["presale", "admin", "allocations"], queryFn: fetchAdminAllocations });
 export const vestingQuery = queryOptions({
   queryKey: ["presale", "admin", "vesting"],
   queryFn: async () => {

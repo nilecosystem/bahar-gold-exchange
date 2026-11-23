@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { formatDate, useI18n } from "@/lib/i18n";
 import { approvalsQuery, presaleSettingsQuery, profilesMapQuery } from "@/lib/presale";
-import { ConfirmAction, StatusBadge, card, usePresaleRun } from "./shared";
+import { ConfirmAction, StatusBadge, card, noteArg, usePresaleRun } from "./shared";
 
 export function ApprovalsAdmin() {
   const { t, lang } = useI18n();
@@ -13,7 +13,7 @@ export function ApprovalsAdmin() {
   const { data: users } = useQuery(profilesMapQuery);
   const { data: settings } = useQuery(presaleSettingsQuery);
   const who = (id: string | null) => (id && users?.get(id)?.email) || "—";
-  const decide = (id: string, approve: boolean) => (note: string) => run(() => supabase.rpc("presale_decide_approval", { _id: id, _approve: approve, _note: note || undefined }));
+  const decide = (id: string, approve: boolean) => (note: string) => run(() => supabase.rpc("presale_decide_approval", { _id: id, _approve: approve, ...noteArg(note) }));
   const pending = rows.filter((r) => r.decision === "pending"), done = rows.filter((r) => r.decision !== "pending");
   const label = (r: (typeof rows)[number]) => {
     const c = r.presale_campaigns, p = r.presale_phases;

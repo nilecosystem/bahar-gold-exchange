@@ -64,3 +64,7 @@ use the editor.
 - Token pages read only `tokens` + `roadmap_items`/`token_documents` (null token_id = platform), so new tokens need no code; first visible token is featured.
 - `token_waitlist` is interest-only, separate from eligibility; `geo_rules.sale_enabled` is DB-guarded (Allowed + legal reference), check it server-side.
 - Admin file uploads (documents, whitepapers, token/site logos) go to the private `site-files` bucket via `uploadSiteFile`, with admin-only storage policies and long-lived signed links stored on the row, because public buckets are blocked in this workspace.
+- Token sales live in presale_* tables (campaigns → phases → orders → verifications → allocations → distribution schedules/records, plus vesting_schedules and presale_approvals); status changes, approvals, orders, payment verification and distribution go only through PRESALE_* definer RPCs and guard triggers, because price, caps, supply, KYC, country legal approval and the launch switch must be enforced in PostgreSQL.
+- Public presale pages read only presale_public_list()/presale_public_campaign() and customers read presale_my_orders(); presale tables are admin-only RLS so admin notes and unpublished data never leak.
+- Sandbox (test) campaigns are immutable test-only: never public, admin-only orders, excluded from supply caps and never distributable, so QA never touches real sale data.
+- Token-sale UI strings live in src/lib/i18n-presale.ts (spread into the i18n dict) to keep i18n.tsx manageable; every key still needs fa + en.

@@ -4,7 +4,7 @@
 - [x] Phase 2: Site, homepage and token pages (token directory, token pages, roadmap, whitepaper, waitlist, country legal gating) — waiting for owner review before Phase 3
 - [x] Add Americas (North, Central, South, Caribbean) as a fourth waitlist region
 - [x] Admin uploads for whitepaper/documents, footer document links, token logos, token art and site logo; site text editor lists every text with search and edited-only filter
-- [ ] Phase 3: Multi-token presale engine (sales stay off until legal checklist approved)
+- [x] Phase 3: Multi-token presale engine (sales stay off until legal checklist approved) — waiting for owner review before Phase 4
 - [ ] Phase 4: Airdrop, referral and rewards
 - [ ] Phase 5: NILE AI Control Center
 - [ ] Phase 6: Email and notifications

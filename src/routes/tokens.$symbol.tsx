@@ -4,7 +4,7 @@ import { ArrowRight, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import { pick } from "@/lib/landing";
-import { documentsQuery, publicTokensQuery, roadmapQuery, tokenQuery } from "@/lib/tokens";
+import { documentsQuery, publicTokensQuery, roadmapQuery, tokenQuery, tokenSlug } from "@/lib/tokens";
 import { DocumentList, RoadmapTimeline, TokenFactsCard, TokenImage, TokenStatusBadge, WaitlistPanel } from "@/components/TokenCards";
 
 export const Route = createFileRoute("/tokens/$symbol")({
@@ -59,6 +59,7 @@ function TokenPage() {
               <Button variant="gold" asChild><a href="#waitlist">{t("wlTitle")}</a></Button>
               <Button variant="outline" asChild><a href="#documents">{t("docTitle")}</a></Button>
               {featured && <Button variant="outline" asChild><Link to="/presale">{t("nhViewPresale")}</Link></Button>}
+              <Button variant="outline" asChild><Link to="/presale/$symbol" params={{ symbol: tokenSlug(token.symbol) }}>{t("slPublicCampaigns")}</Link></Button>
             </div>
           </div>
           <div className="order-1 flex justify-center md:order-2"><TokenImage token={token} featured={featured} className="animate-float w-56 drop-shadow-2xl md:w-80" /></div>

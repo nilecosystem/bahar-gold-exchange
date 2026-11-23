@@ -18,7 +18,7 @@ import {
   SALE_STATUSES, adminActions, campaignsAdminQuery, countriesAdminQuery, datesEditable, downloadCsv, faqsAdminQuery, fromLocalInput,
   isCurrency, isSlug, slugify, termsEditable, toLocalInput, type Campaign,
 } from "@/lib/presale";
-import { ConfirmAction, Field, StatusBadge, card, optPositive, sel, usePresaleRun } from "./shared";
+import { ConfirmAction, Field, StatusBadge, card, noteArg, optPositive, sel, useKycLevels, usePresaleRun } from "./shared";
 import { PhasesEditor } from "./PhasesEditor";
 
 type CampaignRow = Campaign & { tokens: { symbol: string; name: string } | null };
@@ -104,7 +104,7 @@ function NewCampaign({ onCreated }: { onCreated: (id: string) => void }) {
 function CampaignDetail({ c }: { c: CampaignRow }) {
   const { t } = useI18n();
   const run = usePresaleRun();
-  const setStatus = (status: string) => (note: string) => run(() => supabase.rpc("presale_set_status", { _target: "campaign", _id: c.id, _status: status, _note: note || undefined }));
+  const setStatus = (status: string) => (note: string) => run(() => supabase.rpc("presale_set_status", { _target: "campaign", _id: c.id, _status: status, ...noteArg(note) }));
   const symbol = c.tokens?.symbol ?? "";
   return (
     <div className="space-y-5 border-t border-border p-3">
@@ -134,7 +134,7 @@ function CampaignDetail({ c }: { c: CampaignRow }) {
 function CampaignForm({ c }: { c: CampaignRow }) {
   const { t } = useI18n();
   const run = usePresaleRun();
-  const { data: levels = [] } = useQuery({ queryKey: ["kyc_levels"], queryFn: async () => (await supabase.from("kyc_levels").select("level,name_fa,name_en").order("level")).data ?? [] });
+  const levels = useKycLevels();
   const init = () => ({
     title_fa: c.title_fa, title_en: c.title_en, slug: c.slug, summary_fa: c.summary_fa ?? "", summary_en: c.summary_en ?? "",
     description_fa: c.description_fa ?? "", description_en: c.description_en ?? "", terms_fa: c.terms_fa ?? "", terms_en: c.terms_en ?? "",
