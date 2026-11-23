@@ -74,6 +74,7 @@ function OrderCard({ o }: { o: MyPresaleOrder }) {
             const { error } = await supabase.rpc("presale_cancel_order", { _order: o.id });
             if (error) { toast.error(t(presaleErrorKey(error.message))); return false; }
             refresh();
+            return true;
           }} trigger={<Button size="sm" variant="ghost">{t("slCancelOrder")}</Button>} />
         </div>
       )}

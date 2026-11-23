@@ -52,10 +52,12 @@ export function CampaignsAdmin() {
           {list.map((c) => (
             <li key={c.id} className="rounded-lg border border-border">
               <div className="flex flex-wrap items-center gap-2 p-3">
-                <button type="button" className="flex min-w-0 flex-1 items-center gap-2 text-start" onClick={() => setOpen(open === c.id ? null : c.id)} aria-expanded={open === c.id}>
+                <button type="button" className="flex min-w-0 flex-1 basis-full items-center gap-2 text-start sm:basis-auto" onClick={() => setOpen(open === c.id ? null : c.id)} aria-expanded={open === c.id}>
                   {open === c.id ? <ChevronUp className="size-4 shrink-0" /> : <ChevronDown className="size-4 shrink-0" />}
-                  <span className="truncate font-semibold">{lang === "fa" ? c.title_fa || c.title_en : c.title_en}</span>
-                  <span dir="ltr" className="font-mono text-xs text-muted-foreground">{c.tokens?.symbol}/{c.slug}</span>
+                  <span className="flex min-w-0 flex-col">
+                    <span className="truncate font-semibold">{lang === "fa" ? c.title_fa || c.title_en : c.title_en}</span>
+                    <span dir="ltr" className="truncate font-mono text-xs text-muted-foreground">{c.tokens?.symbol}/{c.slug}</span>
+                  </span>
                 </button>
                 {c.sandbox && <Badge variant="secondary"><FlaskConical className="size-3" />{t("slSandbox")}</Badge>}
                 {c.visible && <Badge variant="outline">{t("slPublished")}</Badge>}
