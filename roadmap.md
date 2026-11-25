@@ -162,3 +162,11 @@
 - [ ] Owner (2026-11-23): nothing in test mode, everything live — crypto live; PayPal live waits for a live PayPal connection from the owner
 - [x] PayPal webhook activation panel (2026-11-23); test-mode webhook active on the preview address and verified with a PayPal sample event
 - [ ] Activate PayPal webhook for www.nileecosystem.com after publishing; live webhook waits for a live PayPal connection
+
+## Payments split (2026-11-25)
+- [ ] Admin payments grouped: Iran (toman), international, crypto
+- [ ] Iran card-to-card: receipt upload + admin verify
+- [ ] International bank transfer: receipt upload + admin verify
+- [ ] Enabled methods apply to all plans (shop, investments, presale)
+- [ ] Gift cards: no KYC required before payment
+- [ ] Ad budget = 50% of sales (no fixed daily budget)
