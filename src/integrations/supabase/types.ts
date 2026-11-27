@@ -628,6 +628,7 @@ export type Database = {
           contact: string | null
           created_at: string
           deposit_amount: number | null
+          deposit_receipt_path: string | null
           deposit_reference: string | null
           deposit_submitted_at: string | null
           execution_reference: string | null
@@ -649,6 +650,7 @@ export type Database = {
           contact?: string | null
           created_at?: string
           deposit_amount?: number | null
+          deposit_receipt_path?: string | null
           deposit_reference?: string | null
           deposit_submitted_at?: string | null
           execution_reference?: string | null
@@ -670,6 +672,7 @@ export type Database = {
           contact?: string | null
           created_at?: string
           deposit_amount?: number | null
+          deposit_receipt_path?: string | null
           deposit_reference?: string | null
           deposit_submitted_at?: string | null
           execution_reference?: string | null
@@ -1221,6 +1224,7 @@ export type Database = {
       payment_methods: {
         Row: {
           asset: string | null
+          bank_details: string | null
           coming_soon: boolean
           confirmations_required: number | null
           currency: string
@@ -1245,13 +1249,16 @@ export type Database = {
           provider_id: string | null
           recipient_card: string | null
           recipient_name: string | null
+          region: string
           requires_license: boolean
+          scopes: string[]
           sort: number
           visible: boolean
           wallet_address: string | null
         }
         Insert: {
           asset?: string | null
+          bank_details?: string | null
           coming_soon?: boolean
           confirmations_required?: number | null
           currency?: string
@@ -1276,13 +1283,16 @@ export type Database = {
           provider_id?: string | null
           recipient_card?: string | null
           recipient_name?: string | null
+          region?: string
           requires_license?: boolean
+          scopes?: string[]
           sort?: number
           visible?: boolean
           wallet_address?: string | null
         }
         Update: {
           asset?: string | null
+          bank_details?: string | null
           coming_soon?: boolean
           confirmations_required?: number | null
           currency?: string
@@ -1307,7 +1317,9 @@ export type Database = {
           provider_id?: string | null
           recipient_card?: string | null
           recipient_name?: string | null
+          region?: string
           requires_license?: boolean
+          scopes?: string[]
           sort?: number
           visible?: boolean
           wallet_address?: string | null
@@ -1416,9 +1428,13 @@ export type Database = {
           network: string | null
           order_id: string
           pay_to_address: string | null
+          pay_to_details: string | null
           provider_id: string
           provider_ref: string | null
           quote_rate_usd: number | null
+          receipt_path: string | null
+          receipt_reference: string | null
+          receipt_submitted_at: string | null
           received_amount: number | null
           reference: string
           status: Database["public"]["Enums"]["payment_status"]
@@ -1452,9 +1468,13 @@ export type Database = {
           network?: string | null
           order_id: string
           pay_to_address?: string | null
+          pay_to_details?: string | null
           provider_id: string
           provider_ref?: string | null
           quote_rate_usd?: number | null
+          receipt_path?: string | null
+          receipt_reference?: string | null
+          receipt_submitted_at?: string | null
           received_amount?: number | null
           reference?: string
           status?: Database["public"]["Enums"]["payment_status"]
@@ -1488,9 +1508,13 @@ export type Database = {
           network?: string | null
           order_id?: string
           pay_to_address?: string | null
+          pay_to_details?: string | null
           provider_id?: string
           provider_ref?: string | null
           quote_rate_usd?: number | null
+          receipt_path?: string | null
+          receipt_reference?: string | null
+          receipt_submitted_at?: string | null
           received_amount?: number | null
           reference?: string
           status?: Database["public"]["Enums"]["payment_status"]
@@ -2856,6 +2880,10 @@ export type Database = {
         Returns: undefined
       }
       admin_token_contract: { Args: never; Returns: string }
+      attach_invest_receipt: {
+        Args: { _id: string; _path: string }
+        Returns: undefined
+      }
       checkout_methods: {
         Args: { _sku: string }
         Returns: {
@@ -2876,6 +2904,7 @@ export type Database = {
           name_en: string
           name_fa: string
           network: string
+          region: string
           sort: number
         }[]
       }
@@ -2913,6 +2942,7 @@ export type Database = {
         Returns: boolean
       }
       issue_invoice: { Args: { _order: string }; Returns: string }
+      kyc_exempt_sku: { Args: { _sku: string }; Returns: boolean }
       launch_ready: { Args: never; Returns: boolean }
       mark_digital_delivered: { Args: { _order: string }; Returns: boolean }
       payment_admin_set_status: {
@@ -2930,6 +2960,10 @@ export type Database = {
           _payment: string
           _received: number
         }
+        Returns: undefined
+      }
+      payment_admin_verify_receipt: {
+        Args: { _note?: string; _payment: string; _received: number }
         Returns: undefined
       }
       payment_cancel_mine: { Args: { _payment: string }; Returns: undefined }
@@ -2958,6 +2992,10 @@ export type Database = {
           _provider_ref: string
           _status: Database["public"]["Enums"]["payment_status"]
         }
+        Returns: undefined
+      }
+      payment_submit_receipt: {
+        Args: { _path: string; _payment: string; _reference: string }
         Returns: undefined
       }
       payment_submit_txid: {

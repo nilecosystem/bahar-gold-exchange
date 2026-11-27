@@ -337,6 +337,13 @@
       "when": 1795403205915,
       "tag": "0047_orders_paid_requires_verified_payment",
       "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1795801851301,
+      "tag": "0048_payment_regions_and_receipts",
+      "breakpoints": true
     }
   ]
 }
