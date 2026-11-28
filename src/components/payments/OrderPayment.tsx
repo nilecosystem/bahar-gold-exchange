@@ -11,6 +11,7 @@ import { beginPayment } from "@/lib/payments.functions";
 import { checkoutMethodsQuery, networksQuery, newPaymentKey, orderPaymentsQuery, type CheckoutMethod, type PaymentRow } from "@/lib/payments/client";
 import { formatCryptoAmount, isOpenStatus, normalizeTxid } from "@/lib/payments/rules";
 import { PaymentStatusBadge } from "./PaymentStatusBadge";
+import { ReceiptUpload } from "./ReceiptUpload";
 
 type Order = { id: string; sku: string; status: string; payment_method: string | null; reference: string | null; amount_usd: number | null };
 
@@ -82,7 +83,10 @@ function MethodPicker({ methods, value, onChange, busy, onStart }: { methods: Ch
       <Label htmlFor="pay-method">{t("payChoose")}</Label>
       <select id="pay-method" className="w-full rounded-md border border-input bg-background p-2 text-sm" value={value} onChange={(e) => onChange(e.target.value)}>
         <option value="">—</option>
-        {methods.map((m) => <option key={m.id} value={m.id}>{lang === "fa" ? m.name_fa : m.name_en}</option>)}
+        {(["iran", "international", "crypto"] as const).map((rg) => {
+          const list = methods.filter((m) => (m.region ?? "international") === rg);
+          return list.length ? <optgroup key={rg} label={t(`rg_${rg}`)}>{list.map((m) => <option key={m.id} value={m.id}>{lang === "fa" ? m.name_fa : m.name_en}</option>)}</optgroup> : null;
+        })}
       </select>
       {chosen && !chosen.is_live && <p className="rounded-md bg-muted p-2 text-xs">{t("payTestOnly")}</p>}
       <Button variant="gold" className="w-full" disabled={busy || !value} onClick={onStart}>
@@ -147,6 +151,21 @@ function OpenPayment({ payment: p, onChanged, onChangeMethod }: { payment: Payme
           </div>
         </div>
       )}
+      {p.adapter === "manual_receipt" && p.status === "awaiting_payment" && (
+        <div className="space-y-2 rounded-md border border-primary/30 bg-primary/5 p-3">
+          <p className="text-xs text-muted-foreground">{t("payTransferTo")}</p>
+          <p className="tabular text-lg font-bold" dir="ltr">{p.currency === "IRT" ? `${Number(p.amount_due).toLocaleString("en-US")} ${lang === "fa" ? "تومان" : "Toman"}` : `$${Number(p.amount_due).toFixed(2)}`}</p>
+          <p className="whitespace-pre-wrap break-all rounded bg-background p-2 font-mono text-xs" dir="ltr">{p.pay_to_details}
+            <button type="button" className="ms-2 text-primary underline" onClick={() => copy(p.pay_to_details ?? "")}>{t("copy")}</button></p>
+          {p.expires_at && <p className="text-xs text-muted-foreground">{t("payExpires")}: {formatDate(p.expires_at, lang)}</p>}
+          <ReceiptUpload id={p.id} onSubmit={async (path, ref) => {
+            const { error } = await supabase.rpc("payment_submit_receipt", { _payment: p.id, _path: path, _reference: ref });
+            if (error) throw error;
+            toast.success(t("receiptSent")); onChanged();
+          }} />
+        </div>
+      )}
+      {p.adapter === "manual_receipt" && p.status === "processing" && <p className="rounded-md bg-muted p-2 text-xs">{t("payReceiptReview")}{p.receipt_reference && <span className="mt-1 block font-mono" dir="ltr">{p.receipt_reference}</span>}</p>}
       {p.adapter === "crypto_manual" && p.status === "processing" && <p className="rounded-md bg-muted p-2 text-xs">{t("payUnderReview")}{p.txid && <span className="mt-1 block break-all font-mono" dir="ltr">{p.txid}</span>}</p>}
       {p.adapter === "paypal" && (p.status === "pending" || p.status === "processing") && <p className="rounded-md bg-muted p-2 text-xs">{t("payPending")}</p>}
 

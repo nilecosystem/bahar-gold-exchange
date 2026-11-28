@@ -13,6 +13,7 @@ import { PAYMENT_STATUSES, canTransition, explorerTxUrl, formatCryptoAmount, typ
 import { downloadCsv } from "@/lib/presale";
 import { pmCard } from "./PaymentManagement";
 import { PaymentStatusBadge } from "./PaymentStatusBadge";
+import { ReceiptLink } from "./ReceiptUpload";
 
 const sel = "rounded-md border border-input bg-background p-2 text-sm";
 type AdminPayment = PaymentRow & { user_id: string; provider_ref: string | null; capture_ref: string | null; received_amount: number | null; confirmations: number | null; verification_method: string | null; orders: { reference: string | null; sku: string; status: string } | null };
@@ -101,6 +102,13 @@ function PaymentDetail({ p }: { p: AdminPayment }) {
     setBusy(false);
     if (error) toast.error(errorText(error.message, t)); else { toast.success(t("pmSaved")); done(); }
   };
+  const verifyReceipt = async () => {
+    if (!window.confirm(t("pmVerifyConfirm"))) return;
+    setBusy(true);
+    const { error } = await supabase.rpc("payment_admin_verify_receipt", { _payment: p.id, _received: Number(received) });
+    setBusy(false);
+    if (error) toast.error(errorText(error.message, t)); else { toast.success(t("pmSaved")); done(); }
+  };
   const setStatus = async (to: "failed" | "cancelled" | "refunded") => {
     const reason = window.prompt(t("pmReasonPrompt"))?.trim();
     if (!reason) return;
@@ -125,6 +133,8 @@ function PaymentDetail({ p }: { p: AdminPayment }) {
         {row(t("payToAddress"), p.pay_to_address)}
         {row(t("payContract"), p.contract_address)}
         {row("TXID", p.txid)}
+        {row(t("payToAddress"), p.pay_to_details)}
+        {row(t("receiptRef"), p.receipt_reference)}
         {row("PayPal", p.provider_ref)}
         {row("Capture", p.capture_ref)}
         {row(t("pmReceived"), p.received_amount == null ? null : formatCryptoAmount(p.received_amount))}
@@ -133,6 +143,14 @@ function PaymentDetail({ p }: { p: AdminPayment }) {
       </div>
       {link && <a href={link} target="_blank" rel="noopener noreferrer" className="text-primary underline">Explorer ↗</a>}
 
+      {p.receipt_path && <ReceiptLink path={p.receipt_path} />}
+      {p.adapter === "manual_receipt" && p.status === "processing" && (
+        <div className="space-y-2 rounded-md border border-primary/30 bg-primary/5 p-2">
+          <p className="text-muted-foreground">{t("pmReceiptHelp")}</p>
+          <div className="space-y-1"><Label htmlFor={`rr-${p.id}`}>{t("pmReceived")} ({p.currency}) ≥ {formatCryptoAmount(p.amount_due)}</Label><Input id={`rr-${p.id}`} dir="ltr" type="number" step="any" min={0} value={received} onChange={(e) => setReceived(e.target.value)} /></div>
+          <Button size="sm" variant="gold" disabled={busy || !received} onClick={verifyReceipt}>{t("pmVerifyReceipt")}</Button>
+        </div>
+      )}
       {p.adapter === "crypto_manual" && p.status === "processing" && (
         <div className="space-y-2 rounded-md border border-primary/30 bg-primary/5 p-2">
           <p className="text-muted-foreground">{t("pmVerifyHelp")}</p>
