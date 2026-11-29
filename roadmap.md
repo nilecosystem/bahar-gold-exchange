@@ -164,9 +164,9 @@
 - [ ] Activate PayPal webhook for www.nileecosystem.com after publishing; live webhook waits for a live PayPal connection
 
 ## Payments split (2026-11-25)
-- [ ] Admin payments grouped: Iran (toman), international, crypto
-- [ ] Iran card-to-card: receipt upload + admin verify
-- [ ] International bank transfer: receipt upload + admin verify
-- [ ] Enabled methods apply to all plans (shop, investments, presale)
-- [ ] Gift cards: no KYC required before payment
-- [ ] Ad budget = 50% of sales (no fixed daily budget)
+- [x] Admin payments grouped: Iran (toman), international, crypto
+- [x] Iran card-to-card: receipt upload + admin verify
+- [x] International bank transfer: receipt upload + admin verify
+- [x] Enabled methods apply to shop + investments (presale still per-phase list, sales gated)
+- [x] Gift cards: no KYC required before payment
+- [x] Ad budget = 50% of sales (no fixed daily budget)

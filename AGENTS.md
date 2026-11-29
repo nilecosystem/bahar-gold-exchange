@@ -75,3 +75,5 @@ use the editor.
 - Redeem guides are `redeem-*` ecosystem pages referenced by products.redeem_guide (admin-editable, indexable).
 - Every route sets staticData.sitemap; /sitemap.xml adds ecosystem pages and visible tokens.
 - Payments: create_payment()/beginPayment start all payments; only definer RPCs change payment status; orders become paid only via a completed payment (orders_payment_guard), so nothing marks money received unverified.
+
+- Card/bank transfers use provider manual_receipt; only payment_admin_verify_receipt completes them (receipts are unverified claims). Methods have region + scopes; gift cards are KYC-exempt via kyc_exempt_sku().

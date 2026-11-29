@@ -1,3 +1,4 @@
+import { receiptFileError, uploadReceipt } from "@/lib/payments/receipts";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -93,20 +94,22 @@ function PlanCard({ p }: { p: Plan }) {
 function InvestmentInstructions({methodId}:{methodId:string|null}) {
  const {lang}=useI18n();const {data:m}=useQuery({queryKey:['invest-method',methodId],enabled:!!methodId,queryFn:async()=>{if(!methodId)return null;return (await supabase.from('payment_methods').select('*').eq('id',methodId).maybeSingle()).data;}});
  if(!m||!m.enabled||!m.invest_enabled)return null;
- return <div className="mt-2 text-muted-foreground"><p>{lang==='fa'?m.instructions_fa:m.instructions_en}</p><p className="break-all" dir="ltr">{m.wallet_address?`${m.asset} · ${m.network} · ${m.wallet_address}`:`${m.recipient_card??''} · ${m.recipient_name??''}`}</p></div>;
+ return <div className="mt-2 text-muted-foreground"><p>{lang==='fa'?m.instructions_fa:m.instructions_en}</p><p className="whitespace-pre-wrap break-all" dir="ltr">{m.wallet_address?`${m.asset} · ${m.network} · ${m.wallet_address}`:(m.kind==='bank_transfer'?(m.bank_details??''):`${m.recipient_card??''} · ${m.recipient_name??''}`)}</p></div>;
 }
 
 function InvestmentDeposit({ request: r }: { request: Database['public']['Tables']['invest_requests']['Row'] }) {
  const {t,lang}=useI18n(); const qc=useQueryClient();
- const [method,setMethod]=useState(r.payment_method_id??''); const [amount,setAmount]=useState(''); const [reference,setReference]=useState(''); const [busy,setBusy]=useState(false);
- const {data:methods=[]}=useQuery({queryKey:['customer-invest-methods'],queryFn:async()=>{const {data,error}=await supabase.from('payment_methods').select('*').eq('enabled',true).eq('invest_enabled',true).in('kind',['crypto','card']).order('sort');if(error)throw error;return data??[];}});
+ const [method,setMethod]=useState(r.payment_method_id??''); const [amount,setAmount]=useState(''); const [reference,setReference]=useState(''); const [file,setFile]=useState<File|null>(null); const [busy,setBusy]=useState(false);
+ const {data:methods=[]}=useQuery({queryKey:['customer-invest-methods'],queryFn:async()=>{const {data,error}=await supabase.from('payment_methods').select('*').eq('enabled',true).eq('invest_enabled',true).contains('scopes',['invest']).in('kind',['crypto','card','bank_transfer']).order('sort');if(error)throw error;return data??[];}});
  if(!canSubmitDeposit(r.status,r.payment_status))return null;
  const submit=async()=>{
    if(!Number.isFinite(Number(amount))||Number(amount)<=0||!reference.trim()||reference.length>200)return void toast.error(t('gwRequired'));
+   if(file){const bad=receiptFileError(file);if(bad)return void toast.error(t(bad));}
    setBusy(true);
    let res: { emailed: boolean } | undefined;
    try{res=await submitInvestDeposit({data:{id:r.id,method,amount:Number(amount),reference:reference.trim(),origin:window.location.origin}});}
    catch(e){setBusy(false);return void toast.error(e instanceof Error?e.message:String(e));}
+   if(file){try{const path=await uploadReceipt(file);const {error}=await supabase.rpc('attach_invest_receipt',{_id:r.id,_path:path});if(error)throw error;setFile(null);}catch(e){toast.error(e instanceof Error?e.message:String(e));}}
    setBusy(false);
    toast.success(t('depositPending'));if(res?.emailed)toast.success(t('depositEmailSent'));setReference('');qc.invalidateQueries({queryKey:['my-invest']});qc.invalidateQueries({queryKey:['adm-invest-req']});
  };
@@ -117,6 +120,7 @@ function InvestmentDeposit({ request: r }: { request: Database['public']['Tables
     {method!==r.payment_method_id&&<InvestmentInstructions methodId={method}/>}
     <label className="block space-y-1">{t('depositAmount')}<Input type="number" min="0" step="any" value={amount} onChange={e=>setAmount(e.target.value)}/></label>
     <label className="block space-y-1">{t('depositReference')}<Input dir="ltr" maxLength={200} value={reference} onChange={e=>setReference(e.target.value)}/></label>
+    <label className="block space-y-1">{t('receiptFile')}<Input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={e=>setFile(e.target.files?.[0]??null)}/></label>
     <Button disabled={busy||!method} onClick={submit}>{t('depositSubmit')}</Button>
    </>}
    {r.deposit_reference&&<p className="break-all text-xs" dir="ltr">{r.deposit_amount} · {r.deposit_reference}</p>}
