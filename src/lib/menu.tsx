@@ -17,15 +17,16 @@ export function MenuLink({ item, className, activeClassName }: { item: MenuItem;
   const router = useRouter();
   const path = useRouterState({ select: (s) => s.location.pathname });
   // Uploaded files (/api/public/file/…) are served by the server, so they open like external links.
+  const contact = /^(mailto|tel):/.test(item.href);
   const external = /^https?:\/\//.test(item.href) || item.href.startsWith("/api/");
-  const active = !external && (item.href === "/" ? path === "/" : path.startsWith(item.href));
+  const active = !external && !contact && (item.href === "/" ? path === "/" : path.startsWith(item.href));
   return (
     <a
       href={item.href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
       className={active && activeClassName ? activeClassName : className}
-      onClick={(e) => { if (!external && !e.metaKey && !e.ctrlKey) { e.preventDefault(); router.history.push(item.href); } }}
+      onClick={(e) => { if (!external && !contact && !e.metaKey && !e.ctrlKey) { e.preventDefault(); router.history.push(item.href); } }}
     >
       {lang === "fa" ? item.label_fa : item.label_en}
     </a>

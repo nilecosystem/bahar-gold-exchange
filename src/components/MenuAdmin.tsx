@@ -12,7 +12,7 @@ import type { DictKey } from "@/lib/i18n";
 import { FileUploadButton } from "@/components/FileUploadButton";
 const GROUPS: Record<string, DictKey> = { ecosystem: "ecoAbout", documents: "ecoDocuments", guides: "ecoGuides", products: "ecoProducts", channels: "ecoChannels", risk: "ecoRisk", legal: "ecoTerms" };
 
-const validHref = (h: string) => /^\/[\w\-/?=&.%]*$/.test(h) || /^https:\/\/[^\s]+$/.test(h);
+const validHref = (h: string) => /^\/[\w\-/?=&.%]*$/.test(h) || /^https:\/\/[^\s]+$/.test(h) || /^mailto:[^\s@]+@[^\s@]+$/.test(h) || /^tel:\+[0-9]{6,15}$/.test(h);
 
 export function MenuAdmin() {
   const { t, lang } = useI18n();
