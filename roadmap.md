@@ -1,7 +1,7 @@
 # Roadmap
 ## Owner request 2026-11-30 — phased delivery, review after each phase
 - [x] Phase 1 (Facebook/Instagram links pending from owner; WhatsApp @handles need wa.me links): Replace malformed footer contact paragraph with individually managed contacts; correct phone/emails/Telegram/X; preserve exact Facebook/Instagram; simplify contact/admin navigation.
-- [ ] Phase 2: Make investment payment setup clear and reuse shop's genuinely connected methods, retaining explicit investment opt-out and verified-deposit/execution safeguards; verify customer/admin flow.
+- [x] Phase 2: Make investment payment setup clear and reuse shop's genuinely connected methods, retaining explicit investment opt-out and verified-deposit/execution safeguards; verify customer/admin flow.
 - [ ] Phase 3: Main investment section, ten staking and ten token-pair liquidity plans with editable imagery; dedicated NILE software and discounted crypto-package shop sections; real product/plan specifications needed before sale.
 - [ ] Phase 4: Crypto buy/sell quote, receipt/hash submission, persistent awaiting-deposit notices, admin inbox and two evidence-backed confirmations; verified payout reference required for completion.
 - [ ] Phase 5: Lending section with finance imagery, three configurable plans, calculation, versioned contracts, collateral submission/review, real disbursement evidence and email; blocked on formula clarification, contracts, jurisdictional authorization and payout setup.

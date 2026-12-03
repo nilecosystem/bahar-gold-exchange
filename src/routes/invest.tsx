@@ -100,7 +100,7 @@ function InvestmentInstructions({methodId}:{methodId:string|null}) {
 function InvestmentDeposit({ request: r }: { request: Database['public']['Tables']['invest_requests']['Row'] }) {
  const {t,lang}=useI18n(); const qc=useQueryClient();
  const [method,setMethod]=useState(r.payment_method_id??''); const [amount,setAmount]=useState(''); const [reference,setReference]=useState(''); const [file,setFile]=useState<File|null>(null); const [busy,setBusy]=useState(false);
- const {data:methods=[]}=useQuery({queryKey:['customer-invest-methods'],queryFn:async()=>{const {data,error}=await supabase.from('payment_methods').select('*').eq('enabled',true).eq('invest_enabled',true).contains('scopes',['invest']).in('kind',['crypto','card','bank_transfer']).order('sort');if(error)throw error;return data??[];}});
+ const {data:methods=[]}=useQuery({queryKey:['customer-invest-methods'],queryFn:async()=>{const {data,error}=await supabase.rpc('invest_payment_methods');if(error)throw error;return data??[];}});
  if(!canSubmitDeposit(r.status,r.payment_status))return null;
  const submit=async()=>{
    if(!Number.isFinite(Number(amount))||Number(amount)<=0||!reference.trim()||reference.length>200)return void toast.error(t('gwRequired'));

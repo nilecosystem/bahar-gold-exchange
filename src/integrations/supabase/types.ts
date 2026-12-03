@@ -1284,8 +1284,9 @@ export type Database = {
           sort: number
           visible: boolean
           wallet_address: string | null
+          invest_method_usable: boolean | null
         }
-        ComputedFields: never
+        ComputedFields: "invest_method_usable"
         Insert: {
           asset?: string | null
           bank_details?: string | null
@@ -3001,6 +3002,58 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      invest_method_usable: {
+        Args: {
+          m: Omit<
+            Database["public"]["Tables"]["payment_methods"]["Row"],
+            Database["public"]["Tables"]["payment_methods"]["ComputedFields"]
+          >
+        }
+        Returns: boolean
+      }
+      invest_payment_methods: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          asset: string | null
+          bank_details: string | null
+          coming_soon: boolean
+          confirmations_required: number | null
+          currency: string
+          description_en: string | null
+          description_fa: string | null
+          enabled: boolean
+          expiry_minutes: number | null
+          fee_fixed_usd: number
+          fee_percent: number
+          id: string
+          instructions_en: string | null
+          instructions_fa: string | null
+          invest_enabled: boolean
+          kind: string
+          max_amount_usd: number | null
+          min_amount_usd: number | null
+          min_kyc_level: number
+          name_en: string
+          name_fa: string
+          network: string | null
+          provider: string | null
+          provider_id: string | null
+          recipient_card: string | null
+          recipient_name: string | null
+          region: string
+          requires_license: boolean
+          scopes: string[]
+          sort: number
+          visible: boolean
+          wallet_address: string | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "payment_methods"
+          isOneToOne: false
+          isSetofReturn: true
+        }
       }
       issue_invoice: { Args: { _order: string }; Returns: string }
       kyc_exempt_sku: { Args: { _sku: string }; Returns: boolean }

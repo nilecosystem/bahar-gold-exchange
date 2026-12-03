@@ -77,3 +77,4 @@ use the editor.
 - Payments: create_payment()/beginPayment start all payments; only definer RPCs change payment status; orders become paid only via a completed payment (orders_payment_guard), so nothing marks money received unverified.
 
 - Card/bank transfers use provider manual_receipt; only payment_admin_verify_receipt completes them (receipts are unverified claims). Methods have region + scopes; gift cards are KYC-exempt via kyc_exempt_sku().
+- Invest deposits use only invest_method_usable() methods (real destination required).
