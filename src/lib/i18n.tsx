@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { presaleDict } from "@/lib/i18n-presale";
 import { storeDict } from "@/lib/i18n-store";
 import { paymentDict } from "./i18n-payments";
+import { investTradeDict } from "./i18n-invest-trade";
 
 export type Lang = "fa" | "en";
 
@@ -10,6 +11,7 @@ const dict = {
   ...presaleDict,
   ...storeDict,
   ...paymentDict,
+  ...investTradeDict,
   documentLinks: { fa: "اسناد و لینک‌های انتشار", en: "Documents & publication links" },
   documentPublish: { fa: "انتشار برای مشتریان", en: "Publish for customers" },
   documentDraft: { fa: "منتشرنشده", en: "Unpublished" },
@@ -411,13 +413,13 @@ const dict = {
   cbSignIn: { fa: "برای ثبت سفارش ابتدا وارد حساب شوید.", en: "Please sign in to place an order." },
   cbAmount: { fa: "مبلغ خرید (دلار)", en: "Amount (USD)" },
   cbWallet: { fa: "آدرس کیف پول شما برای دریافت ارز", en: "Your wallet address to receive the coin" },
-  cbMethod: { fa: "درگاه پرداخت کریپتو", en: "Crypto payment method" },
-  cbNoMethods: { fa: "فعلاً درگاه کریپتوی فعالی وجود ندارد.", en: "No crypto payment method is enabled yet." },
+  cbMethod: { fa: "روش پرداخت", en: "Payment method" },
+  cbNoMethods: { fa: "فعلاً روش پرداخت قابل استفاده‌ای وجود ندارد.", en: "No usable payment method is available." },
   cbPlace: { fa: "ثبت سفارش و نمایش آدرس پرداخت", en: "Place order & show payment address" },
   cbPayTo: { fa: "این مبلغ را به آدرس زیر واریز کنید و کد تراکنش را وارد کنید:", en: "Send this amount to the address below, then enter the transaction hash:" },
   cbTx: { fa: "کد تراکنش (TX Hash)", en: "Transaction hash" },
   cbSendTx: { fa: "ثبت پرداخت", en: "Submit payment" },
-  cbTxSent: { fa: "پرداخت ثبت شد و پس از بررسی، ارز به کیف پول شما ارسال می‌شود.", en: "Payment submitted; the coin will be sent after review." },
+  cbTxSent: { fa: "مدرک پرداخت ثبت شد؛ دریافت وجه هنوز تأیید نشده است.", en: "Payment evidence submitted; funds are not yet verified." },
   cbReview: { fa: "پس از تأیید تراکنش توسط مدیر، ارز به کیف پول شما ارسال می‌شود.", en: "After admin verification the coin is sent to your wallet." },
   cbErr_kyc_required: { fa: "سطح احراز هویت شما برای این درگاه کافی نیست.", en: "Your KYC level is too low for this method." },
   cbErr_bad_wallet: { fa: "آدرس کیف پول معتبر نیست.", en: "Invalid wallet address." },
@@ -467,7 +469,7 @@ const dict = {
   csMine: { fa: "درخواست‌های فروش من", en: "My sell requests" },
   csDepositTo: { fa: "ارز را دقیقاً روی همین شبکه به این آدرس واریز کنید:", en: "Send the coin on this exact network to:" },
   csBankRef: { fa: "کد پیگیری واریز بانکی", en: "Bank transfer reference" },
-  csNote: { fa: "مبلغ تومانی بر اساس قیمت لحظهٔ ثبت درخواست محاسبه می‌شود و ممکن است پس از بررسی اصلاح شود.", en: "Payout is based on the price at request time and may be adjusted after review." },
+  csNote: { fa: "مبلغ تومانی در زمان ثبت درخواست قفل می‌شود؛ رسید یا هش شما تا بررسی مدیر تأیید پرداخت نیست.", en: "The toman payout is locked when you submit. A receipt or hash is not verified payment until administrator review." },
   csSt_requested: { fa: "در انتظار پذیرش", en: "Awaiting acceptance" },
   csSt_accepted: { fa: "پذیرفته شد — واریز کنید", en: "Accepted — please deposit" },
   csSt_deposited: { fa: "در حال بررسی هش", en: "Checking hash" },

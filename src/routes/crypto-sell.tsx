@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { useUser } from "@/lib/auth";
 import { formatMoney, useI18n } from "@/lib/i18n";
+import { CryptoTradeEvidence, PrivateTradeReceipt, TradeWaiting } from '@/components/CryptoTradeEvidence';
 
 export const Route = createFileRoute("/crypto-sell")({
   staticData: { sitemap: true },
@@ -78,17 +79,10 @@ function SellPage() {
   );
 }
 
-type Sell = { id: string; symbol: string; network: string; coin_qty: number; payout_toman: number; status: string; deposit_address: string | null; tx_hash: string | null; bank_ref: string | null; admin_note: string | null };
+type Sell = { id: string; symbol: string; network: string; coin_qty: number; payout_toman: number; status: string; deposit_address: string | null; tx_hash: string | null; bank_ref: string | null; admin_note: string | null; receipt_path: string | null };
 
 function SellRow({ s }: { s: Sell }) {
   const { t, lang } = useI18n();
-  const qc = useQueryClient();
-  const [tx, setTx] = useState("");
-  const send = async () => {
-    const { error } = await supabase.rpc("submit_sell_tx", { _id: s.id, _tx: tx });
-    if (error) return void toast.error(t(`csErr_${error.message}` as never) || error.message);
-    toast.success(t("cbTxSent")); qc.invalidateQueries({ queryKey: ["my-sells"] });
-  };
   return (
     <div className="rounded-lg border border-border bg-card p-3 text-sm">
       <div className="flex justify-between"><b dir="ltr">{s.coin_qty} {s.symbol} · {s.network}</b><span className="text-primary">{t(`csSt_${s.status}` as never)}</span></div>
@@ -98,11 +92,13 @@ function SellRow({ s }: { s: Sell }) {
           <p>{t("csDepositTo")}</p>
           <div className="mt-1 flex items-center gap-2"><code className="break-all text-xs" dir="ltr">{s.deposit_address}</code>
             <Button size="icon" variant="ghost" onClick={() => { navigator.clipboard.writeText(s.deposit_address ?? ""); toast.success(t("copied")); }}><Copy className="size-4" /></Button></div>
-          <Label htmlFor={`tx-${s.id}`} className="mt-3 block">{t("cbTx")}</Label>
-          <div className="mt-1 flex gap-2"><Input id={`tx-${s.id}`} dir="ltr" value={tx} onChange={(e) => setTx(e.target.value)} /><Button disabled={tx.trim().length < 10} onClick={send}>{t("cbSendTx")}</Button></div>
+          <TradeWaiting side="sell" status={s.status} />
+          <CryptoTradeEvidence side="sell" id={s.id} />
         </div>
       )}
       {s.tx_hash && <p className="mt-1 break-all text-xs text-muted-foreground" dir="ltr">TX: {s.tx_hash}</p>}
+      {s.status === 'deposited' && <p className="mt-2 text-muted-foreground" role="status">{t('tradeReview')}</p>}
+      <PrivateTradeReceipt path={s.receipt_path} />
       {s.bank_ref && <p className="mt-1 text-xs">{t("csBankRef")}: <span dir="ltr">{s.bank_ref}</span></p>}
       {s.admin_note && <p className="mt-1 text-xs text-muted-foreground">{s.admin_note}</p>}
     </div>

@@ -274,44 +274,77 @@ export type Database = {
       }
       crypto_orders: {
         Row: {
+          amount_due: number | null
           amount_usd: number
           coin_qty: number
+          completed_at: string | null
           created_at: string
           id: string
           method_id: string
+          pay_currency: string | null
+          pay_to_details: string | null
+          payout_reference: string | null
           price_usd: number
+          receipt_path: string | null
+          receipt_reference: string | null
           receive_wallet: string
           status: string
           symbol: string
           tx_hash: string | null
           user_id: string
+          verification_reference: string | null
+          verified_amount: number | null
+          verified_at: string | null
+          verified_by: string | null
         }
         ComputedFields: never
         Insert: {
+          amount_due?: number | null
           amount_usd: number
           coin_qty: number
+          completed_at?: string | null
           created_at?: string
           id?: string
           method_id: string
+          pay_currency?: string | null
+          pay_to_details?: string | null
+          payout_reference?: string | null
           price_usd: number
+          receipt_path?: string | null
+          receipt_reference?: string | null
           receive_wallet: string
           status?: string
           symbol: string
           tx_hash?: string | null
           user_id: string
+          verification_reference?: string | null
+          verified_amount?: number | null
+          verified_at?: string | null
+          verified_by?: string | null
         }
         Update: {
+          amount_due?: number | null
           amount_usd?: number
           coin_qty?: number
+          completed_at?: string | null
           created_at?: string
           id?: string
           method_id?: string
+          pay_currency?: string | null
+          pay_to_details?: string | null
+          payout_reference?: string | null
           price_usd?: number
+          receipt_path?: string | null
+          receipt_reference?: string | null
           receive_wallet?: string
           status?: string
           symbol?: string
           tx_hash?: string | null
           user_id?: string
+          verification_reference?: string | null
+          verified_amount?: number | null
+          verified_at?: string | null
+          verified_by?: string | null
         }
         Relationships: []
       }
@@ -320,53 +353,74 @@ export type Database = {
           admin_note: string | null
           bank_ref: string | null
           coin_qty: number
+          completed_at: string | null
           created_at: string
           deposit_address: string | null
           id: string
           network: string
           payout_toman: number
           price_usd: number
+          receipt_path: string | null
+          receipt_reference: string | null
           sheba: string
           status: string
           symbol: string
           tx_hash: string | null
           updated_at: string
           user_id: string
+          verification_reference: string | null
+          verified_amount: number | null
+          verified_at: string | null
+          verified_by: string | null
         }
         ComputedFields: never
         Insert: {
           admin_note?: string | null
           bank_ref?: string | null
           coin_qty: number
+          completed_at?: string | null
           created_at?: string
           deposit_address?: string | null
           id?: string
           network: string
           payout_toman: number
           price_usd: number
+          receipt_path?: string | null
+          receipt_reference?: string | null
           sheba: string
           status?: string
           symbol: string
           tx_hash?: string | null
           updated_at?: string
           user_id: string
+          verification_reference?: string | null
+          verified_amount?: number | null
+          verified_at?: string | null
+          verified_by?: string | null
         }
         Update: {
           admin_note?: string | null
           bank_ref?: string | null
           coin_qty?: number
+          completed_at?: string | null
           created_at?: string
           deposit_address?: string | null
           id?: string
           network?: string
           payout_toman?: number
           price_usd?: number
+          receipt_path?: string | null
+          receipt_reference?: string | null
           sheba?: string
           status?: string
           symbol?: string
           tx_hash?: string | null
           updated_at?: string
           user_id?: string
+          verification_reference?: string | null
+          verified_amount?: number | null
+          verified_at?: string | null
+          verified_by?: string | null
         }
         Relationships: []
       }
@@ -590,8 +644,10 @@ export type Database = {
           asset: string
           created_at: string
           id: string
+          image_url: string | null
           kind: string
           lock_days: number
+          logo_url: string | null
           min_amount: number | null
           name_en: string
           name_fa: string
@@ -608,8 +664,10 @@ export type Database = {
           asset: string
           created_at?: string
           id?: string
+          image_url?: string | null
           kind?: string
           lock_days?: number
+          logo_url?: string | null
           min_amount?: number | null
           name_en: string
           name_fa: string
@@ -625,8 +683,10 @@ export type Database = {
           asset?: string
           created_at?: string
           id?: string
+          image_url?: string | null
           kind?: string
           lock_days?: number
+          logo_url?: string | null
           min_amount?: number | null
           name_en?: string
           name_fa?: string
@@ -1284,9 +1344,10 @@ export type Database = {
           sort: number
           visible: boolean
           wallet_address: string | null
+          crypto_method_usable: boolean | null
           invest_method_usable: boolean | null
         }
-        ComputedFields: "invest_method_usable"
+        ComputedFields: "crypto_method_usable" | "invest_method_usable"
         Insert: {
           asset?: string | null
           bank_details?: string | null
@@ -2974,6 +3035,72 @@ export type Database = {
         Args: { _key: string; _method: string; _order: string }
         Returns: string
       }
+      crypto_admin_confirm: {
+        Args: {
+          _amount: number
+          _id: string
+          _reference: string
+          _side: string
+          _stage: string
+        }
+        Returns: undefined
+      }
+      crypto_checkout_methods: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          asset: string | null
+          bank_details: string | null
+          coming_soon: boolean
+          confirmations_required: number | null
+          currency: string
+          description_en: string | null
+          description_fa: string | null
+          enabled: boolean
+          expiry_minutes: number | null
+          fee_fixed_usd: number
+          fee_percent: number
+          id: string
+          instructions_en: string | null
+          instructions_fa: string | null
+          invest_enabled: boolean
+          kind: string
+          max_amount_usd: number | null
+          min_amount_usd: number | null
+          min_kyc_level: number
+          name_en: string
+          name_fa: string
+          network: string | null
+          provider: string | null
+          provider_id: string | null
+          recipient_card: string | null
+          recipient_name: string | null
+          region: string
+          requires_license: boolean
+          scopes: string[]
+          sort: number
+          visible: boolean
+          wallet_address: string | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "payment_methods"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      crypto_method_usable: {
+        Args: {
+          m: Omit<
+            Database["public"]["Tables"]["payment_methods"]["Row"],
+            Database["public"]["Tables"]["payment_methods"]["ComputedFields"]
+          >
+        }
+        Returns: boolean
+      }
+      crypto_submit_evidence: {
+        Args: { _id: string; _path?: string; _reference: string; _side: string }
+        Returns: undefined
+      }
       current_prices: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -3145,17 +3272,28 @@ export type Database = {
           _symbol: string
         }
         Returns: {
+          amount_due: number | null
           amount_usd: number
           coin_qty: number
+          completed_at: string | null
           created_at: string
           id: string
           method_id: string
+          pay_currency: string | null
+          pay_to_details: string | null
+          payout_reference: string | null
           price_usd: number
+          receipt_path: string | null
+          receipt_reference: string | null
           receive_wallet: string
           status: string
           symbol: string
           tx_hash: string | null
           user_id: string
+          verification_reference: string | null
+          verified_amount: number | null
+          verified_at: string | null
+          verified_by: string | null
         }
         SetofOptions: {
           from: "*"

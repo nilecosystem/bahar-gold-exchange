@@ -7,8 +7,9 @@ import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { formatMoney, useI18n } from "@/lib/i18n";
 import { txExplorerUrl } from "@/lib/explorer";
+import { CryptoTradeConfirmation, PrivateTradeReceipt } from './CryptoTradeEvidence';
 
-type Row = { id: string; symbol: string; network: string; coin_qty: number; price_usd: number; payout_toman: number; sheba: string; deposit_address: string | null; tx_hash: string | null; bank_ref: string | null; admin_note: string | null; status: string; created_at: string };
+type Row = { id: string; symbol: string; network: string; coin_qty: number; price_usd: number; payout_toman: number; sheba: string; deposit_address: string | null; tx_hash: string | null; bank_ref: string | null; admin_note: string | null; status: string; created_at: string; receipt_path: string | null };
 
 export function CryptoSellsAdmin() {
   const { t } = useI18n();
@@ -27,8 +28,7 @@ export function CryptoSellsAdmin() {
 
 function defaultWallet(ws: { network: string | null; asset: string | null; wallet_address: string | null }[], net: string, sym: string) {
   const n = net.toUpperCase().replace(/[^A-Z0-9]/g, "");
-  const evm = ["ERC20", "BEP20", "BSC", "ETH", "POLYGON", "ARBITRUM", "OPTIMISM", "BASE", "AVAXC"].some((x) => n.includes(x));
-  const hit = ws.find((w) => (w.network ?? "").toUpperCase() === n && w.asset === sym.toUpperCase()) ?? ws.find((w) => (w.network ?? "").toUpperCase() === n) ?? (evm ? ws.find((w) => (w.wallet_address ?? "").startsWith("0x")) : undefined);
+  const hit = ws.find((w) => (w.network ?? "").toUpperCase().replace(/[^A-Z0-9]/g,'') === n && w.asset === sym.toUpperCase());
   return hit?.wallet_address ?? "";
 }
 
@@ -36,8 +36,6 @@ function SellAdminRow({ r, suggest }: { r: Row; suggest: string }) {
   const { t, lang } = useI18n();
   const qc = useQueryClient();
   const [addr, setAddr] = useState(r.deposit_address ?? suggest);
-  const [payout, setPayout] = useState(String(r.payout_toman));
-  const [ref, setRef] = useState(r.bank_ref ?? "");
   const [note, setNote] = useState(r.admin_note ?? "");
   const upd = async (patch: Record<string, unknown>) => {
     const { error } = await supabase.from("crypto_sells").update({ ...patch, admin_note: note || null, updated_at: new Date().toISOString() }).eq("id", r.id);
@@ -63,22 +61,14 @@ function SellAdminRow({ r, suggest }: { r: Row; suggest: string }) {
       {r.tx_hash && (
         <p className="mt-2 break-all text-xs" dir="ltr">TX: {r.tx_hash} <a className="inline-flex items-center gap-1 text-primary underline" href={txExplorerUrl(r.network, r.tx_hash)} target="_blank" rel="noopener noreferrer">{t("admSellCheck")}<ExternalLink className="size-3" /></a></p>
       )}
+      <PrivateTradeReceipt path={r.receipt_path} />
       {r.status === "deposited" && (
         <div className="mt-2 flex flex-wrap gap-2">
-          <Button size="sm" onClick={() => upd({ status: "verified" })}>{t("admSellVerified")}</Button>
           <Button size="sm" variant="outline" onClick={() => upd({ status: "accepted", tx_hash: null })}>{t("admSellTxBad")}</Button>
         </div>
       )}
-      {r.status === "verified" && (
-        <div className="mt-2 grid gap-2 rounded-lg border border-primary/50 bg-primary/10 p-2">
-          <p className="font-bold text-primary">{t("admSellPayAsk").replace("{amt}", formatMoney(Number(payout) || 0, lang)).replace("{sheba}", r.sheba)}</p>
-          <div className="grid gap-2 sm:grid-cols-2">
-            <Input dir="ltr" value={payout} onChange={(e) => setPayout(e.target.value)} />
-            <Input dir="ltr" placeholder={t("csBankRef")} value={ref} onChange={(e) => setRef(e.target.value)} />
-          </div>
-          <Button size="sm" disabled={ref.trim().length < 3} onClick={() => upd({ status: "paid", payout_toman: Number(payout), bank_ref: ref.trim() })}>{t("admSellPaid")}</Button>
-        </div>
-      )}
+      <CryptoTradeConfirmation key={`${r.id}-${r.status}`} side="sell" id={r.id} status={r.status} currency={r.symbol} due={r.coin_qty} />
+      {r.bank_ref && <p className="mt-2 break-all" dir="ltr">{r.bank_ref}</p>}
     </div>
   );
 }

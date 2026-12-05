@@ -1,4 +1,10 @@
 # Roadmap
+## Owner correction 2026-12-04 — proceed without repeated approval, never invent plans
+- [ ] Correct investment presentation and administrator-managed imagery using existing plans only; preserve amounts, rates and history.
+- [ ] Complete crypto request evidence, awaiting-deposit notifications and two guarded administrator confirmations.
+- [ ] Add requested dedicated store sections using existing products only; unavailable offers must not be fabricated.
+- [ ] Lending calculations and activation remain blocked by unresolved repayment formulas, supplied contracts and authorized payout infrastructure.
+
 ## Owner request 2026-11-30 — phased delivery, review after each phase
 - [x] Phase 1 (Facebook/Instagram links pending from owner; WhatsApp @handles need wa.me links): Replace malformed footer contact paragraph with individually managed contacts; correct phone/emails/Telegram/X; preserve exact Facebook/Instagram; simplify contact/admin navigation.
 - [x] Phase 2: Make investment payment setup clear and reuse shop's genuinely connected methods, retaining explicit investment opt-out and verified-deposit/execution safeguards; verify customer/admin flow.

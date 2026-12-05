@@ -1,9 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { CryptoBuyDialog } from "@/components/CryptoBuyDialog";
+import { CryptoBuyOrders } from '@/components/CryptoBuyOrders';
 import { supabase } from "@/integrations/supabase/client";
 import { formatMoney, useI18n } from "@/lib/i18n";
 
@@ -40,6 +41,7 @@ function CryptoPage() {
     <main className="mx-auto max-w-5xl px-4 py-10">
       <h1 className="text-2xl font-bold">{t("cryptoTitle")}</h1>
       <p className="mt-1 text-sm text-muted-foreground">{t("cryptoHelp")}</p>
+      <Button variant="outline" className="mt-3" asChild><Link to="/crypto-sell">{t('csTitle')}</Link></Button>
       <Input className="my-4" placeholder={t("cryptoSearch")} value={q} onChange={(e) => setQ(e.target.value)} />
       <div className="overflow-x-auto rounded-xl border border-border bg-card">
         <table className="w-full text-sm">
@@ -64,6 +66,7 @@ function CryptoPage() {
       </div>
       {list.length > limit && <Button variant="outline" className="mt-4 w-full" onClick={() => setLimit(limit + 100)}>{t("cryptoMore")}</Button>}
       <p className="mt-3 text-xs text-muted-foreground">{t("cryptoNote")}</p>
+      <CryptoBuyOrders />
     </main>
   );
 }

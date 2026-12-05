@@ -6,16 +6,16 @@ import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { CryptoSellsAdmin } from "@/components/CryptoSellsAdmin";
 import { useI18n } from "@/lib/i18n";
+import { CryptoTradeConfirmation, PrivateTradeReceipt } from './CryptoTradeEvidence';
 
 export function CryptoOrdersAdmin() {
   const { t, lang } = useI18n();
   const qc = useQueryClient();
-  const { data: orders = [] } = useQuery({ queryKey: ["adm-crypto-orders"], queryFn: async () => (await supabase.from("crypto_orders").select("*").order("created_at", { ascending: false }).limit(200)).data ?? [] });
+  const { data: orders = [] } = useQuery({ queryKey: ["adm-crypto-orders"], refetchInterval: 30_000, queryFn: async () => (await supabase.from("crypto_orders").select("*").order("created_at", { ascending: false }).limit(200)).data ?? [] });
   const { data: reqs = [] } = useQuery({ queryKey: ["adm-dev-requests"], queryFn: async () => (await supabase.from("dev_requests").select("*").order("created_at", { ascending: false }).limit(200)).data ?? [] });
   const { data: services = [] } = useQuery({ queryKey: ["adm-dev-services"], queryFn: async () => (await supabase.from("dev_services").select("*").order("sort")).data ?? [] });
   const refresh = () => qc.invalidateQueries();
 
-  const setOrder = async (id: string, status: string) => { const { error } = await supabase.from("crypto_orders").update({ status }).eq("id", id); if (error) toast.error(error.message); else { toast.success("✓"); refresh(); } };
 
   return (
     <div className="space-y-8">
@@ -29,10 +29,13 @@ export function CryptoOrdersAdmin() {
             <p className="text-xs text-muted-foreground" dir="ltr">{o.method_id} · {new Date(o.created_at).toLocaleString()}</p>
             <p className="break-all text-xs" dir="ltr">→ {o.receive_wallet}</p>
             {o.tx_hash && <p className="break-all text-xs" dir="ltr">TX: {o.tx_hash}</p>}
+            {o.receipt_reference && <p className="break-all text-xs" dir="ltr">{o.receipt_reference}</p>}
+            {o.amount_due && <p dir="ltr">{o.amount_due} {o.pay_currency}</p>}
+            <PrivateTradeReceipt path={o.receipt_path} />
             <BuySteps status={o.status} />
-            <div className="mt-2 flex flex-wrap gap-2">
-              {["paid", "sent", "cancelled"].map((s) => <Button key={s} size="sm" variant="outline" onClick={() => setOrder(o.id, s)}>{t(`coSt_${s}` as never)}</Button>)}
-            </div>
+            <CryptoTradeConfirmation key={`${o.id}-${o.status}`} side="buy" id={o.id} status={o.status} currency={o.pay_currency ?? ''} due={o.amount_due} />
+            {['pending_payment','awaiting_review'].includes(o.status) && <Button className="mt-2" size="sm" variant="outline" onClick={async () => { if(!window.confirm(t('coSt_cancelled')+'?')) return; const {error}=await supabase.from('crypto_orders').update({status:'cancelled'}).eq('id',o.id); if(error) toast.error(t('tradeError')); else await refresh(); }}>{t('coSt_cancelled')}</Button>}
+            {o.payout_reference && <p className="mt-2 break-all" dir="ltr">{o.payout_reference}</p>}
           </div>
         ))}
       </section>
