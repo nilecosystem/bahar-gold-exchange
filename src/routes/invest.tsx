@@ -13,6 +13,9 @@ import { CommercePrice, Consultation } from '@/components/CommercePrice';
 import { canSubmitDeposit } from '@/lib/commerce-rules';
 import { submitInvestDeposit } from '@/lib/invest-email.functions';
 import type { Database } from '@/integrations/supabase/types';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import { InvestmentPlanArt } from '@/components/InvestmentPlanArt';
 
 export const Route = createFileRoute("/invest")({
   staticData: { sitemap: true },
@@ -32,14 +35,16 @@ export const Route = createFileRoute("/invest")({
 const INVEST_KINDS = ["staking", "farming", "lp_v3", "lp_v2"] as const;
 
 function InvestPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const {user}=useUser();
   const {data:mine=[]}=useQuery({queryKey:['my-invest',user?.id],enabled:!!user,queryFn:async()=>{const {data,error}=await supabase.from('invest_requests').select('*,invest_plans(name_en,name_fa)').order('created_at',{ascending:false});if(error)throw error;return data??[];}});
-  const { data: plans = [] } = useQuery({ queryKey: ["invest-plans"], queryFn: async () => (await supabase.from("invest_plans").select("*").eq("active", true).order("sort")).data ?? [] });
+  const { data: plans = [], isLoading, error } = useQuery({ queryKey: ["invest-plans"], queryFn: async () => { const {data,error}=await supabase.from("invest_plans").select("*").eq("active", true).order("sort"); if(error) throw error; return data ?? []; } });
   return (
     <main className="mx-auto max-w-5xl px-4 py-10">
       <h1 className="text-gold-gradient text-3xl font-extrabold">{t("ivTitle")}</h1>
       <p className="mt-2 text-sm leading-7 text-muted-foreground">{t("ivSub")}</p>
+      {isLoading && <div className="mt-6 h-36 animate-pulse bg-muted" />}
+      {error && <p className="mt-4 text-destructive">{t('tradeNoData')}</p>}
       <Tabs defaultValue="staking" className="mt-6">
         <TabsList className="grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-4">{INVEST_KINDS.map((k) => <TabsTrigger key={k} value={k}>{t(`ivK_${k}`)}</TabsTrigger>)}</TabsList>
         {INVEST_KINDS.map((k) => {
@@ -53,14 +58,13 @@ function InvestPage() {
           );
         })}
       </Tabs>
-      <p className="mt-6 text-sm leading-7 text-muted-foreground">{t("payInvestInfo")}</p>
-      {mine.map(r=><div key={r.id} className="mt-3 border-b border-border py-3 text-sm"><b>{r.invest_plans?.name_en}</b><p>{t(`ivSt_${r.status}` as DictKey)} · {r.payment_status === 'awaiting' ? t('depositPending') : r.payment_status}</p><InvestmentInstructions methodId={r.payment_method_id}/><InvestmentDeposit request={r}/></div>)}
+      {mine.length > 0 && <section className="mt-10 border-t border-border pt-6"><h2 className="text-xl font-bold">{t('ivMyRequests')}</h2>{mine.map(r=><div key={r.id} className="mt-3 border-b border-border py-4 text-sm"><b>{lang==='fa'?r.invest_plans?.name_fa:r.invest_plans?.name_en}</b><p className="mt-2">{t(`ivSt_${r.status}` as DictKey)} · {r.payment_status === 'awaiting' ? t('depositPending') : r.payment_status}</p><InvestmentInstructions methodId={r.payment_method_id}/><InvestmentDeposit request={r}/></div>)}</section>}
       <p className="mt-6 text-xs leading-6 text-muted-foreground">{t("ivRisk")}</p>
     </main>
   );
 }
 
-type Plan = { kind: string; apy_updated_at?: string | null; id: string; asset: string; name_fa: string; name_en: string; apy_pct: number | null; lock_days: number; min_amount: number | null; platform: string | null; note_fa: string | null; note_en: string | null };
+type Plan = Database['public']['Tables']['invest_plans']['Row'];
 
 function PlanCard({ p }: { p: Plan }) {
   const { t, lang } = useI18n();
@@ -68,6 +72,7 @@ function PlanCard({ p }: { p: Plan }) {
   const qc = useQueryClient();
   const [amt, setAmt] = useState("");
   const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(false);
   const {data:rate}=useQuery({queryKey:['usd-rate'],queryFn:async()=>Number((await supabase.from('market').select('usd_rate').eq('id',1).single()).data?.usd_rate??0)});
   const submit = async () => {
     const a = Number(amt);
@@ -76,17 +81,25 @@ function PlanCard({ p }: { p: Plan }) {
     const { error } = await supabase.from("invest_requests").insert({ plan_id: p.id, amount: a });
     setBusy(false);
     if (error) return void toast.error(error.message);
-    toast.success(t("ivSent")); setAmt(""); qc.invalidateQueries({ queryKey: ["my-invest"] });
+    toast.success(t("ivSent")); setAmt(""); setOpen(false); qc.invalidateQueries({ queryKey: ["my-invest"] });
   };
   return (
-    <div className="rounded-lg border border-border bg-card/85 p-4 backdrop-blur">
-      <div className="flex items-center justify-between"><b>{lang === "fa" ? p.name_fa : p.name_en}</b>{p.apy_pct != null && <span className="font-bold text-primary" dir="ltr">{Number(p.apy_pct)}% APY</span>}</div>
-      <p className="mt-1 text-xs text-muted-foreground">{p.lock_days > 0 ? `${t("ivLock")}: ${p.lock_days} ${t("days")}` : t("ivFlexible")}{p.platform ? ` · ${p.platform}` : ""}{p.min_amount ? ` · min ${p.min_amount} ${p.asset}` : ""}</p>
-      <p className="mt-3 whitespace-pre-line text-sm leading-6 text-muted-foreground">{(lang === "fa" ? p.note_fa : p.note_en) || t(`ivDefault_${p.kind}` as DictKey)}</p>
-      <CommercePrice assetSymbol={p.asset} assetUnits={Number(amt||p.min_amount||0)} usdRate={rate}/><Consultation investment/>
-      {user ? (
-        <div className="mt-3 flex gap-2"><Input dir="ltr" type="number" placeholder={p.asset} value={amt} onChange={(e) => setAmt(e.target.value)} /><Button disabled={busy} onClick={submit}>{t("ivJoin")}</Button></div>
-      ) : <Button className="mt-3 w-full" variant="outline" asChild><Link to="/auth">{t("signIn")}</Link></Button>}
+    <div className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card/85">
+      <InvestmentPlanArt image={p.image_url} logo={p.logo_url} asset={p.asset} />
+      <div className="flex flex-1 flex-col p-4">
+       <p className="text-xs text-muted-foreground" dir="ltr">{p.asset} {p.platform ? `· ${p.platform}` : ''}</p>
+       <h2 className="mt-2 font-bold leading-6">{lang === 'fa' ? p.name_fa : p.name_en}</h2>
+       <dl className="mt-4 grid grid-cols-2 gap-3 text-sm"><div><dt className="text-xs text-muted-foreground">{t('ivApy')}</dt><dd className="mt-1 text-xl font-bold text-primary" dir="ltr">{p.apy_pct != null ? `${p.apy_pct}%` : '—'}</dd></div><div><dt className="text-xs text-muted-foreground">{t('ivLock')}</dt><dd className="mt-1">{p.lock_days ? `${p.lock_days} ${t('days')}` : t('ivFlexible')}</dd></div></dl>
+       {p.min_amount != null && <p className="mt-3 text-xs text-muted-foreground">{t('ivMin')}: <span dir="ltr">{p.min_amount} {p.asset}</span></p>}
+       <Dialog open={open} onOpenChange={setOpen}><DialogTrigger asChild><Button className="mt-5 w-full" variant="outline">{t('ivDetails')}</Button></DialogTrigger><DialogContent className="max-h-[90vh] overflow-y-auto"><DialogHeader><DialogTitle>{lang==='fa'?p.name_fa:p.name_en}</DialogTitle></DialogHeader>
+        <p className="text-sm text-muted-foreground">{t('ivSource')}: {p.platform ?? '—'}</p>
+        <p className="whitespace-pre-line text-sm leading-7">{(lang === 'fa' ? p.note_fa : p.note_en) || t(`ivDefault_${p.kind}` as DictKey)}</p>
+        {p.apy_updated_at && <p className="text-xs text-muted-foreground">{t('ivRateDate')}: {new Date(p.apy_updated_at).toLocaleDateString(lang==='fa'?'fa-IR':'en-US')}</p>}
+        <p className="text-xs leading-6 text-muted-foreground">{t('ivRisk')}</p><p className="text-xs leading-6 text-muted-foreground">{t('ivRequestOnly')}</p>
+        {user ? <div className="space-y-3"><Label htmlFor={`plan-${p.id}`}>{t('ivAmount')} · {p.asset}</Label><Input id={`plan-${p.id}`} dir="ltr" type="number" min={p.min_amount??0} step="any" value={amt} onChange={e=>setAmt(e.target.value)} />{Number(amt)>0&&!p.kind.startsWith('lp_')&&<CommercePrice assetSymbol={p.asset} assetUnits={Number(amt)} usdRate={rate}/>}<Button className="w-full" disabled={busy||!Number.isFinite(Number(amt))||Number(amt)<=0} onClick={submit}>{t('ivJoin')}</Button></div> : <Button asChild><Link to="/auth">{t('signIn')}</Link></Button>}
+        <Consultation investment />
+       </DialogContent></Dialog>
+      </div>
     </div>
   );
 }

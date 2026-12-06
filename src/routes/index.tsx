@@ -14,6 +14,8 @@ import { SHOPIFY_BRANCH_URL } from "@/lib/ecosystem";
 import cryptoImg from "@/assets/bg-crypto-gold.jpg";
 import goldImg from "@/assets/hero-vault.jpg";
 import fxImg from "@/assets/store-collection.jpg";
+import { InvestmentPlanArt } from '@/components/InvestmentPlanArt';
+import { NileCollections } from '@/components/NileCollections';
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -218,7 +220,9 @@ function Plans() {
         {plans.length === 0 && <p className="glass mt-6 rounded-xl border border-border p-4 text-sm text-muted-foreground">{t("nhPlansEmpty")}</p>}
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {plans.slice(0, 6).map((p) => (
-            <Link key={p.id} to="/invest" className="glass rounded-2xl border border-border p-5 transition hover:border-emerald/60">
+            <Link key={p.id} to="/invest" className="glass overflow-hidden rounded-lg border border-border transition hover:border-emerald/60">
+              <InvestmentPlanArt image={p.image_url} logo={p.logo_url} asset={p.asset} />
+              <div className="p-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0"><p className="text-xs text-emerald">{t(`ivK_${p.kind}` as DictKey)}</p><h3 className="mt-1 font-bold">{pick(lang, p.name_fa, p.name_en)}</h3></div>
                 <span className="shrink-0 rounded-full border border-primary/50 px-2 py-0.5 text-xs font-bold text-primary">{p.asset}</span>
@@ -228,6 +232,7 @@ function Plans() {
                 <div><dt className="text-xs text-muted-foreground">{t("ivLock")}</dt><dd className="font-bold">{p.lock_days ? `${p.lock_days} ${t("days")}` : t("nhFlexible")}</dd></div>
               </dl>
               {p.platform && <p className="mt-3 text-xs text-muted-foreground">{p.platform}</p>}
+              </div>
             </Link>
           ))}
         </div>
@@ -293,6 +298,7 @@ function Store() {
           <Button size="lg" variant="gold" asChild><Link to="/shop">{t("nhVisitStore")}</Link></Button>
           <Button size="lg" variant="outline" asChild><a href={SHOPIFY_BRANCH_URL} target="_blank" rel="noopener noreferrer">{t("nhShopify")} <ExternalLink className="size-4" /></a></Button>
         </div>
+        <NileCollections />
       </div>
     </section>
   );

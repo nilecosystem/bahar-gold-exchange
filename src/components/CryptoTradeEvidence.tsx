@@ -32,7 +32,7 @@ export function CryptoTradeEvidence({ side, id }: { side: 'buy' | 'sell'; id: st
   setBusy(true);
   try {
    const path = file ? await uploadReceipt(file) : null;
-   const { error } = await supabase.rpc('crypto_submit_evidence', { _side: side, _id: id, _reference: reference.trim(), _path: path });
+   const { error } = await supabase.rpc('crypto_submit_evidence', { _side: side, _id: id, _reference: reference.trim(), ...(path ? { _path: path } : {}) });
    if (error) throw error;
    toast.success(t('tradeEvidenceSent')); setFile(null); setReference(''); await qc.invalidateQueries();
   } catch { toast.error(t('tradeError')); } finally { setBusy(false); }
@@ -64,7 +64,7 @@ export function CryptoTradeConfirmation({ side, id, status, currency, due }: { s
  const confirm = async () => {
   if (!window.confirm(t('tradeConfirmNotice'))) return;
   setBusy(true);
-  const { error } = await supabase.rpc('crypto_admin_confirm', { _side: side, _id: id, _stage: stage, _amount: stage === 'verify' ? Number(amount) : null, _reference: reference.trim() });
+  const { error } = await supabase.rpc('crypto_admin_confirm', { _side: side, _id: id, _stage: stage, _amount: stage === 'verify' ? Number(amount) : 0, _reference: reference.trim() });
   setBusy(false);
   if (error) return void toast.error(t('tradeError'));
   setAmount(''); setReference(''); toast.success(t('saved')); await qc.invalidateQueries();

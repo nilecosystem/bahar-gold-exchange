@@ -2,6 +2,9 @@
 ## Owner correction 2026-12-04 — proceed without repeated approval, never invent plans
 - [ ] Correct investment presentation and administrator-managed imagery using existing plans only; preserve amounts, rates and history.
 - [ ] Complete crypto request evidence, awaiting-deposit notifications and two guarded administrator confirmations.
+- [ ] Payment amounts in each chosen crypto asset must use prices from the crypto market; never assume a stablecoin equals one dollar.
+- [ ] Show crypto-sale settlement in Iranian rial and record the customer's Bank Mehr account, without inventing a platform bank account.
+- [ ] Rename the application to Nile Ecosystems, including its installed-app name.
 - [ ] Add requested dedicated store sections using existing products only; unavailable offers must not be fabricated.
 - [ ] Lending calculations and activation remain blocked by unresolved repayment formulas, supplied contracts and authorized payout infrastructure.
 

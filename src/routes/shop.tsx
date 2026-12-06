@@ -10,6 +10,7 @@ import { CommercePrice, Consultation } from '@/components/CommercePrice';
 import { useCommerce } from '@/lib/commerce';
 import { GiftCardInfo } from '@/components/GiftCardInfo';
 import { useProductExtras } from '@/lib/gift-cards';
+import { NileCollections } from '@/components/NileCollections';
 
 export const Route = createFileRoute("/shop")({
   staticData: { sitemap: true },
@@ -105,6 +106,7 @@ function Shop() {
           </section>
         );
       })}
+      {!cat && <NileCollections />}
     </main>
   );
 }

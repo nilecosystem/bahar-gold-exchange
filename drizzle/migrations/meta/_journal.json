@@ -372,6 +372,20 @@
       "when": 1796454088934,
       "tag": "0052_crypto_evidence_and_plan_images",
       "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1796597446488,
+      "tag": "0053_nile_specialist_catalog_groups",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1796597774872,
+      "tag": "0054_market_based_payment_quotes_and_rial_settlement",
+      "breakpoints": true
     }
   ]
 }

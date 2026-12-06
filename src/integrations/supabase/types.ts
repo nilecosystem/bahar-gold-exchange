@@ -160,6 +160,7 @@ export type Database = {
           enabled: boolean
           name: string
           open24h: number | null
+          price_quote_basis: string | null
           price_usd: number | null
           sort: number
           symbol: string
@@ -173,6 +174,7 @@ export type Database = {
           enabled?: boolean
           name?: string
           open24h?: number | null
+          price_quote_basis?: string | null
           price_usd?: number | null
           sort?: number
           symbol: string
@@ -185,6 +187,7 @@ export type Database = {
           enabled?: boolean
           name?: string
           open24h?: number | null
+          price_quote_basis?: string | null
           price_usd?: number | null
           sort?: number
           symbol?: string
@@ -358,6 +361,7 @@ export type Database = {
           deposit_address: string | null
           id: string
           network: string
+          payout_bank: string | null
           payout_toman: number
           price_usd: number
           receipt_path: string | null
@@ -383,6 +387,7 @@ export type Database = {
           deposit_address?: string | null
           id?: string
           network: string
+          payout_bank?: string | null
           payout_toman: number
           price_usd: number
           receipt_path?: string | null
@@ -407,6 +412,7 @@ export type Database = {
           deposit_address?: string | null
           id?: string
           network?: string
+          payout_bank?: string | null
           payout_toman?: number
           price_usd?: number
           receipt_path?: string | null
@@ -704,6 +710,9 @@ export type Database = {
           contact: string | null
           created_at: string
           deposit_amount: number | null
+          deposit_currency: string | null
+          deposit_expected_amount: number | null
+          deposit_quote_usd: number | null
           deposit_receipt_path: string | null
           deposit_reference: string | null
           deposit_submitted_at: string | null
@@ -727,6 +736,9 @@ export type Database = {
           contact?: string | null
           created_at?: string
           deposit_amount?: number | null
+          deposit_currency?: string | null
+          deposit_expected_amount?: number | null
+          deposit_quote_usd?: number | null
           deposit_receipt_path?: string | null
           deposit_reference?: string | null
           deposit_submitted_at?: string | null
@@ -749,6 +761,9 @@ export type Database = {
           contact?: string | null
           created_at?: string
           deposit_amount?: number | null
+          deposit_currency?: string | null
+          deposit_expected_amount?: number | null
+          deposit_quote_usd?: number | null
           deposit_receipt_path?: string | null
           deposit_reference?: string | null
           deposit_submitted_at?: string | null
@@ -3101,6 +3116,7 @@ export type Database = {
         Args: { _id: string; _path?: string; _reference: string; _side: string }
         Returns: undefined
       }
+      crypto_usd_price: { Args: { _asset: string }; Returns: number }
       current_prices: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -3181,6 +3197,10 @@ export type Database = {
           isOneToOne: false
           isSetofReturn: true
         }
+      }
+      invest_payment_quote: {
+        Args: { _id: string; _method: string }
+        Returns: Json
       }
       issue_invoice: { Args: { _order: string }; Returns: string }
       kyc_exempt_sku: { Args: { _sku: string }; Returns: boolean }
@@ -3304,6 +3324,16 @@ export type Database = {
       }
       place_crypto_sell: {
         Args: {
+          _network: string
+          _qty: number
+          _sheba: string
+          _symbol: string
+        }
+        Returns: string
+      }
+      place_crypto_sell_rial: {
+        Args: {
+          _bank: string
           _network: string
           _qty: number
           _sheba: string

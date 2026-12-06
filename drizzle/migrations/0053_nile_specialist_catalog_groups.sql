@@ -1,0 +1,2 @@
+ALTER TABLE public.categories DROP CONSTRAINT categories_storefront_group_check;
+ALTER TABLE public.categories ADD CONSTRAINT categories_storefront_group_check CHECK (storefront_group IN ('gift_cards','software','gold','currency','other','nile_software','crypto_packages'));
