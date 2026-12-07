@@ -176,7 +176,7 @@ const dict = {
   chatDifference: { fa: "قیمت محصولات چطور محاسبه می‌شود؟", en: "How are prices calculated?" },
   chatPayment: { fa: "سفارشم کی تحویل می‌شود و چطور تیکت پشتیبانی ثبت کنم؟", en: "When is my order delivered and how do I open a support ticket?" },
   chatUnavailable: { fa: "دستیار فعلاً در دسترس نیست.", en: "The assistant is currently unavailable." },
-  brand: { fa: "NileEcosystem.com", en: "NileEcosystem.com" },
+  brand: { fa: "Nile Ecosystems", en: "Nile Ecosystems" },
   navPrices: { fa: "قیمت‌ها", en: "Prices" },
   navOrders: { fa: "سفارش‌های من", en: "My orders" },
   navAccount: { fa: "حساب و احراز هویت", en: "Account & ID" },

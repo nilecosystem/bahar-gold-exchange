@@ -1,4 +1,9 @@
 export const investTradeDict = {
+ paymentDue: { fa: 'مبلغ قابل پرداخت با ارز انتخاب‌شده', en: 'Amount due in the selected currency' },
+ paymentQuoteMissing: { fa: 'قیمت معتبر این ارز در دسترس نیست؛ تا دریافت قیمت، مبلغ پرداخت محاسبه نمی‌شود.', en: 'A valid price is unavailable for this asset. Payment cannot be calculated until a quote is available.' },
+ payoutBank: { fa: 'بانک حساب دریافت ریالی', en: 'Bank for rial settlement' },
+ bankMehr: { fa: 'بانک مهر ایران', en: 'Mehr Iran Bank' },
+ rial: { fa: 'ریال ایران', en: 'Iranian rial' },
  ivDetails: { fa: 'جزئیات طرح', en: 'Plan details' },
  ivImage: { fa: 'تصویر طرح', en: 'Plan image' },
  ivLogo: { fa: 'لوگوی طرح', en: 'Plan logo' },

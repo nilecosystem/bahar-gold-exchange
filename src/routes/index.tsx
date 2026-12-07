@@ -21,9 +21,9 @@ export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "NILE Ecosystem | The Future of Digital Finance" },
+      { title: "Nile Ecosystems | Digital Finance & Marketplace" },
       { name: "description", content: "NILE Token, live crypto market, investment plans, staking & liquidity and the NILE digital marketplace in one ecosystem." },
-      { property: "og:title", content: "NILE Ecosystem | The Future of Digital Finance" },
+      { property: "og:title", content: "Nile Ecosystems | Digital Finance & Marketplace" },
       { property: "og:description", content: "NILE Token, live crypto prices, investment plans and a digital marketplace — NileEcosystem.com." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

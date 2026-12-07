@@ -386,6 +386,13 @@
       "when": 1796597774872,
       "tag": "0054_market_based_payment_quotes_and_rial_settlement",
       "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1796607216473,
+      "tag": "0055_bank_transfer_destination_quote_fix",
+      "breakpoints": true
     }
   ]
 }

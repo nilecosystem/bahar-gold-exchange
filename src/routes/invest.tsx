@@ -16,6 +16,7 @@ import type { Database } from '@/integrations/supabase/types';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { InvestmentPlanArt } from '@/components/InvestmentPlanArt';
+import { investmentQuote } from '@/lib/crypto-prices';
 
 export const Route = createFileRoute("/invest")({
   staticData: { sitemap: true },
@@ -114,6 +115,7 @@ function InvestmentDeposit({ request: r }: { request: Database['public']['Tables
  const {t,lang}=useI18n(); const qc=useQueryClient();
  const [method,setMethod]=useState(r.payment_method_id??''); const [amount,setAmount]=useState(''); const [reference,setReference]=useState(''); const [file,setFile]=useState<File|null>(null); const [busy,setBusy]=useState(false);
  const {data:methods=[]}=useQuery({queryKey:['customer-invest-methods'],queryFn:async()=>{const {data,error}=await supabase.rpc('invest_payment_methods');if(error)throw error;return data??[];}});
+ const {data:quote,error:quoteError}=useQuery({queryKey:['invest-payment-quote',r.id,method],enabled:!!method&&canSubmitDeposit(r.status,r.payment_status),refetchInterval:60_000,queryFn:async()=>{const {data,error}=await supabase.rpc('invest_payment_quote',{_id:r.id,_method:method});if(error)throw error;return investmentQuote(data);}});
  if(!canSubmitDeposit(r.status,r.payment_status))return null;
  const submit=async()=>{
    if(!Number.isFinite(Number(amount))||Number(amount)<=0||!reference.trim()||reference.length>200)return void toast.error(t('gwRequired'));
@@ -131,10 +133,12 @@ function InvestmentDeposit({ request: r }: { request: Database['public']['Tables
    {methods.length===0?<p>{t('depositNoMethod')}</p>:<>
     <select aria-label={t('paymentMethods')} value={method} onChange={e=>setMethod(e.target.value)} className="w-full rounded-md border border-input bg-background p-2"><option value="">{t('choosePayment')}</option>{methods.map(m=><option key={m.id} value={m.id}>{lang==='fa'?m.name_fa:m.name_en} · {m.asset??m.currency} {m.network??''}</option>)}</select>
     {method!==r.payment_method_id&&<InvestmentInstructions methodId={method}/>}
+    {quote && <div className="border-s-2 border-primary ps-3"><p className="text-xs text-muted-foreground">{t('paymentDue')}</p><p className="font-bold text-primary" dir="ltr">{quote.amount_due.toLocaleString('en-US',{maximumFractionDigits:12})} {quote.currency}</p></div>}
+    {quoteError && <p className="text-sm text-destructive">{t('paymentQuoteMissing')}</p>}
     <label className="block space-y-1">{t('depositAmount')}<Input type="number" min="0" step="any" value={amount} onChange={e=>setAmount(e.target.value)}/></label>
     <label className="block space-y-1">{t('depositReference')}<Input dir="ltr" maxLength={200} value={reference} onChange={e=>setReference(e.target.value)}/></label>
     <label className="block space-y-1">{t('receiptFile')}<Input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={e=>setFile(e.target.files?.[0]??null)}/></label>
-    <Button disabled={busy||!method} onClick={submit}>{t('depositSubmit')}</Button>
+    <Button disabled={busy||!method||!quote} onClick={submit}>{t('depositSubmit')}</Button>
    </>}
    {r.deposit_reference&&<p className="break-all text-xs" dir="ltr">{r.deposit_amount} · {r.deposit_reference}</p>}
    <p className="text-xs text-muted-foreground">{t('depositEmailInfo')}</p>

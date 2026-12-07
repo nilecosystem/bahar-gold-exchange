@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -29,11 +29,12 @@ function CryptoPage() {
   const { t, lang } = useI18n();
   const [q, setQ] = useState("");
   const [limit, setLimit] = useState(60);
-  useEffect(() => { fetch("/api/public/refresh-crypto", { method: "POST" }).catch(() => {}); }, []);
+  const qc = useQueryClient();
+  useEffect(() => { fetch("/api/public/refresh-crypto", { method: "POST" }).then(()=>qc.invalidateQueries({queryKey:['crypto']})).catch(() => {}); }, [qc]);
   const { data: rate } = useQuery({ queryKey: ["usd-rate"], queryFn: async () => Number((await supabase.from("market").select("usd_rate").eq("id", 1).single()).data?.usd_rate ?? 0) });
   const { data } = useQuery({
     queryKey: ["crypto"], refetchInterval: 60000,
-    queryFn: async () => (await supabase.from("crypto_assets").select("symbol,name,chain,contract,price_usd,open24h,updated_at").eq("enabled", true).order("sort").limit(1000)).data ?? [],
+    queryFn: async () => (await supabase.from("crypto_assets").select("symbol,name,chain,contract,price_usd,open24h,updated_at").eq("enabled", true).eq('price_quote_basis','USD').order("sort").limit(1000)).data ?? [],
   });
   const list = useMemo(() => (data ?? []).filter((c) => !q || c.symbol.toLowerCase().includes(q.toLowerCase()) || c.name.toLowerCase().includes(q.toLowerCase())), [data, q]);
   const r = (rate ?? 0) + 20000;

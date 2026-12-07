@@ -1,7 +1,7 @@
 {
  "id": "/admin?app=nili-admin",
- "name": "مدیریت NileEcosystem.com | NileEcosystem.com Admin",
- "short_name": "مدیر NileEcosystem.com",
+ "name": "Nile Ecosystems Admin",
+ "short_name": "Nile Admin",
  "start_url": "/admin",
  "scope": "/",
  "display": "standalone",

@@ -32,7 +32,7 @@ async function send(template: string, to: string | null | undefined, data: Recor
 export const submitInvestDeposit = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((i: { id: string; method: string; amount: number; reference: string; origin: string }) => {
-    if (!UUID.test(i.id) || !UUID.test(i.method)) throw new Error("invalid_request");
+    if (!UUID.test(i.id) || !/^[A-Za-z0-9_-]{1,100}$/.test(i.method)) throw new Error("invalid_request");
     const amount = Number(i.amount);
     const reference = String(i.reference ?? "").trim();
     if (!Number.isFinite(amount) || amount <= 0) throw new Error("invalid_amount");

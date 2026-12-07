@@ -8,8 +8,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { formatMoney, useI18n } from "@/lib/i18n";
 import { txExplorerUrl } from "@/lib/explorer";
 import { CryptoTradeConfirmation, PrivateTradeReceipt } from './CryptoTradeEvidence';
+import { rialSettlement } from '@/lib/crypto-prices';
 
-type Row = { id: string; symbol: string; network: string; coin_qty: number; price_usd: number; payout_toman: number; sheba: string; deposit_address: string | null; tx_hash: string | null; bank_ref: string | null; admin_note: string | null; status: string; created_at: string; receipt_path: string | null };
+type Row = { id: string; symbol: string; network: string; coin_qty: number; price_usd: number; payout_toman: number; sheba: string; deposit_address: string | null; tx_hash: string | null; bank_ref: string | null; admin_note: string | null; status: string; created_at: string; receipt_path: string | null; payout_bank:string|null };
 
 export function CryptoSellsAdmin() {
   const { t } = useI18n();
@@ -44,7 +45,7 @@ function SellAdminRow({ r, suggest }: { r: Row; suggest: string }) {
   return (
     <div className="mb-3 rounded-lg border border-border p-3 text-sm">
       <div className="flex flex-wrap justify-between gap-2"><b dir="ltr">{r.coin_qty} {r.symbol} · {r.network} · ${r.price_usd}</b><span className="text-primary">{t(`csSt_${r.status}` as never)}</span></div>
-      <p className="mt-1">{t("csEst")}: {formatMoney(Number(r.payout_toman), lang)} · <span dir="ltr">{r.sheba}</span></p>
+      <p className="mt-1">{t("csEst")}: {formatMoney(rialSettlement(Number(r.payout_toman)), lang)} {t('rial')} · {r.payout_bank} · <span dir="ltr">{r.sheba}</span></p>
       <p className="text-xs text-muted-foreground">{new Date(r.created_at).toLocaleString()}</p>
       <Input className="mt-2" placeholder={t("bdNoteAdmin")} value={note} onChange={(e) => setNote(e.target.value)} />
 
