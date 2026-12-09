@@ -21,17 +21,13 @@ export const categoriesQuery = queryOptions({
 export function useLivePrices() {
   const qc = useQueryClient();
   useEffect(() => {
-    // ask the server to pull fresh reference rates (it throttles itself)
-    const ping = () => fetch("/api/public/refresh-prices", { method: "POST" }).catch(() => {});
-    ping();
-    const id = window.setInterval(ping, 5 * 60 * 1000);
+    // Reference rates are refreshed by a scheduled job; visitors only listen for changes.
     const ch = supabase
       .channel(`prices-${Math.random().toString(36).slice(2)}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "market" }, () => qc.invalidateQueries({ queryKey: ["prices"] }))
       .on("postgres_changes", { event: "*", schema: "public", table: "products" }, () => qc.invalidateQueries({ queryKey: ["prices"] }))
       .subscribe();
     return () => {
-      window.clearInterval(id);
       supabase.removeChannel(ch);
     };
   }, [qc]);

@@ -1,3 +1,4 @@
+import { resolveCallbackOrigin } from "@/lib/payment-origin";
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { investEmailStage } from "@/lib/commerce-rules";
@@ -7,12 +8,8 @@ import { investEmailStage } from "@/lib/commerce-rules";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function safeOrigin(origin: unknown): string | undefined {
-  try {
-    const u = new URL(String(origin));
-    return u.protocol === "https:" || u.protocol === "http:" ? u.origin : undefined;
-  } catch {
-    return undefined;
-  }
+  // Only approved site addresses may appear in customer emails.
+  return resolveCallbackOrigin(origin, null) ?? undefined;
 }
 
 type EmailOutcome = { emailed: boolean; reason?: string };
@@ -52,7 +49,10 @@ export const submitInvestDeposit = createServerFn({ method: "POST" })
     ]);
     if (!req || req.user_id !== context.userId) return { emailed: false, reason: "not_found" } satisfies EmailOutcome;
     const unit = method?.asset ?? method?.currency ?? "";
-    const to = (context.claims as { email?: string } | undefined)?.email ?? profile?.email;
+    // Send only to the account's confirmed address, never to an unverified sign-in claim.
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: account } = await supabaseAdmin.auth.admin.getUserById(context.userId);
+    const to = account.user?.email_confirmed_at ? account.user.email : undefined;
     return send(
       "invest-deposit-received",
       to,

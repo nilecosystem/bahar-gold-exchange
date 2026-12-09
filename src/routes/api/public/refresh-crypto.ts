@@ -1,15 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { usdSpotPrice } from '@/lib/crypto-prices';
+import { requireCronOrAdmin } from '@/lib/admin-request.server';
+import { refreshFiatQuotes } from '@/lib/fiat-quotes.server';
 
 const MIN_INTERVAL_MS = 60 * 1000;
 
-/** Public, input-free, throttled: pulls OKX spot USDT tickers and updates crypto_assets prices.
+/** Scheduled job or signed-in admin only; throttled: pulls OKX spot USDT tickers and updates crypto_assets prices.
  *  On the very first run (empty table) it seeds every OKX USDT pair; afterwards only admin-listed coins are priced. */
 export const Route = createFileRoute("/api/public/refresh-crypto")({
   staticData: { sitemap: false },
   server: {
     handlers: {
-      POST: async () => {
+      POST: async ({ request }) => {
+        const denied = await requireCronOrAdmin(request);
+        if (denied) return denied;
+        await refreshFiatQuotes();
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const { data: last } = await supabaseAdmin.from("crypto_assets").select("updated_at").eq('price_quote_basis','USD').order("updated_at", { ascending: false, nullsFirst: false }).limit(1).maybeSingle();
         const { count } = await supabaseAdmin.from("crypto_assets").select("symbol", { count: "exact", head: true });

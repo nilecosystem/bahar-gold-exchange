@@ -37,7 +37,7 @@ use the editor.
 - KYC status changes are guarded by the `profiles_guard` trigger; users can only submit (pending), admins approve/reject.
 - UI strings live in `src/lib/i18n.tsx` (fa default, en) — add every new string in both languages.
 - Sign-up never grants admin (handle_new_user only adds the user role); admins are added in user_roles by an existing admin, and has_role() only answers for the calling user, because caller-timed or caller-chosen privilege checks are exploitable.
-- Live reference rates are pulled by the throttled public route `/api/public/refresh-prices` (pinged by visitors, ≤1 fetch/5 min, live mode only) and stored on `market` (incl. `board` snapshot); no cron needed.
+- Rates, crypto prices and FX quotes refresh only via 5-min schedules or an admin (`requireCronOrAdmin`) on refresh-prices/refresh-crypto; visitors never write; payment quotes need prices <15 min old.
 - Payment gateway credentials live in `payment_gateways` with admin-only RLS; payment eligibility (enabled method + KYC level) is enforced inside `place_order()`.
 - Invoices are created only via the admin-only `issue_invoice()` function for paid orders; numbering comes from a DB sequence.
 - Non-gold products use `products.fixed_price` (toman); `current_prices()` returns it instead of the gold formula, so pricing stays database-owned.
@@ -47,15 +47,14 @@ use the editor.
 - Digital product terms (validity, delivery_method, restrictions, refund) live on products; checkout shows them plus a USD price breakdown and requires accepting /rules.
 - UI text overrides live in site_content (admin-only writes); I18nProvider merges them over src/lib/i18n.tsx defaults so admins can edit any string.
 - Header/footer links live in menu_items (admin-editable, public read of visible rows); account/admin links stay in code because they depend on sign-in and role.
-- Crypto prices come from OKX spot USDT tickers via the throttled public route `/api/public/refresh-crypto` (≤1 fetch/min) into `crypto_assets`; first run seeds all OKX pairs, afterwards only admin-listed symbols are priced.
 - The legacy Zarinpal redirect flow is removed; no browser return route may settle an order, and payment callback origins come only from resolveCallbackOrigin (approved or request origin).
 - OKX staking plan APYs refresh via `/api/public/refresh-invest` (throttled, ~6h) from OKX's public Simple Earn rate summary; only the managed cron schedule or a signed-in admin may call it.
-- Ecosystem informational/legal pages use a validated `/ecosystem/$page` registry and bilingual site_content overrides; footer attachments and channel URLs use menu_items.footer_group so existing admin-only RLS protects edits without fabricated documents.
-- Investment detail editing uses existing invest_plans fields with draft validation; displayed descriptions fall back to type-specific risk explanations, and investment requests must not be represented as a connected payment or custody service.
+- `/ecosystem/$page` uses a validated registry plus bilingual site_content overrides; footer links use menu_items.footer_group (admin-only RLS), no fabricated documents.
+- Invest plan edits use existing invest_plans fields; descriptions fall back to type-specific risk text; never present requests as connected custody.
 - Commerce display settings are public-read/admin-write; the USD-only flag hides equivalents without changing checkout amounts or historical prices.
 - Investment activation is guarded in PostgreSQL by verified receipt, an active plan and an actual execution reference; the Payments tab records manual verification, not automatic custody or execution.
-- Customer investment deposit reports use an owner-scoped RPC with separate unverified receipt fields; they never write paid amounts or execution state, preventing self-activation.
-- Currency display quotes use USD fiat references and an independent USDT/USD quote before converting OKX USDT spot tickers; missing quotes remain unavailable, never assumed pegged.
+- Customer deposit reports use an owner-scoped RPC with separate unverified fields; never paid amounts or execution state.
+- Display quotes convert OKX USDT tickers via an independent USDT/USD quote; missing quotes stay unavailable, never assumed pegged.
 - All `entities` imports are aliased in vite.config.ts to the single hoisted v6 ESM build (incl. legacy `entities/lib/*` paths), because the publish build does not keep nested copies of this package.
 - Investor emails are sent only from server functions after the guarded DB write; the status email derives its stage from the stored row (never browser input) and goes only to the request owner.
 - Home and /presale content (section order/visibility, item lists, token art, YouTube link, presale flag) lives in landing_sections/landing_items/landing_settings (public read, admin-only writes); headings stay in i18n `nh*`/`ps*` keys so the site-text editor can override every string.
@@ -74,6 +73,8 @@ use the editor.
 - Digital-only: place_order() requires an active gift_card_regions code for requires_region products and stores it on the order (server-validated; same price for all regions).
 - Redeem guides are `redeem-*` ecosystem pages referenced by products.redeem_guide (admin-editable, indexable).
 - Every route sets staticData.sitemap; /sitemap.xml adds ecosystem pages and visible tokens.
+- DB triggers: admins cannot buy (non-sandbox) and nobody settles their own payment/trade/deposit/order, since admins set prices and verify.
+- PayPal returns may capture, never settle/cancel; only the signed webhook completes.
 - Payments: create_payment()/beginPayment start all payments; only definer RPCs change payment status; orders become paid only via a completed payment (orders_payment_guard), so nothing marks money received unverified.
 
 - Card/bank transfers use provider manual_receipt; only payment_admin_verify_receipt completes them (receipts are unverified claims). Methods have region + scopes; gift cards are KYC-exempt via kyc_exempt_sku().

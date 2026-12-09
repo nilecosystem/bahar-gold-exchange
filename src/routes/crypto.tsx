@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { CryptoBuyDialog } from "@/components/CryptoBuyDialog";
@@ -30,7 +30,6 @@ function CryptoPage() {
   const [q, setQ] = useState("");
   const [limit, setLimit] = useState(60);
   const qc = useQueryClient();
-  useEffect(() => { fetch("/api/public/refresh-crypto", { method: "POST" }).then(()=>qc.invalidateQueries({queryKey:['crypto']})).catch(() => {}); }, [qc]);
   const { data: rate } = useQuery({ queryKey: ["usd-rate"], queryFn: async () => Number((await supabase.from("market").select("usd_rate").eq("id", 1).single()).data?.usd_rate ?? 0) });
   const { data } = useQuery({
     queryKey: ["crypto"], refetchInterval: 60000,

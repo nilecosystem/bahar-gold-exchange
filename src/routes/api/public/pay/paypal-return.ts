@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
-/** PayPal sends the buyer back here. We only trust what PayPal's API reports for the order we created. */
+/** PayPal sends the buyer back here. It may ask PayPal to capture the approved order, but settlement waits for the signed webhook. */
 export const Route = createFileRoute("/api/public/pay/paypal-return")({
   staticData: { sitemap: false },
   server: {
@@ -16,14 +16,11 @@ export const Route = createFileRoute("/api/public/pay/paypal-return")({
         const { loadPaypalContext, syncPaypalPayment } = await import("@/lib/payments/sync.server");
         const ctx = await loadPaypalContext(paymentId);
         if (!ctx || ctx.p.provider_ref !== token) return back("failed");
-        if (u.searchParams.get("cancel") === "1") {
-          if (["created", "pending"].includes(ctx.p.status)) {
-            await ctx.db.rpc("payment_provider_update", { _payment: paymentId, _status: "cancelled", _provider_ref: null as never, _event: "buyer_cancelled", _detail: {}, _failure: "cancelled_at_paypal" });
-          }
-          return back("cancelled");
-        }
+        // A browser visit never cancels or settles a payment: unpaid payments expire, and only
+        // PayPal's signed webhook marks a capture completed.
+        if (u.searchParams.get("cancel") === "1") return back("cancelled");
         try {
-          const r = await syncPaypalPayment(paymentId, "provider_api", { capture: true });
+          const r = await syncPaypalPayment(paymentId, "provider_api", { capture: true, settle: false });
           return back(r === "completed" ? "ok" : r === "processing" || r === "pending" ? "pending" : "failed");
         } catch (e) {
           console.error("PayPal return capture failed", e);

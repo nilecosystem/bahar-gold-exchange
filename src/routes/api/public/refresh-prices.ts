@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { requireCronOrAdmin } from "@/lib/admin-request.server";
 
-const MIN_INTERVAL_MS = 5 * 60 * 1000;
+/** Slightly under the 5-minute schedule so a scheduled run is never skipped by a few seconds. */
+const MIN_INTERVAL_MS = 4.5 * 60 * 1000;
 
 type BoardItem = { key: string; group: "gold" | "coin" | "fx" | "crypto"; price: number; unit: "toman" | "usd"; change: number | null };
 
@@ -37,14 +39,16 @@ async function buildBoard(goldUsd: number, usdToman: number): Promise<BoardItem[
 }
 
 /**
- * Public, input-free trigger. Fetches world gold (gold-api.com) and the free-market
+ * Scheduled job or signed-in admin only. Fetches world gold (gold-api.com) and the free-market
  * dollar rate (TGJU, rial → toman) at most once every 5 minutes, only in live mode.
  */
 export const Route = createFileRoute("/api/public/refresh-prices")({
   staticData: { sitemap: false },
   server: {
     handlers: {
-      POST: async () => {
+      POST: async ({ request }) => {
+        const denied = await requireCronOrAdmin(request);
+        if (denied) return denied;
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const { data: m } = await supabaseAdmin.from("market").select("price_mode, live_fetched_at").eq("id", 1).single();
         if (!m || m.price_mode !== "live") return Response.json({ skipped: "manual" });

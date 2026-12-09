@@ -393,6 +393,13 @@
       "when": 1796607216473,
       "tag": "0055_bank_transfer_destination_quote_fix",
       "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1796842612347,
+      "tag": "0056_block_self_dealing_and_anon_rpcs",
+      "breakpoints": true
     }
   ]
 }

@@ -22,7 +22,7 @@ export async function loadPaypalContext(paymentId: string) {
 }
 
 /** Capture (if approved) or read the PayPal order and record a verified result. */
-export async function syncPaypalPayment(paymentId: string, source: Source, opts: { capture: boolean }): Promise<SyncResult> {
+export async function syncPaypalPayment(paymentId: string, source: Source, opts: { capture: boolean; settle?: boolean }): Promise<SyncResult> {
   const ctx = await loadPaypalContext(paymentId);
   if (!ctx) return "not_found";
   const { db, p, creds } = ctx;
@@ -40,6 +40,10 @@ export async function syncPaypalPayment(paymentId: string, source: Source, opts:
     return "mismatch";
   }
   if (c.captureStatus === "COMPLETED") {
+    if (opts.settle === false) {
+      await db.rpc("payment_provider_update", { _payment: p.id, _status: "processing", _provider_ref: null as never, _event: "capture_completed_awaiting_webhook", _detail: detail });
+      return "processing";
+    }
     if (!c.amountMatches) {
       await db.rpc("payment_provider_complete", { _payment: p.id, _provider_ref: p.provider_ref, _capture_ref: c.captureId ?? "", _amount: Number(c.value), _currency: c.currency ?? "", _source: source, _detail: detail });
       return "mismatch";

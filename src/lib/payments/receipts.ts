@@ -24,6 +24,6 @@ export async function uploadReceipt(file: File): Promise<string> {
 }
 
 export async function receiptUrl(path: string): Promise<string | null> {
-  const { data } = await supabase.storage.from(RECEIPT_BUCKET).createSignedUrl(path, 300);
+  const { data } = await supabase.storage.from(RECEIPT_BUCKET).createSignedUrl(path, 60);
   return data?.signedUrl ?? null;
 }

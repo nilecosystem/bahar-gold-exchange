@@ -49,7 +49,7 @@ export async function uploadSiteFile(file: File, folder: string): Promise<string
 }
 
 /**
- * For admin previews of unpublished content: swaps a site-file link for a one-hour signed link
+ * For admin previews of unpublished content: swaps a site-file link for a one-minute signed link
  * (storage policies only allow admins). Other links, and non-admin callers, keep the given link.
  */
 export function useSiteFileSrc(url: string | null | undefined, enabled = true) {
@@ -59,7 +59,7 @@ export function useSiteFileSrc(url: string | null | undefined, enabled = true) {
     const path = siteFilePath(url);
     if (!enabled || !path) return;
     let live = true;
-    void supabase.storage.from(SITE_FILES_BUCKET).createSignedUrl(path, 3600).then(({ data }) => {
+    void supabase.storage.from(SITE_FILES_BUCKET).createSignedUrl(path, 60).then(({ data }) => {
       if (live && data?.signedUrl) setSrc(data.signedUrl);
     });
     return () => { live = false; };

@@ -1,32 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { createClient } from "@supabase/supabase-js";
 import { authenticateCronRequest } from "@/integrations/supabase/cron-auth";
+import { isAdminRequest } from "@/lib/admin-request.server";
 
 /** Slightly under the 6-hour schedule so the scheduled run is never skipped by a few seconds. */
 const MIN_INTERVAL_MS = 5.5 * 60 * 60 * 1000;
-
-/** True when the bearer token belongs to a signed-in administrator (checked as that user, not with admin rights). */
-async function isAdminRequest(request: Request) {
-  const token = /^Bearer ([^\s,]+)$/.exec(request.headers.get("authorization") ?? "")?.[1];
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
-  const url = process.env["SUPABASE_URL"];
-  if (!token || !key || !url) return false;
-  const db = createClient(url, key, {
-    auth: { persistSession: false, autoRefreshToken: false },
-    global: {
-      headers: { Authorization: `Bearer ${token}` },
-      fetch: (input, init) => {
-        const headers = new Headers(init?.headers);
-        headers.set("apikey", key);
-        return fetch(input, { ...init, headers });
-      },
-    },
-  });
-  const { data: auth } = await db.auth.getUser(token);
-  if (!auth.user) return false;
-  const { data } = await db.rpc("has_role", { _user_id: auth.user.id, _role: "admin" });
-  return data === true;
-}
 
 /** Scheduled job or signed-in admin only; throttled. Updates APY of OKX Simple Earn staking plans from OKX's public lending-rate summary. */
 export const Route = createFileRoute("/api/public/refresh-invest")({

@@ -162,7 +162,10 @@ export const adminPaypalWebhookRemove = createServerFn({ method: "POST" })
     await assertAdmin(context);
     const ctx = await paypalAdminContext(data.mode);
     const { paypalDeleteWebhook, paypalListWebhooks, savedWebhookIds } = await import("@/lib/payments/paypal.server");
-    if ((await paypalListWebhooks(ctx.creds)).some((h) => h.id === data.id)) await paypalDeleteWebhook(ctx.creds, data.id);
+    const { PAYPAL_WEBHOOK_ORIGINS, PAYPAL_WEBHOOK_PATH } = await import("@/lib/payment-origin");
+    const ours = new Set(PAYPAL_WEBHOOK_ORIGINS.map((o) => `${o}${PAYPAL_WEBHOOK_PATH}`));
+    // Only this site's own webhooks may be removed; other services' alerts on the account stay untouched.
+    if ((await paypalListWebhooks(ctx.creds)).some((h) => h.id === data.id && ours.has(h.url))) await paypalDeleteWebhook(ctx.creds, data.id);
     const ids = savedWebhookIds(data.mode, ctx.config).filter((x) => x !== data.id);
     const current = ctx.config[`webhook_id_${data.mode}`];
     await saveWebhookIds(context.supabase as never, ctx.config, data.mode, ids, current === data.id ? (ids[0] ?? null) : ((current as string | null) ?? null));

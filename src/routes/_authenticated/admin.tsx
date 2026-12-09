@@ -1,3 +1,4 @@
+import { adminRefresh } from "@/lib/admin-refresh";
 import { PaymentManagement } from '@/components/payments/PaymentManagement';
 import { validNetworkAsset } from '@/lib/commerce-rules';
 import { CryptoOrdersAdmin } from "@/components/CryptoOrdersAdmin";
@@ -351,7 +352,7 @@ function MarketAdmin() {
     const { error } = await supabase.from("market").update(patch).eq("id", 1);
     if (error) { toast.error(t("genericError")); return; }
     toast.success(t("saved"));
-    if (m.price_mode === "live") { await fetch("/api/public/refresh-prices", { method: "POST" }); load(); }
+    if (m.price_mode === "live") { await adminRefresh("/api/public/refresh-prices"); load(); }
   };
   const live = m.price_mode === "live";
   return (

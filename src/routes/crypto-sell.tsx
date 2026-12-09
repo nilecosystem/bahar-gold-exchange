@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -32,7 +32,6 @@ function SellPage() {
   const { user } = useUser();
   const qc = useQueryClient();
   const [f, setF] = useState({ symbol: "USDT", network: "TRC20", qty: "", sheba: "", bank: 'Mehr Iran Bank' });
-  useEffect(()=>{fetch('/api/public/refresh-crypto',{method:'POST'}).then(()=>qc.invalidateQueries({queryKey:['sell-coins']})).catch(()=>{});},[qc]);
   const [busy, setBusy] = useState(false);
   const { data: rate = 0 } = useQuery({ queryKey: ["usd-rate"], queryFn: async () => Number((await supabase.from("market").select("usd_rate").eq("id", 1).single()).data?.usd_rate ?? 0) });
   const { data: coins = [] } = useQuery({ queryKey: ["sell-coins"], refetchInterval:60_000, queryFn: async () => (await supabase.from("crypto_assets").select("symbol,price_usd").eq("enabled", true).eq('price_quote_basis','USD').not("price_usd", "is", null).order("sort").limit(1000)).data ?? [] });

@@ -17,9 +17,9 @@ export const Route = createFileRoute("/api/public/file/$")({
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const { data: allowed, error } = await supabaseAdmin.rpc("site_file_is_public", { _path: path });
         if (error || allowed !== true) return notFound();
-        const { data } = await supabaseAdmin.storage.from(SITE_FILES_BUCKET).createSignedUrl(path, 600);
+        const { data } = await supabaseAdmin.storage.from(SITE_FILES_BUCKET).createSignedUrl(path, 60);
         if (!data?.signedUrl) return notFound();
-        return new Response(null, { status: 302, headers: { Location: data.signedUrl, "Cache-Control": "private, max-age=300" } });
+        return new Response(null, { status: 302, headers: { Location: data.signedUrl, "Cache-Control": "no-store" } });
       },
     },
   },

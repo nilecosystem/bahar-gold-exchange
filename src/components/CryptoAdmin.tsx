@@ -1,3 +1,4 @@
+import { adminRefresh } from "@/lib/admin-refresh";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -20,7 +21,7 @@ export function CryptoAdmin() {
     const { error } = await supabase.from("crypto_assets").upsert({ symbol, name: f.name.trim().slice(0, 60) || symbol, chain: f.chain.trim().slice(0, 30) || null, contract, enabled: true });
     if (error) { toast.error(error.message); return; }
     setF({ symbol: "", name: "", chain: "", contract: "" }); toast.success(t("saved")); reload();
-    fetch("/api/public/refresh-crypto", { method: "POST" }).catch(() => {});
+    void adminRefresh("/api/public/refresh-crypto");
   };
   const del = async (s: string) => { if (!confirm(t("cryptoConfirmDel"))) return; await supabase.from("crypto_assets").delete().eq("symbol", s); reload(); };
   const toggle = async (s: string, v: boolean) => { await supabase.from("crypto_assets").update({ enabled: v }).eq("symbol", s); reload(); };
