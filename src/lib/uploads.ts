@@ -59,10 +59,15 @@ export function useSiteFileSrc(url: string | null | undefined, enabled = true) {
     const path = siteFilePath(url);
     if (!enabled || !path) return;
     let live = true;
-    void supabase.storage.from(SITE_FILES_BUCKET).createSignedUrl(path, 60).then(({ data }) => {
-      if (live && data?.signedUrl) setSrc(data.signedUrl);
+    let objectUrl: string | null = null;
+    // Download with the admin's own session (storage RLS re-checks the role) and preview a local
+    // blob, so no reusable storage link is ever issued.
+    void supabase.storage.from(SITE_FILES_BUCKET).download(path).then(({ data }) => {
+      if (!live || !data) return;
+      objectUrl = URL.createObjectURL(data);
+      setSrc(objectUrl);
     });
-    return () => { live = false; };
+    return () => { live = false; if (objectUrl) URL.revokeObjectURL(objectUrl); };
   }, [url, enabled]);
   return src;
 }

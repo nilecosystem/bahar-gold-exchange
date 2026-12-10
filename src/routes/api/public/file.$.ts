@@ -3,8 +3,8 @@ import { isSiteFilePath, SITE_FILES_BUCKET } from "@/lib/uploads";
 
 /**
  * Serves an uploaded site file only while published content (visible token, published document,
- * visible menu link, site logo, public campaign…) uses it. Each visit gets a 10-minute signed link,
- * so unpublishing or replacing a file stops it opening.
+ * visible menu link, site logo, public campaign…) uses it. The file is streamed through this route
+ * on every request (no signed link), so unpublishing stops it opening immediately.
  */
 export const Route = createFileRoute("/api/public/file/$")({
   staticData: { sitemap: false },
@@ -17,9 +17,17 @@ export const Route = createFileRoute("/api/public/file/$")({
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const { data: allowed, error } = await supabaseAdmin.rpc("site_file_is_public", { _path: path });
         if (error || allowed !== true) return notFound();
-        const { data } = await supabaseAdmin.storage.from(SITE_FILES_BUCKET).createSignedUrl(path, 60);
-        if (!data?.signedUrl) return notFound();
-        return new Response(null, { status: 302, headers: { Location: data.signedUrl, "Cache-Control": "no-store" } });
+        const { data: blob, error: dlError } = await supabaseAdmin.storage.from(SITE_FILES_BUCKET).download(path);
+        if (dlError || !blob) return notFound();
+        // Streamed through this route on every request, so the publication check always applies.
+        return new Response(blob, {
+          status: 200,
+          headers: {
+            "Content-Type": blob.type || "application/octet-stream",
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+          },
+        });
       },
     },
   },

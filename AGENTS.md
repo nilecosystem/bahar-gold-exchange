@@ -62,7 +62,7 @@ use the editor.
 - Tokens live in `tokens` (contract_address column-revoked, read via token_contracts()); geo_rules sets per-country allowed/waitlist/blocked; launch tables log to commerce_audit.
 - Token pages read only `tokens` + `roadmap_items`/`token_documents` (null token_id = platform), so new tokens need no code; first visible token is featured.
 - `token_waitlist` is interest-only, separate from eligibility; `geo_rules.sale_enabled` is DB-guarded (Allowed + legal reference), check it server-side.
-- Admin uploads go to private `site-files`; `/api/public/file/<path>` signs a short link only while `site_file_is_public()` finds published content using it (admin previews sign via `useSiteFileSrc`), so unpublishing revokes access.
+- Admin uploads go to private `site-files`; `/api/public/file/<path>` streams the file only while `site_file_is_public()` finds published content using it (admin previews download as a local blob via `useSiteFileSrc`; no signed links), so unpublishing revokes access.
 - Token sales live in presale_* tables; status changes, approvals, orders, payment verification and distribution go only through definer RPCs and guard triggers, because price, caps, supply, KYC, country approval and the launch switch must be enforced in PostgreSQL.
 - Public presale pages read only presale_public_list()/presale_public_campaign() and customers read presale_my_orders(); presale tables are admin-only RLS so admin notes and unpublished data never leak.
 - Sandbox (test) campaigns are immutable test-only: never public, admin-only orders, excluded from supply caps and never distributable, so QA never touches real sale data.
