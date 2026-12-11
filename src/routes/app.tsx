@@ -8,6 +8,7 @@ import { PayMethodsList } from "@/components/PayMethodsList";
 import { InstallApp } from "@/components/InstallApp";
 import { storePageHead } from "@/lib/page-head";
 import { useI18n, type DictKey } from "@/lib/i18n";
+import appLogo from "@/assets/nile-ecosystems-512.png.asset.json";
 import shotHome from "@/assets/app-shots/home.png";
 import shotShop from "@/assets/app-shots/shop.png";
 import shotRates from "@/assets/app-shots/rates.png";
@@ -73,7 +74,7 @@ function AppPage() {
       <section className="relative border-b border-primary/20 bg-gradient-hero px-4 pb-14 pt-14 text-center">
         <div className="mx-auto max-w-2xl">
           <div className="mx-auto mb-6 grid size-24 place-items-center rounded-3xl border border-primary/40 bg-card/80 shadow-gold">
-            <img src="/icon-512.png" alt="NUshop" width={96} height={96} className="size-20 rounded-2xl" />
+            <img src={appLogo.url} alt="Nile Ecosystems" fetchPriority="high" width={96} height={96} className="size-20 rounded-2xl" />
           </div>
           <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
             <Sparkles className="size-3.5" />
