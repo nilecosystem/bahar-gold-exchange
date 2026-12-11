@@ -21,6 +21,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DELIVERY, VALIDITY } from "@/lib/digital-terms";
 import { SiteTextAdmin } from "@/components/SiteTextAdmin";
 import { LandingAdmin } from "@/components/LandingAdmin";
+import { DocsAdmin } from "@/components/TokenPagesAdmin";
+import { TokensCard } from "@/components/LaunchAdmin";
 import { LaunchAdmin } from "@/components/LaunchAdmin";
 import { TokenPagesAdmin } from "@/components/TokenPagesAdmin";
 import { PresaleAdmin } from "@/components/presale/PresaleAdmin";
@@ -46,13 +48,15 @@ function Admin() {
   const isAdmin = useIsAdmin(user.id);
   if (!isAdmin) return <main className="mx-auto max-w-lg px-4 py-10 text-muted-foreground">{t("notAdmin")}</main>;
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8">
+    <main className="mx-auto max-w-7xl px-4 py-8">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2"><h1 className="text-2xl font-bold">{t("navAdmin")}</h1><InstallApp manifest="/manifest-admin.webmanifest" icon="/admin-apple-touch-icon.png" /></div>
-      <Tabs defaultValue="orders">
-        <TabsList className="flex h-auto flex-wrap">
+      <Tabs defaultValue="landing" className="grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
+        <TabsList className="flex h-auto flex-wrap justify-start gap-1 lg:sticky lg:top-24 lg:flex-col lg:items-stretch lg:self-start lg:p-3">
           <TabsTrigger value="orders">{t("admOrders")}</TabsTrigger>
           <TabsTrigger value="sitetext">{t("admSiteText")}</TabsTrigger>
           <TabsTrigger value="landing">{t("lnAdmTitle")}</TabsTrigger>
+          <TabsTrigger value="tokens">{t("tokenManagement")}</TabsTrigger>
+          <TabsTrigger value="companyDocs">{t("companyDocs")}</TabsTrigger>
           <TabsTrigger value="launch">{t("lcTab")}</TabsTrigger>
           <TabsTrigger value="tokenPages">{t("tpTab")}</TabsTrigger>
           <TabsTrigger value="tokenSales">{t("slTab")}</TabsTrigger>
@@ -65,6 +69,9 @@ function Admin() {
           <TabsTrigger value="invest">{t("admInvest")}</TabsTrigger>
           <TabsTrigger value="tickets">{t("admTickets")}</TabsTrigger>
         </TabsList>
+        <div className="min-w-0">
+        <TabsContent value="tokens"><TokensCard /></TabsContent>
+        <TabsContent value="companyDocs"><h2 className="mb-4 text-xl font-bold">{t("companyDocs")}</h2><DocsAdmin tokenId={null} /></TabsContent>
         <TabsContent value="orders"><OrdersAdmin /></TabsContent>
         <TabsContent value="landing"><LandingAdmin /></TabsContent>
         <TabsContent value="launch"><LaunchAdmin /></TabsContent>
@@ -79,6 +86,7 @@ function Admin() {
         <TabsContent value="cryptoOrders"><CryptoOrdersAdmin /></TabsContent>
         <TabsContent value="invest"><InvestAdmin /></TabsContent>
         <TabsContent value="tickets"><TicketsAdmin /></TabsContent>
+        </div>
       </Tabs>
     </main>
   );

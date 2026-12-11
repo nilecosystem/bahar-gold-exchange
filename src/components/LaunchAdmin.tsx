@@ -32,7 +32,6 @@ export function LaunchAdmin() {
       <p className="rounded-lg border border-border bg-muted/40 p-3 text-sm text-muted-foreground">{t("lcIntro")}</p>
       <SwitchesCard />
       <ComplianceCard />
-      <TokensCard />
       <GeoCard />
       <AuditCard />
     </div>
@@ -106,7 +105,7 @@ function ComplianceCard() {
   );
 }
 
-function TokensCard() {
+export function TokensCard() {
   const { t } = useI18n();
   const refresh = useRefresh();
   const { data: tokens = [] } = useQuery(tokensAdminQuery);

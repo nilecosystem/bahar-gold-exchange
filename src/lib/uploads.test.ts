@@ -2,6 +2,10 @@ import { describe, expect, it } from "vitest";
 import { siteFilePath, siteFileUrl, uploadPath, uploadProblem } from "./uploads";
 
 describe("admin uploads", () => {
+  it("company and token PDF uploads refuse non-PDF files", () => {
+    expect(uploadProblem({ type: "image/png", size: 100 }, "pdf")).toBe("type");
+    expect(uploadProblem({ type: "application/pdf", size: 100 }, "pdf")).toBeNull();
+  });
   it("accepts a PDF whitepaper up to 25 MB", () => {
     expect(uploadProblem({ type: "application/pdf", size: 25 * 1024 * 1024 }, "document")).toBeNull();
     expect(uploadProblem({ type: "application/pdf", size: 25 * 1024 * 1024 + 1 }, "document")).toBe("size");

@@ -3,7 +3,10 @@ import { orderSections, youtubeEmbed, HOME_SECTIONS } from "./landing";
 
 describe("homepage section order", () => {
   it("defaults to the owner's exact order", () => {
-    expect(orderSections([], HOME_SECTIONS)).toEqual(["hero", "token", "docs", "market", "plans", "staking", "store", "news", "cta"]);
+    expect(orderSections([], HOME_SECTIONS)).toEqual(["hero", "token", "docs", "market", "store", "news", "cta"]);
+  });
+  it("excludes investment even when old saved sections are visible", () => {
+    expect(orderSections([{ key: "plans", sort: 0, visible: true }, { key: "staking", sort: 1, visible: true }], HOME_SECTIONS)).not.toEqual(expect.arrayContaining(["plans", "staking"]));
   });
   it("hides sections the admin switched off", () => {
     const rows = HOME_SECTIONS.map((key, i) => ({ key, sort: i, visible: key !== "news" }));

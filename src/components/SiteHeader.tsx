@@ -1,5 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Languages } from "lucide-react";
+import { useState } from "react";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Languages, Menu } from "lucide-react";
 import emblem from "@/assets/nile-logo.jpg.asset.json";
 import { useQuery } from "@tanstack/react-query";
 import { landingSettingsQuery } from "@/lib/landing";
@@ -17,6 +19,7 @@ export function SiteHeader() {
   const isAdmin = useIsAdmin(user?.id);
   const navigate = useNavigate();
   const menu = useMenu("header");
+  const [open, setOpen] = useState(false);
   const linkCls = "rounded-md px-2 py-1 text-sm text-muted-foreground hover:text-foreground";
   const active = { className: "rounded-md px-2 py-1 text-sm text-primary font-semibold" };
 
@@ -27,7 +30,12 @@ export function SiteHeader() {
           <img src={logo} alt="" width={32} height={32} className="size-8 rounded-lg" />
           <span>{t("brand")}</span>
         </Link>
-        <nav className="order-3 hidden w-full flex-wrap items-center gap-1 md:flex">
+        <div className="ms-auto flex items-center gap-2">
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild><Button variant="outline" size="icon" aria-label={t("openNavigation")}><Menu className="size-5" /></Button></SheetTrigger>
+            <SheetContent side={lang === "fa" ? "left" : "right"} className="overflow-y-auto" aria-describedby={undefined}>
+              <SheetHeader><SheetTitle>{t("navigation")}</SheetTitle></SheetHeader>
+        <nav className="mt-6 flex flex-col gap-3" onClick={() => setOpen(false)}>
           {menu.map((m) => <MenuLink key={m.id} item={m} className={linkCls} activeClassName={active.className} />)}
           {user && (
             <>
@@ -38,7 +46,8 @@ export function SiteHeader() {
             </>
           )}
         </nav>
-        <div className="ms-auto flex items-center gap-2">
+            </SheetContent>
+          </Sheet>
           <Button variant="ghost" size="sm" onClick={() => setLang(lang === "fa" ? "en" : "fa")} aria-label="Language">
             <Languages /> {lang === "fa" ? "EN" : "فا"}
           </Button>
@@ -51,15 +60,6 @@ export function SiteHeader() {
           )}
         </div>
       </div>
-      <nav className="flex flex-wrap items-center gap-x-1 gap-y-1 border-t border-border px-3 py-2 md:hidden">
-          {menu.map((m) => <MenuLink key={m.id} item={m} className={linkCls} activeClassName={active.className} />)}
-          {user && (<>
-          <Link to="/orders" className={linkCls} activeProps={active}>{t("navOrders")}</Link>
-          <Link to="/account" className={linkCls} activeProps={active}>{t("navAccount")}</Link>
-          <Link to="/support" className={linkCls} activeProps={active}>{t("navSupport")}</Link>
-          {isAdmin && <Link to="/admin" className={linkCls} activeProps={active}>{t("navAdmin")}</Link>}
-          </>)}
-        </nav>
     </header>
   );
 }

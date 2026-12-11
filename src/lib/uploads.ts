@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
 export const SITE_FILES_BUCKET = "site-files";
-export type UploadKind = "document" | "logo";
+export type UploadKind = "document" | "logo" | "pdf";
 
 const RULES: Record<UploadKind, { types: string[]; maxBytes: number }> = {
+  pdf: { types: ["application/pdf"], maxBytes: 25 * 1024 * 1024 },
   document: { types: ["application/pdf", "image/png", "image/jpeg", "image/webp"], maxBytes: 25 * 1024 * 1024 },
   logo: { types: ["image/png", "image/jpeg", "image/webp"], maxBytes: 5 * 1024 * 1024 },
 };

@@ -1,3 +1,4 @@
+import { PdfDocumentLink } from "@/components/PdfDocumentLink";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -116,7 +117,7 @@ export function DocumentList({ docs, emptyKey = "docEmpty" }: { docs: TokenDocum
     <ul className="grid gap-4 sm:grid-cols-2">
       {published.map((d) => (
         <li key={d.id}>
-          <a href={d.url!} target="_blank" rel="noopener noreferrer" className="glass flex h-full gap-3 rounded-2xl border border-border p-4 transition hover:border-primary/60">
+          <PdfDocumentLink url={d.url!} title={pick(lang, d.title_fa, d.title_en)} className="glass flex h-full gap-3 rounded-2xl border border-border p-4 transition hover:border-primary/60">
             <FileText className="mt-0.5 size-7 shrink-0 text-primary" />
             <div className="min-w-0">
               <p className="text-xs text-emerald">{t(`docK_${d.kind}` as DictKey)}{d.version && <span dir="ltr"> · v{d.version}</span>}</p>
@@ -125,7 +126,7 @@ export function DocumentList({ docs, emptyKey = "docEmpty" }: { docs: TokenDocum
               {d.published_at && <p className="mt-2 text-xs text-muted-foreground">{t("docPublishedAt")} {formatDate(d.published_at, lang)}</p>}
             </div>
             <ExternalLink className="ms-auto size-4 shrink-0 text-muted-foreground" />
-          </a>
+          </PdfDocumentLink>
         </li>
       ))}
     </ul>

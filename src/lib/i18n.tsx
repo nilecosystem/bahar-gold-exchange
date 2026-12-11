@@ -8,6 +8,24 @@ import { investTradeDict } from "./i18n-invest-trade";
 export type Lang = "fa" | "en";
 
 const dict = {
+  navigation: { fa: "منوی سایت", en: "Navigation" },
+  openNavigation: { fa: "باز کردن منو", en: "Open navigation" },
+  companyDocs: { fa: "مدارک کمپانی و ثبت شرکت", en: "Company registration & documents" },
+  tokenManagement: { fa: "مدیریت توکن‌ها", en: "Token management" },
+  primaryTokens: { fa: "توکن‌های اصلی", en: "Our tokens" },
+  primaryTokensSub: { fa: "مشخصات ثبت‌شده، وضعیت قرارداد و مدارک هر توکن", en: "Recorded specifications, contract status and documents for each token." },
+  productDetails: { fa: "مشخصات محصول", en: "Product details" },
+  productDescription: { fa: "توضیحات کامل", en: "Full description" },
+  productMissing: { fa: "این محصول در دسترس نیست.", en: "This product is unavailable." },
+  pdfOnly: { fa: "فقط PDF آپلود کنید. نمایش بدون دکمه دانلود و چاپ است؛ جلوگیری کامل از ذخیره یا اسکرین‌شات ممکن نیست.", en: "Upload PDFs only. The reader has no download or print controls; browser saving and screenshots cannot be fully prevented." },
+  pdfView: { fa: "مشاهده مدرک", en: "View document" },
+  pdfPrevious: { fa: "صفحه قبل", en: "Previous page" },
+  pdfNext: { fa: "صفحه بعد", en: "Next page" },
+  pdfLoading: { fa: "در حال نمایش PDF…", en: "Loading PDF…" },
+  pdfFailed: { fa: "این PDF قابل نمایش نیست یا منتشر نشده است.", en: "This PDF is unavailable or cannot be displayed." },
+  cryptoShopTitle: { fa: "خرید ارز دیجیتال", en: "Buy cryptocurrency" },
+  cryptoShopSub: { fa: "ارزهای فعال مدیر را انتخاب کنید؛ قیمت نهایی و روش پرداخت هنگام ثبت سفارش بررسی می‌شوند.", en: "Choose an administrator-enabled asset. Final pricing and payment eligibility are checked when you place an order." },
+
   ...presaleDict,
   ...storeDict,
   ...paymentDict,

@@ -88,7 +88,7 @@ function SectionsCard({ page }: { page: LandingPage }) {
   const { t } = useI18n();
   const qc = useQueryClient();
   const { data = [] } = useQuery(landingSectionsQuery);
-  const rows = data.filter((s) => s.page === page).sort((a, b) => a.sort - b.sort);
+  const rows = data.filter((s) => s.page === page && (page !== "home" || !["plans", "staking"].includes(s.key))).sort((a, b) => a.sort - b.sort);
   const refresh = () => qc.invalidateQueries({ queryKey: landingSectionsQuery.queryKey });
   const update = async (key: string, patch: { sort?: number; visible?: boolean }) => {
     const { error } = await supabase.from("landing_sections").update(patch).eq("page", page).eq("key", key);

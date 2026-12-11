@@ -1,4 +1,14 @@
 # Roadmap
+## Current owner request 2026-12-11
+- [ ] Header: hamburger menu on mobile and desktop, preserving existing links.
+- [ ] Confirm English remains the default language (Persian optional).
+- [ ] Home: show BTCBR and NILE registry cards and token pages; remove all investment/staking/liquidity sections from home only.
+- [ ] Admin: organize access to all existing editors, dedicated tokens and company/token document controls.
+- [ ] Company and token uploaded PDFs: view-only reader without download/print buttons; disclose browser saving cannot be prevented.
+- [ ] Shop: add existing crypto purchase flow as a dedicated section.
+- [ ] Every store product: separate detail page with stored descriptions and purchase link.
+- [ ] Real BTCBR artwork/specifications and company/token PDFs await owner supply; never invent them.
+
 ## Owner correction 2026-12-04 — proceed without repeated approval, never invent plans
 - [ ] Correct investment presentation and administrator-managed imagery using existing plans only; preserve amounts, rates and history.
 - [ ] Complete crypto request evidence, awaiting-deposit notifications and two guarded administrator confirmations.

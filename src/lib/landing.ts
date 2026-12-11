@@ -7,7 +7,7 @@ export type LandingItem = Database["public"]["Tables"]["landing_items"]["Row"];
 export type LandingSection = Database["public"]["Tables"]["landing_sections"]["Row"];
 export type LandingPage = "home" | "presale";
 
-export const HOME_SECTIONS = ["hero", "token", "docs", "market", "plans", "staking", "store", "news", "cta"] as const;
+export const HOME_SECTIONS = ["hero", "token", "docs", "market", "store", "news", "cta"] as const;
 export const PRESALE_SECTIONS = ["hero", "campaigns", "token", "info", "waitlist", "distribution", "roadmap", "faq", "referral", "promo", "levels", "terms"] as const;
 /** Which item lists belong to which page section (used by the admin editor). */
 export const ITEM_GROUPS: Record<LandingPage, readonly string[]> = {
