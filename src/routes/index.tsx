@@ -1,6 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, ExternalLink, Megaphone, Newspaper, PlayCircle, ShoppingBag, Sparkles, TrendingDown, TrendingUp, Youtube } from "lucide-react";
+import {
+  ArrowRight,
+  ExternalLink,
+  Megaphone,
+  Newspaper,
+  PlayCircle,
+  ShoppingBag,
+  Sparkles,
+  TrendingDown,
+  TrendingUp,
+  Youtube,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatMoney, useI18n, type DictKey } from "@/lib/i18n";
 import { supabase } from "@/integrations/supabase/client";
@@ -16,16 +27,22 @@ import goldImg from "@/assets/hero-vault.jpg";
 import fxImg from "@/assets/store-collection.jpg";
 import { publicTokensQuery, documentsQuery, tokenSlug } from "@/lib/tokens";
 import { TokenImage, TokenFactsCard, TokenStatusBadge, DocumentList } from "@/components/TokenCards";
-import { NileCollections } from '@/components/NileCollections';
+import { NileCollections } from "@/components/NileCollections";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Nile Ecosystems | Digital Finance & Marketplace" },
-      { name: "description", content: "BTCBR and NILE token profiles, documents, live crypto prices and the digital marketplace." },
+      {
+        name: "description",
+        content: "BTCBR and NILE token profiles, documents, live crypto prices and the digital marketplace.",
+      },
       { property: "og:title", content: "Nile Ecosystems | Digital Finance & Marketplace" },
-      { property: "og:description", content: "BTCBR and NILE token profiles, published documents and a digital marketplace — NileEcosystem.com." },
+      {
+        property: "og:description",
+        content: "BTCBR and NILE token profiles, published documents and a digital marketplace — NileEcosystem.com.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -49,17 +66,33 @@ function SectionHead({ kicker, title, sub, id }: { kicker?: string; title: strin
 function Home() {
   const order = useSectionOrder("home");
   const blocks: Record<string, () => React.ReactNode> = {
-    hero: () => <Hero />, token: () => <TokenIntro />, docs: () => <Docs />, market: () => <Market />,
-    store: () => <Store />, news: () => <News />, cta: () => <Cta />,
+    hero: () => <Hero />,
+    token: () => <TokenIntro />,
+    docs: () => <Docs />,
+    market: () => <Market />,
+    store: () => <Store />,
+    news: () => <News />,
+    cta: () => <Cta />,
   };
-  return <main>{order.map((k) => <div key={k}>{blocks[k]?.()}{k === "hero" && <Announcement />}</div>)}</main>;
+  return (
+    <main>
+      {order.map((k) => (
+        <div key={k}>
+          {blocks[k]?.()}
+          {k === "hero" && <Announcement />}
+        </div>
+      ))}
+    </main>
+  );
 }
 
 function Announcement() {
   const { t, lang } = useI18n();
   const { data: ann } = useQuery({
-    queryKey: ["announcement"], refetchInterval: 60_000,
-    queryFn: async () => (await supabase.from("market").select("announcement_fa, announcement_en").eq("id", 1).single()).data,
+    queryKey: ["announcement"],
+    refetchInterval: 60_000,
+    queryFn: async () =>
+      (await supabase.from("market").select("announcement_fa, announcement_en").eq("id", 1).single()).data,
   });
   const notice = pick(lang, ann?.announcement_fa, ann?.announcement_en);
   if (!notice) return null;
@@ -67,7 +100,10 @@ function Announcement() {
     <div className={`${wrap} pt-6`}>
       <div role="status" className="glass flex gap-3 rounded-xl border border-primary/40 p-4">
         <Megaphone className="mt-0.5 size-5 shrink-0 text-primary" />
-        <div><p className="font-bold text-primary">{t("announcement")}</p><p className="mt-1 whitespace-pre-line text-sm leading-7">{notice}</p></div>
+        <div>
+          <p className="font-bold text-primary">{t("announcement")}</p>
+          <p className="mt-1 whitespace-pre-line text-sm leading-7">{notice}</p>
+        </div>
       </div>
     </div>
   );
@@ -81,12 +117,21 @@ function Hero() {
       <div className="bg-nile-hero absolute inset-0 -z-10" />
       <div className={`${wrap} grid items-center gap-8 py-12 md:grid-cols-2 md:py-20`}>
         <div className="order-2 text-center md:order-1 md:text-start">
-          <p className="inline-flex items-center gap-2 rounded-full border border-primary/50 px-4 py-1 text-xs font-bold tracking-[0.25em] text-primary"><Sparkles className="size-3.5" />{t("nhHeroKicker")}</p>
+          <p className="inline-flex items-center gap-2 rounded-full border border-primary/50 px-4 py-1 text-xs font-bold tracking-[0.25em] text-primary">
+            <Sparkles className="size-3.5" />
+            {t("nhHeroKicker")}
+          </p>
           <h1 className="text-gold-gradient mt-4 text-4xl font-black leading-tight md:text-6xl">{t("nhHeroTitle")}</h1>
           <p className="mx-auto mt-4 max-w-xl leading-8 text-muted-foreground md:mx-0">{t("nhHeroSub")}</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3 md:justify-start">
-            <Button size="lg" variant="gold" asChild><Link to="/" hash="nile-token">{t("nhExplore")} <ArrowRight className="size-4 rtl:rotate-180" /></Link></Button>
-            <Button size="lg" variant="outline" className="border-emerald/60" asChild><Link to="/presale">{t("nhJoinPresale")}</Link></Button>
+            <Button size="lg" variant="gold" asChild>
+              <Link to="/" hash="nile-token">
+                {t("nhExplore")} <ArrowRight className="size-4 rtl:rotate-180" />
+              </Link>
+            </Button>
+            <Button size="lg" variant="outline" className="border-emerald/60" asChild>
+              <Link to="/presale">{t("nhJoinPresale")}</Link>
+            </Button>
           </div>
         </div>
         <div className="order-1 flex justify-center md:order-2">
@@ -104,7 +149,10 @@ function Hero() {
               return (
                 <li key={h.id} className="flex min-w-0 items-center gap-3">
                   <Icon className="size-8 shrink-0 text-primary" />
-                  <div className="min-w-0"><p className="text-sm font-bold leading-5">{pick(lang, h.title_fa, h.title_en)}</p><p className="text-xs leading-5 text-muted-foreground">{pick(lang, h.body_fa, h.body_en)}</p></div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold leading-5">{pick(lang, h.title_fa, h.title_en)}</p>
+                    <p className="text-xs leading-5 text-muted-foreground">{pick(lang, h.body_fa, h.body_en)}</p>
+                  </div>
                 </li>
               );
             })}
@@ -118,34 +166,80 @@ function Hero() {
 function TokenIntro() {
   const { t, lang } = useI18n();
   const { data: tokens = [] } = useQuery(publicTokensQuery);
-  return <section className={`${sectionCls} border-b border-border`}>
-    <div className={wrap}><SectionHead id="nile-token" title={t("primaryTokens")} sub={t("primaryTokensSub")} />
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">{tokens.map((token) => <article key={token.id} className="glass min-w-0 rounded-2xl border border-border p-5">
-        <div className="flex items-center gap-4"><TokenImage token={token} featured={token.symbol === "NILE"} className="size-24 shrink-0" /><div><TokenStatusBadge status={token.status} /><h3 className="mt-2 text-2xl font-bold">{token.name}</h3><p className="font-mono text-primary">{token.symbol}</p></div></div>
-        {(token.description_en || token.description_fa) && <p className="my-4 whitespace-pre-line text-sm leading-7 text-muted-foreground">{pick(lang, token.description_fa, token.description_en)}</p>}
-        <div className="mt-4"><TokenFactsCard token={token} /></div>
-        <Button className="mt-5" variant="gold" asChild><Link to="/tokens/$symbol" params={{ symbol: tokenSlug(token.symbol) }}>{t("lcOpenPage")}</Link></Button>
-      </article>)}</div>
-    </div>
-  </section>;
+  return (
+    <section className={`${sectionCls} border-b border-border`}>
+      <div className={wrap}>
+        <SectionHead id="nile-token" title={t("primaryTokens")} sub={t("primaryTokensSub")} />
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          {tokens.map((token) => (
+            <article key={token.id} className="glass min-w-0 rounded-2xl border border-border p-5">
+              <div className="flex items-center gap-4">
+                <TokenImage token={token} featured={token.symbol === "NILE"} className="size-24 shrink-0" />
+                <div>
+                  <TokenStatusBadge status={token.status} />
+                  <h3 className="mt-2 text-2xl font-bold">{token.name}</h3>
+                  <p className="font-mono text-primary">{token.symbol}</p>
+                </div>
+              </div>
+              {(token.description_en || token.description_fa) && (
+                <p className="my-4 whitespace-pre-line text-sm leading-7 text-muted-foreground">
+                  {pick(lang, token.description_fa, token.description_en)}
+                </p>
+              )}
+              <div className="mt-4">
+                <TokenFactsCard token={token} />
+              </div>
+              <Button className="mt-5" variant="gold" asChild>
+                <Link to="/tokens/$symbol" params={{ symbol: tokenSlug(token.symbol) }}>
+                  {t("lcOpenPage")}
+                </Link>
+              </Button>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function Docs() {
   const { t } = useI18n();
   const { data: docs = [] } = useQuery(documentsQuery);
-  return <section className={`${sectionCls} border-b border-border`}><div className={wrap}>
-    <SectionHead title={t("companyDocs")} sub={t("documentAvailable")} />
-    <div className="mt-6"><DocumentList docs={docs.filter((d) => !d.token_id)} /></div>
-    <Button className="mt-5" variant="outline" asChild><Link to="/whitepaper">{t("docTitle")}</Link></Button>
-  </div></section>;
+  return (
+    <section className={`${sectionCls} border-b border-border`}>
+      <div className={wrap}>
+        <SectionHead title={t("companyDocs")} sub={t("documentAvailable")} />
+        <div className="mt-6">
+          <DocumentList docs={docs.filter((d) => !d.token_id)} />
+        </div>
+        <Button className="mt-5" variant="outline" asChild>
+          <Link to="/whitepaper">{t("docTitle")}</Link>
+        </Button>
+      </div>
+    </section>
+  );
 }
 
 function Market() {
   const { t, lang } = useI18n();
-  const { data: rate = 0 } = useQuery({ queryKey: ["usd-rate"], queryFn: async () => Number((await supabase.from("market").select("usd_rate").eq("id", 1).single()).data?.usd_rate ?? 0) });
+  const { data: rate = 0 } = useQuery({
+    queryKey: ["usd-rate"],
+    queryFn: async () =>
+      Number((await supabase.from("market").select("usd_rate").eq("id", 1).single()).data?.usd_rate ?? 0),
+  });
   const { data: coins = [] } = useQuery({
-    queryKey: ["crypto-home-board"], refetchInterval: 60_000,
-    queryFn: async () => (await supabase.from("crypto_assets").select("symbol,name,price_usd,open24h").eq("enabled", true).not("price_usd", "is", null).order("sort").limit(10)).data ?? [],
+    queryKey: ["crypto-home-board"],
+    refetchInterval: 60_000,
+    queryFn: async () =>
+      (
+        await supabase
+          .from("crypto_assets")
+          .select("symbol,name,price_usd,open24h")
+          .eq("enabled", true)
+          .not("price_usd", "is", null)
+          .order("sort")
+          .limit(10)
+      ).data ?? [],
   });
   return (
     <section className={`${sectionCls} border-b border-border`}>
@@ -153,19 +247,45 @@ function Market() {
         <SectionHead title={t("nhMarketTitle")} sub={t("nhMarketSub")} />
         <div className="glass mt-6 overflow-x-auto rounded-2xl border border-border">
           <table className="w-full min-w-[520px] text-sm">
-            <thead className="text-xs text-muted-foreground"><tr className="border-b border-border">
-              <th className="p-3 text-start font-medium">{t("nhAsset")}</th><th className="p-3 text-end font-medium">{t("nhPrice")}</th>
-              <th className="p-3 text-end font-medium">{t("nh24h")}</th><th className="p-3 text-end font-medium">{t("nhToman")}</th></tr></thead>
+            <thead className="text-xs text-muted-foreground">
+              <tr className="border-b border-border">
+                <th className="p-3 text-start font-medium">{t("nhAsset")}</th>
+                <th className="p-3 text-end font-medium">{t("nhPrice")}</th>
+                <th className="p-3 text-end font-medium">{t("nh24h")}</th>
+                <th className="p-3 text-end font-medium">{t("nhToman")}</th>
+              </tr>
+            </thead>
             <tbody>
-              {coins.length === 0 && <tr><td colSpan={4} className="p-4 text-center text-muted-foreground">{t("nhMarketEmpty")}</td></tr>}
+              {coins.length === 0 && (
+                <tr>
+                  <td colSpan={4} className="p-4 text-center text-muted-foreground">
+                    {t("nhMarketEmpty")}
+                  </td>
+                </tr>
+              )}
               {coins.map((c) => {
-                const p = Number(c.price_usd), ch = c.open24h ? ((p - Number(c.open24h)) / Number(c.open24h)) * 100 : 0;
+                const p = Number(c.price_usd),
+                  ch = c.open24h ? ((p - Number(c.open24h)) / Number(c.open24h)) * 100 : 0;
                 return (
                   <tr key={c.symbol} className="border-b border-border/60 last:border-0">
-                    <td className="p-3"><Link to="/crypto" className="font-bold hover:text-primary">{c.symbol}</Link> <span className="text-xs text-muted-foreground">{c.name}</span></td>
-                    <td className="tabular p-3 text-end" dir="ltr">${p.toLocaleString("en-US", { maximumFractionDigits: p < 1 ? 6 : 2 })}</td>
-                    <td className={`tabular p-3 text-end ${ch >= 0 ? "text-success" : "text-destructive"}`}><span className="inline-flex items-center gap-1" dir="ltr">{ch >= 0 ? <TrendingUp className="size-3" /> : <TrendingDown className="size-3" />}{ch.toFixed(2)}%</span></td>
-                    <td className="tabular p-3 text-end">{rate > 0 ? formatMoney(Math.round(p * (rate + 20000)), lang) : "—"}</td>
+                    <td className="p-3">
+                      <Link to="/crypto" className="font-bold hover:text-primary">
+                        {c.symbol}
+                      </Link>{" "}
+                      <span className="text-xs text-muted-foreground">{c.name}</span>
+                    </td>
+                    <td className="tabular p-3 text-end" dir="ltr">
+                      ${p.toLocaleString("en-US", { maximumFractionDigits: p < 1 ? 6 : 2 })}
+                    </td>
+                    <td className={`tabular p-3 text-end ${ch >= 0 ? "text-success" : "text-destructive"}`}>
+                      <span className="inline-flex items-center gap-1" dir="ltr">
+                        {ch >= 0 ? <TrendingUp className="size-3" /> : <TrendingDown className="size-3" />}
+                        {ch.toFixed(2)}%
+                      </span>
+                    </td>
+                    <td className="tabular p-3 text-end">
+                      {rate > 0 ? formatMoney(Math.round(p * (rate + 20000)), lang) : "—"}
+                    </td>
                   </tr>
                 );
               })}
@@ -173,8 +293,12 @@ function Market() {
           </table>
         </div>
         <div className="mt-4 flex flex-wrap gap-3">
-          <Button variant="gold" asChild><Link to="/crypto">{t("nhAllCoins")}</Link></Button>
-          <Button variant="outline" asChild><Link to="/rates">{t("nhRates")}</Link></Button>
+          <Button variant="gold" asChild>
+            <Link to="/crypto">{t("nhAllCoins")}</Link>
+          </Button>
+          <Button variant="outline" asChild>
+            <Link to="/rates">{t("nhRates")}</Link>
+          </Button>
         </div>
       </div>
     </section>
@@ -192,27 +316,58 @@ function Store() {
       <div className={wrap}>
         <SectionHead title={t("nhStoreTitle")} sub={t("nhStoreSub")} />
         <div className="mt-5 flex flex-wrap gap-2">
-          {cats.filter((c) => products.some((p) => p.category_id === c.id)).slice(0, 10).map((c) => (
-            <Link key={c.id} to="/shop" search={{ cat: c.id }} className="flex items-center gap-2 rounded-full border border-border bg-card/70 py-1 pe-3 ps-1 text-sm hover:border-primary/60">
-              {c.image_url ? <img src={c.image_url} alt="" className="size-7 rounded-full object-cover" loading="lazy" /> : <ShoppingBag className="size-5 text-primary" />}
-              {pick(lang, c.name_fa, c.name_en)}
-            </Link>
-          ))}
+          {cats
+            .filter((c) => products.some((p) => p.category_id === c.id))
+            .slice(0, 10)
+            .map((c) => (
+              <Link
+                key={c.id}
+                to="/shop"
+                search={{ cat: c.id }}
+                className="flex items-center gap-2 rounded-full border border-border bg-card/70 py-1 pe-3 ps-1 text-sm hover:border-primary/60"
+              >
+                {c.image_url ? (
+                  <img src={c.image_url} alt="" className="size-7 rounded-full object-cover" loading="lazy" />
+                ) : (
+                  <ShoppingBag className="size-5 text-primary" />
+                )}
+                {pick(lang, c.name_fa, c.name_en)}
+              </Link>
+            ))}
         </div>
         <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
           {featured.map((p) => (
-            <div key={p.sku} className="glass group overflow-hidden rounded-2xl border border-border transition hover:-translate-y-1 hover:border-primary/60">
+            <div
+              key={p.sku}
+              className="glass group overflow-hidden rounded-2xl border border-border transition hover:-translate-y-1 hover:border-primary/60"
+            >
               <Link to="/products/$sku" params={{ sku: p.sku }}>
-                <img src={p.image_url!} alt={pick(lang, p.name_fa, p.name_en)} className="aspect-square w-full object-cover" loading="lazy" />
-                <div className="p-3"><h3 className="line-clamp-2 text-sm font-semibold">{pick(lang, p.name_fa, p.name_en)}</h3><CommercePrice usd={usd[p.sku]} toman={Number(p.buy_price)} /></div>
+                <img
+                  src={p.image_url!}
+                  alt={pick(lang, p.name_fa, p.name_en)}
+                  className="aspect-square w-full object-cover"
+                  loading="lazy"
+                />
+                <div className="p-3">
+                  <h3 className="line-clamp-2 text-sm font-semibold">{pick(lang, p.name_fa, p.name_en)}</h3>
+                  <CommercePrice usd={usd[p.sku]} toman={Number(p.buy_price)} />
+                </div>
               </Link>
-              <div className="px-3 pb-3"><Consultation /></div>
+              <div className="px-3 pb-3">
+                <Consultation />
+              </div>
             </div>
           ))}
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Button size="lg" variant="gold" asChild><Link to="/shop">{t("nhVisitStore")}</Link></Button>
-          <Button size="lg" variant="outline" asChild><a href={SHOPIFY_BRANCH_URL} target="_blank" rel="noopener noreferrer">{t("nhShopify")} <ExternalLink className="size-4" /></a></Button>
+          <Button size="lg" variant="gold" asChild>
+            <Link to="/shop">{t("nhVisitStore")}</Link>
+          </Button>
+          <Button size="lg" variant="outline" asChild>
+            <a href={SHOPIFY_BRANCH_URL} target="_blank" rel="noopener noreferrer">
+              {t("nhShopify")} <ExternalLink className="size-4" />
+            </a>
+          </Button>
         </div>
         <NileCollections />
       </div>
@@ -225,7 +380,9 @@ function News() {
   const media = useLandingItems()("media");
   const { data: settings } = useQuery(landingSettingsQuery);
   const { data: news = [], isLoading } = useQuery({
-    queryKey: ["market-news", lang], staleTime: 30 * 60_000, refetchInterval: 60 * 60_000,
+    queryKey: ["market-news", lang],
+    staleTime: 30 * 60_000,
+    refetchInterval: 60 * 60_000,
     queryFn: () => getMarketNews({ data: { lang } }),
   });
   const img = { crypto: cryptoImg, gold: goldImg, fx: fxImg } as const;
@@ -235,36 +392,96 @@ function News() {
     <section className={`${sectionCls} border-b border-border`}>
       <div className={wrap}>
         <SectionHead title={t("nhNewsTitle")} sub={t("nhNewsSub")} />
-        <h3 className="mt-8 flex items-center gap-2 font-bold"><PlayCircle className="size-5 text-emerald" />{t("nhMediaTitle")}</h3>
+        <h3 className="mt-8 flex items-center gap-2 font-bold">
+          <PlayCircle className="size-5 text-emerald" />
+          {t("nhMediaTitle")}
+        </h3>
         <div className="mt-3 grid gap-4 md:grid-cols-3">
           {media.map((m) => {
             const embed = youtubeEmbed(m.href);
             return (
               <article key={m.id} className="glass overflow-hidden rounded-2xl border border-border">
                 {embed ? (
-                  <iframe src={embed} title={pick(lang, m.title_fa, m.title_en)} className="aspect-video w-full" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+                  <iframe
+                    src={embed}
+                    title={pick(lang, m.title_fa, m.title_en)}
+                    className="aspect-video w-full"
+                    loading="lazy"
+                    allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
                 ) : (
-                  <a href={m.href || settings?.youtube_url || "#"} target="_blank" rel="noopener noreferrer" className="relative grid aspect-video place-items-center overflow-hidden">
-                    {m.image_url ? <img src={m.image_url} alt="" className="absolute inset-0 size-full object-cover" loading="lazy" /> : <TokenArt className="absolute inset-0 m-auto h-4/5 w-auto opacity-60" />}
+                  <a
+                    href={m.href || settings?.youtube_url || "#"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative grid aspect-video place-items-center overflow-hidden"
+                  >
+                    {m.image_url ? (
+                      <img
+                        src={m.image_url}
+                        alt=""
+                        className="absolute inset-0 size-full object-cover"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <TokenArt className="absolute inset-0 m-auto h-4/5 w-auto opacity-60" />
+                    )}
                     <Youtube className="relative size-14 text-destructive drop-shadow-lg" />
                   </a>
                 )}
-                <div className="p-4"><p className="text-xs text-emerald">{t("nhVideo")}</p><h4 className="mt-1 font-bold">{pick(lang, m.title_fa, m.title_en)}</h4><p className="mt-1 text-sm text-muted-foreground">{pick(lang, m.body_fa, m.body_en)}</p></div>
+                <div className="p-4">
+                  <p className="text-xs text-emerald">{t("nhVideo")}</p>
+                  <h4 className="mt-1 font-bold">{pick(lang, m.title_fa, m.title_en)}</h4>
+                  <p className="mt-1 text-sm text-muted-foreground">{pick(lang, m.body_fa, m.body_en)}</p>
+                </div>
               </article>
             );
           })}
           {media.length === 0 && <p className="text-sm text-muted-foreground">{t("nhMediaSoon")}</p>}
         </div>
-        {settings?.youtube_url && <Button className="mt-4" variant="outline" asChild><a href={settings.youtube_url} target="_blank" rel="noopener noreferrer"><Youtube className="size-4" />{t("nhChannels")}</a></Button>}
+        {settings?.youtube_url && (
+          <Button className="mt-4" variant="outline" asChild>
+            <a href={settings.youtube_url} target="_blank" rel="noopener noreferrer">
+              <Youtube className="size-4" />
+              {t("nhChannels")}
+            </a>
+          </Button>
+        )}
 
-        <h3 className="mt-10 flex items-center gap-2 font-bold"><Newspaper className="size-5 text-emerald" />{t("newsTitle")}</h3>
+        <h3 className="mt-10 flex items-center gap-2 font-bold">
+          <Newspaper className="size-5 text-emerald" />
+          {t("newsTitle")}
+        </h3>
         <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {isLoading && <p className="text-sm text-muted-foreground">…</p>}
           {!isLoading && picks.length === 0 && <p className="text-sm text-muted-foreground">{t("newsEmpty")}</p>}
           {picks.map((n) => (
-            <a key={n.link} href={n.link} target="_blank" rel="noopener noreferrer" className="glass group overflow-hidden rounded-2xl border border-border transition hover:border-primary/60">
-              <div className="relative h-32 overflow-hidden"><img src={img[n.topic]} alt="" className="size-full object-cover transition group-hover:scale-105" loading="lazy" /><span className="absolute start-3 top-3 rounded-full bg-background/80 px-2 py-0.5 text-xs font-bold text-primary">{t(label[n.topic])}</span></div>
-              <div className="p-4"><h4 className="line-clamp-3 text-sm font-semibold leading-6">{n.title}</h4><p className="mt-2 text-xs text-muted-foreground">{n.source}{n.date && ` · ${new Date(n.date).toLocaleDateString(lang === "fa" ? "fa-IR" : "en-US")}`}</p></div>
+            <a
+              key={n.link}
+              href={n.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass group overflow-hidden rounded-2xl border border-border transition hover:border-primary/60"
+            >
+              <div className="relative h-32 overflow-hidden">
+                <img
+                  src={img[n.topic]}
+                  alt=""
+                  className="size-full object-cover transition group-hover:scale-105"
+                  loading="lazy"
+                />
+                <span className="absolute start-3 top-3 rounded-full bg-background/80 px-2 py-0.5 text-xs font-bold text-primary">
+                  {t(label[n.topic])}
+                </span>
+              </div>
+              <div className="p-4">
+                <h4 className="line-clamp-3 text-sm font-semibold leading-6">{n.title}</h4>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  {n.source}
+                  {n.date && ` · ${new Date(n.date).toLocaleDateString(lang === "fa" ? "fa-IR" : "en-US")}`}
+                </p>
+              </div>
             </a>
           ))}
         </div>
@@ -283,7 +500,9 @@ function Cta() {
           <div className="bg-nile-hero absolute inset-0 -z-10 opacity-70" />
           <h2 className="text-gold-gradient text-3xl font-black md:text-5xl">{t("nhCtaTitle")}</h2>
           <p className="mx-auto mt-3 max-w-2xl leading-8 text-muted-foreground">{t("nhCtaSub")}</p>
-          <Button size="lg" variant="gold" className="mt-6" asChild>{user ? <Link to="/account">{t("nhCtaSigned")}</Link> : <Link to="/auth">{t("nhCtaBtn")}</Link>}</Button>
+          <Button size="lg" variant="gold" className="mt-6" asChild>
+            {user ? <Link to="/account">{t("nhCtaSigned")}</Link> : <Link to="/auth">{t("nhCtaBtn")}</Link>}
+          </Button>
         </div>
       </div>
     </section>
