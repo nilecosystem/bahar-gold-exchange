@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useI18n } from "@/lib/i18n";
 import { documentsQuery, publicTokensQuery, tokenSlug } from "@/lib/tokens";
 import { DocumentList } from "@/components/TokenCards";
+import { PageHero, Section } from "@/components/LuxuryBlocks";
 
 export const Route = createFileRoute("/whitepaper")({
   staticData: { sitemap: true },
@@ -24,18 +25,19 @@ function WhitepaperPage() {
   const { data: docs = [] } = useQuery(documentsQuery);
   const { data: tokens = [] } = useQuery(publicTokensQuery);
   return (
-    <main className="mx-auto max-w-5xl px-4 py-12">
-      <h1 className="text-gold-gradient text-3xl font-extrabold md:text-5xl">{t("docPageTitle")}</h1>
-      <p className="mt-3 leading-7 text-muted-foreground">{t("docPageSub")}</p>
-      <section className="mt-10">
-        <h2 className="text-2xl font-bold text-primary">{t("docPlatform")}</h2>
-        <div className="mt-5"><DocumentList docs={docs.filter((d) => !d.token_id)} /></div>
-      </section>
+    <main>
+      <PageHero eyebrow={t("tdKicker")} title={t("docPageTitle")} description={t("docPageSub")} />
+      <Section title={t("docPlatform")}>
+        <DocumentList docs={docs.filter((d) => !d.token_id)} />
+      </Section>
       {tokens.map((tk) => (
-        <section key={tk.id} className="mt-12">
-          <h2 className="text-2xl font-bold text-primary"><Link to="/tokens/$symbol" params={{ symbol: tokenSlug(tk.symbol) }} className="hover:underline">{tk.name}</Link> <span className="font-mono text-base text-muted-foreground" dir="ltr">{tk.symbol}</span></h2>
-          <div className="mt-5"><DocumentList docs={docs.filter((d) => d.token_id === tk.id)} /></div>
-        </section>
+        <Section key={tk.id} className="border-t border-border">
+          <h2 className="text-gradient-gold mb-6 text-2xl font-semibold sm:text-3xl">
+            <Link to="/tokens/$symbol" params={{ symbol: tokenSlug(tk.symbol) }} className="hover:underline">{tk.name}</Link>{" "}
+            <span className="font-mono text-base text-muted-foreground" dir="ltr">{tk.symbol}</span>
+          </h2>
+          <DocumentList docs={docs.filter((d) => d.token_id === tk.id)} />
+        </Section>
       ))}
     </main>
   );

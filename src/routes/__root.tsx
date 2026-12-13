@@ -18,13 +18,14 @@ import { supabase } from "@/integrations/supabase/client";
 import appTouchIcon from "@/assets/nile-ecosystems-180.png.asset.json";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import bgCrypto from "@/assets/bg-crypto-gold.jpg";
+import bgNileNight from "@/assets/hero-nile-night.jpg";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
+    <div className="flex min-h-[70vh] items-center justify-center px-4">
+      <div className="card-panel max-w-md p-8 text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">404</p>
+        <h1 className="text-gradient-gold mt-2 text-6xl font-semibold">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           The page you're looking for doesn't exist or has been moved.
@@ -32,7 +33,7 @@ function NotFoundComponent() {
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="bg-gold inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-gold transition hover:brightness-110"
           >
             Go home
           </Link>
@@ -50,27 +51,27 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
+    <div className="flex min-h-[70vh] items-center justify-center px-4">
+      <div className="card-panel max-w-md p-8 text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
           This page didn't load
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="bg-gold inline-flex cursor-pointer items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-gold transition hover:brightness-110"
           >
             Try again
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="inline-flex items-center justify-center rounded-xl border border-border bg-surface/70 px-5 py-2.5 text-sm font-medium text-foreground transition hover:border-primary/40 hover:bg-accent"
           >
             Go home
           </a>
@@ -89,7 +90,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Nile Ecosystems | Digital Value Platform" },
       { name: "description", content: "NILE Ecosystem: gift cards in every region, AI subscriptions, software licences, crypto prices and the NILE token — one international digital platform." },
       { property: "og:type", content: "website" },
-      { name: "theme-color", content: "#0b1222" },
+      { name: "theme-color", content: "#0d1326" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-title", content: "Nile Ecosystems" },
       { name: "google-site-verification", content: "_JcbN6p203LUg8mjTsflQjACLN2Mln57vMc28UyfZqg" },
@@ -105,7 +106,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", href: appTouchIcon.url },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -120,7 +124,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body style={{ ["--bg-image" as string]: `url(${bgCrypto})` }}>
+      <body style={{ ["--bg-image" as string]: `url(${bgNileNight})` }}>
         {children}
         <Scripts />
       </body>

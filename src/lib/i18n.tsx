@@ -1046,6 +1046,21 @@ const dict = {
   stCount: { fa: "متن", en: "texts" },
   stMore: { fa: "نمایش بیشتر", en: "Show more" },
   stFindHint: { fa: "هر کلمه‌ای که در سایت می‌بینید (فارسی یا انگلیسی) را جست‌وجو کنید تا همان متن پیدا و ویرایش شود.", en: "Search for any word you see on the site (Persian or English) to find and edit that exact text." },
+  navEcosystem: { fa: "اکوسیستم", en: "Ecosystem" },
+  navProducts: { fa: "محصولات", en: "Products" },
+  navExplore: { fa: "کاوش", en: "Explore" },
+  navTokens: { fa: "توکن‌ها", en: "Tokens" },
+  navPresale: { fa: "پیش‌فروش", en: "Presale" },
+  navCrypto: { fa: "بازار کریپتو", en: "Crypto market" },
+  navInvest: { fa: "سرمایه‌گذاری", en: "Investment" },
+  navRoadmap: { fa: "نقشهٔ راه", en: "Roadmap" },
+  navWhitepaper: { fa: "وایت‌پیپر و اسناد", en: "Whitepaper" },
+  navAssistant: { fa: "دستیار هوشمند", en: "AI Assistant" },
+  getStarted: { fa: "شروع کنید", en: "Get started" },
+  myAccountMenu: { fa: "حساب کاربری", en: "Account" },
+  navMyPresale: { fa: "پیش‌فروش‌های من", en: "My presale" },
+  footerLegal: { fa: "قوانین و انطباق", en: "Legal & Compliance" },
+  footerEcosystem: { fa: "بخش‌های اکوسیستم", en: "Ecosystem" },
 } as const;
 
 export type DictKey = keyof typeof dict;
