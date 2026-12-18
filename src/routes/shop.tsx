@@ -10,6 +10,7 @@ import { CommercePrice, Consultation } from '@/components/CommercePrice';
 import { useCommerce } from '@/lib/commerce';
 import { GiftCardInfo } from '@/components/GiftCardInfo';
 import { useProductExtras } from '@/lib/gift-cards';
+import { CryptoShopSection } from "@/components/CryptoShopSection";
 import { NileCollections } from '@/components/NileCollections';
 
 export const Route = createFileRoute("/shop")({
@@ -85,7 +86,7 @@ function Shop() {
                   <li key={p.sku} className="flex flex-wrap items-center gap-3 p-3">
                     {p.image_url && <img src={p.image_url} alt={lang === "fa" ? p.name_fa : p.name_en} loading="lazy" className="size-14 rounded-md object-cover" />}
                     <div className="min-w-0 flex-1">
-                      <p className="font-semibold">{lang === "fa" ? p.name_fa : p.name_en}</p>
+                      <Link to="/products/$sku" params={{ sku: p.sku }} className="font-semibold hover:text-primary">{lang === "fa" ? p.name_fa : p.name_en}</Link>
                       <CommercePrice usd={usd[p.sku]} toman={Number(p.buy_price)}/><GiftCardInfo extras={extras[p.sku]} /><Consultation/>
                       {!can && <p className="text-xs text-muted-foreground">{t("outOfStock")}</p>}
                     </div>
@@ -106,6 +107,7 @@ function Shop() {
           </section>
         );
       })}
+      <CryptoShopSection />
       {!cat && <NileCollections />}
     </main>
   );

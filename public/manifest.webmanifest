@@ -4,8 +4,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "dir": "rtl",
-  "lang": "fa",
+  "dir": "ltr",
+  "lang": "en",
   "background_color": "#060a14",
   "theme_color": "#060a14",
   "icons": [

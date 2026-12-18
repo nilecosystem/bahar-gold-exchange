@@ -1,3 +1,4 @@
+import { PdfDocumentLink } from "@/components/PdfDocumentLink";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -121,7 +122,7 @@ export function DocsAdmin({ tokenId }: { tokenId: string | null }) {
   const rows = all.filter((d) => d.token_id === tokenId);
   const [title, setTitle] = useState(""); const [kind, setKind] = useState<string>("whitepaper");
   const patch = async (id: string, p: TablesUpdate<"token_documents">) => {
-    if (typeof p.url === "string" && !/^https:\/\//.test(p.url) && !siteFilePath(p.url)) { toast.error(t("lcHttps")); return; }
+    if (typeof p.url === "string" && (!siteFilePath(p.url) || !p.url.toLowerCase().endsWith(".pdf"))) { toast.error(t("pdfOnly")); return; }
     const { error } = await supabase.from("token_documents").update(p).eq("id", id);
     if (error) { toast.error(error.message.includes("check") ? t("docNeedUrl") : t("genericError")); refresh(documentsQuery.queryKey); return; }
     toast.success(t("saved")); refresh(documentsQuery.queryKey);
@@ -256,5 +257,5 @@ function WaitlistAdmin() {
 /** Opens a document from the panel; signed for admins so unpublished documents still open here. */
 function AdminFileLink({ url, label }: { url: string; label: string }) {
   const href = useSiteFileSrc(url) ?? url;
-  return <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 shrink-0 items-center rounded-md border border-input px-3 text-sm text-primary">{label}</a>;
+  return <PdfDocumentLink url={href} title={label} className="inline-flex h-9 shrink-0 items-center rounded-md border border-input px-3 text-sm text-primary">{label}</PdfDocumentLink>;
 }

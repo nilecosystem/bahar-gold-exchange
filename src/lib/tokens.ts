@@ -75,7 +75,7 @@ export const publicTokensQuery = queryOptions({
 export const tokenQuery = (symbol: string) => queryOptions({
   queryKey: ["tokens", "one", symbol.toUpperCase()],
   queryFn: async () => {
-    const { data, error } = await supabase.from("tokens").select(TOKEN_COLS).eq("symbol", symbol.toUpperCase()).eq("visible", true).maybeSingle();
+    const { data, error } = await supabase.from("tokens").select(TOKEN_COLS).eq("symbol", symbol.toUpperCase()).eq("visible", true).neq("status", "draft").maybeSingle();
     if (error) throw error;
     return data ? (await withContracts([data as Omit<PublicToken, "contract_address">]))[0] : null;
   },

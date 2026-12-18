@@ -1,3 +1,5 @@
+import { PdfDocumentLink } from "@/components/PdfDocumentLink";
+import { siteFilePath } from "@/lib/uploads";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter, useRouterState } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
@@ -20,6 +22,7 @@ export function MenuLink({ item, className, activeClassName }: { item: MenuItem;
   const contact = /^(mailto|tel):/.test(item.href);
   const external = /^https?:\/\//.test(item.href) || item.href.startsWith("/api/");
   const active = !external && !contact && (item.href === "/" ? path === "/" : path.startsWith(item.href));
+  if (siteFilePath(item.href)?.toLowerCase().endsWith(".pdf")) return <PdfDocumentLink url={item.href} title={lang === "fa" ? item.label_fa : item.label_en} className={className}>{lang === "fa" ? item.label_fa : item.label_en}</PdfDocumentLink>;
   return (
     <a
       href={item.href}

@@ -34,6 +34,7 @@ import { Route as ApiAssistantChatRouteImport } from './routes/api/assistant-cha
 import { Route as AssistantThreadIdRouteImport } from './routes/assistant.$threadId'
 import { Route as EcosystemPageRouteImport } from './routes/ecosystem.$page'
 import { Route as PresaleIndexRouteImport } from './routes/presale.index'
+import { Route as ProductsSkuRouteImport } from './routes/products.$sku'
 import { Route as ShippingIdRouteImport } from './routes/shipping.$id'
 import { Route as TokensIndexRouteImport } from './routes/tokens.index'
 import { Route as TokensSymbolRouteImport } from './routes/tokens.$symbol'
@@ -176,6 +177,11 @@ const PresaleIndexRoute = PresaleIndexRouteImport.update({
   path: '/presale/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductsSkuRoute = ProductsSkuRouteImport.update({
+  id: '/products/$sku',
+  path: '/products/$sku',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShippingIdRoute = ShippingIdRouteImport.update({
   id: '/shipping/$id',
   path: '/shipping/$id',
@@ -289,6 +295,7 @@ export interface FileRoutesByFullPath {
   '/api/assistant-chat': typeof ApiAssistantChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/ecosystem/$page': typeof EcosystemPageRoute
+  '/products/$sku': typeof ProductsSkuRoute
   '/shipping/$id': typeof ShippingIdRoute
   '/tokens/$symbol': typeof TokensSymbolRoute
   '/presale/': typeof PresaleIndexRoute
@@ -332,6 +339,7 @@ export interface FileRoutesByTo {
   '/api/assistant-chat': typeof ApiAssistantChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/ecosystem/$page': typeof EcosystemPageRoute
+  '/products/$sku': typeof ProductsSkuRoute
   '/shipping/$id': typeof ShippingIdRoute
   '/tokens/$symbol': typeof TokensSymbolRoute
   '/presale': typeof PresaleIndexRoute
@@ -377,6 +385,7 @@ export interface FileRoutesById {
   '/api/assistant-chat': typeof ApiAssistantChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/ecosystem/$page': typeof EcosystemPageRoute
+  '/products/$sku': typeof ProductsSkuRoute
   '/shipping/$id': typeof ShippingIdRoute
   '/tokens/$symbol': typeof TokensSymbolRoute
   '/presale/': typeof PresaleIndexRoute
@@ -422,6 +431,7 @@ export interface FileRouteTypes {
     | '/api/assistant-chat'
     | '/assistant/$threadId'
     | '/ecosystem/$page'
+    | '/products/$sku'
     | '/shipping/$id'
     | '/tokens/$symbol'
     | '/presale/'
@@ -465,6 +475,7 @@ export interface FileRouteTypes {
     | '/api/assistant-chat'
     | '/assistant/$threadId'
     | '/ecosystem/$page'
+    | '/products/$sku'
     | '/shipping/$id'
     | '/tokens/$symbol'
     | '/presale'
@@ -509,6 +520,7 @@ export interface FileRouteTypes {
     | '/api/assistant-chat'
     | '/assistant/$threadId'
     | '/ecosystem/$page'
+    | '/products/$sku'
     | '/shipping/$id'
     | '/tokens/$symbol'
     | '/presale/'
@@ -548,6 +560,7 @@ export interface RootRouteChildren {
   WhitepaperRoute: typeof WhitepaperRoute
   ApiAssistantChatRoute: typeof ApiAssistantChatRoute
   EcosystemPageRoute: typeof EcosystemPageRoute
+  ProductsSkuRoute: typeof ProductsSkuRoute
   ShippingIdRoute: typeof ShippingIdRoute
   TokensSymbolRoute: typeof TokensSymbolRoute
   PresaleIndexRoute: typeof PresaleIndexRoute
@@ -743,6 +756,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PresaleIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/$sku': {
+      id: '/products/$sku'
+      path: '/products/$sku'
+      fullPath: '/products/$sku'
+      preLoaderRoute: typeof ProductsSkuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shipping/$id': {
       id: '/shipping/$id'
       path: '/shipping/$id'
@@ -919,6 +939,7 @@ const rootRouteChildren: RootRouteChildren = {
   WhitepaperRoute: WhitepaperRoute,
   ApiAssistantChatRoute: ApiAssistantChatRoute,
   EcosystemPageRoute: EcosystemPageRoute,
+  ProductsSkuRoute: ProductsSkuRoute,
   ShippingIdRoute: ShippingIdRoute,
   TokensSymbolRoute: TokensSymbolRoute,
   PresaleIndexRoute: PresaleIndexRoute,

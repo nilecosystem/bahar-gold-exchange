@@ -18,10 +18,10 @@ import {
 } from "@/lib/tokens";
 
 /** Token artwork: the token's own image, the owner's NILE art for the featured token, otherwise a monogram. */
-/** `adminPreview` signs the file for admins so hidden tokens still show their logo in the panel. */
+/** `adminPreview` retrieves a local preview using the administrator session. */
 export function TokenImage({ token, featured, className, adminPreview = false }: { token: Pick<PublicToken, "symbol" | "image_url">; featured?: boolean; className?: string; adminPreview?: boolean }) {
   const src = useSiteFileSrc(token.image_url, adminPreview);
-  if (src) return <img src={src} alt={token.symbol} loading="lazy" className={`object-contain ${className ?? ""}`} />;
+  if (src) return <img src={src} alt={token.symbol} width={320} height={320} loading="lazy" className={`object-contain ${className ?? ""}`} />;
   if (featured) return <TokenArt className={`object-contain ${className ?? ""}`} />;
   return (
     <div aria-hidden className={`grid aspect-square place-items-center rounded-full border-4 border-primary/50 bg-gradient-to-br from-primary/25 to-emerald/20 font-black text-primary ${className ?? ""}`}>
@@ -45,7 +45,7 @@ export function TokenFactsCard({ token, presale }: { token: PublicToken; presale
     { icon: DollarSign, label: t("tkSymbol"), value: <span dir="ltr">{token.symbol}</span> },
     { icon: Layers, label: t("tkMaxSupply"), value: token.max_supply != null ? <span dir="ltr">{formatSupply(token.max_supply, lang)} {token.symbol}</span> : t("tkNotConfigured") },
     { icon: Box, label: t("tkNetwork"), value: net ? <span dir="ltr">{net}</span> : t("tkNotConfigured") },
-    { icon: Hash, label: t("tkDecimals"), value: <span dir="ltr">{token.decimals}</span> },
+    { icon: Hash, label: t("tkDecimals"), value: token.network && token.standard ? <span dir="ltr">{token.decimals}</span> : t("tkNotConfigured") },
     { icon: Rocket, label: t("tkPresale"), value: presale ?? t("tkComingSoon") },
   ];
   return (

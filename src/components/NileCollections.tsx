@@ -16,7 +16,7 @@ export function NileCollections() {
   const items = products.filter(p => cats.some(c => c.id === p.category_id));
   return <section key={group} className="border-t border-border pt-6"><h2 className="text-xl font-bold">{t(groupLabels[group])}</h2>
    {!items.length && <p className="mt-3 text-sm text-muted-foreground">{t('pendingSupply')}</p>}
-   <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">{items.map(p => <Link key={p.sku} to="/buy/$sku" params={{sku:p.sku}} search={{}} className="overflow-hidden rounded-lg border border-border bg-card">
+   <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">{items.map(p => <Link key={p.sku} to="/products/$sku" params={{sku:p.sku}} className="overflow-hidden rounded-lg border border-border bg-card">
     {p.image_url && <img src={p.image_url} alt={lang==='fa'?p.name_fa:p.name_en} className="aspect-square w-full object-cover" loading="lazy" />}
     <div className="p-3"><h3 className="font-semibold">{lang==='fa'?p.name_fa:p.name_en}</h3><CommercePrice usd={usd[p.sku]} toman={Number(p.buy_price)} /></div>
    </Link>)}</div>
