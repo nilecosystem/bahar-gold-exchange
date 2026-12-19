@@ -25,10 +25,10 @@ export function SiteHeader() {
 
   return (
     <header className="site-header sticky top-0 z-40 border-b border-primary/25 bg-background/80 shadow-gold backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
-        <Link to="/" className="flex shrink-0 items-center gap-2 font-bold text-primary">
-          <img src={logo} alt="" width={32} height={32} className="size-8 rounded-lg" />
-          <span>{t("brand")}</span>
+      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-4 py-3">
+        <Link to="/" className="flex min-w-0 items-center gap-2 font-bold text-primary">
+          <img src={logo} alt="" width={32} height={32} className="size-8 shrink-0 rounded-lg" />
+          <span className="truncate">{t("brand")}</span>
         </Link>
         <div className="ms-auto flex items-center gap-2">
           <Sheet open={open} onOpenChange={setOpen}>

@@ -25,7 +25,7 @@ export function TokenImage({ token, featured, className, adminPreview = false }:
   if (featured) return <TokenArt className={`object-contain ${className ?? ""}`} />;
   return (
     <div aria-hidden className={`grid aspect-square place-items-center rounded-full border-4 border-primary/50 bg-gradient-to-br from-primary/25 to-emerald/20 font-black text-primary ${className ?? ""}`}>
-      <span className="text-2xl">{token.symbol.slice(0, 4)}</span>
+      <span className="text-2xl">{token.symbol}</span>
     </div>
   );
 }
